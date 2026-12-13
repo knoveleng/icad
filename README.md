@@ -1,8 +1,22 @@
+<div align="center">
+
 # Normal Is Relative
 
-Code and results for *Normal Is Relative: Time-Series Anomaly Detection as In-Context Comparison*.
+### Time-Series Anomaly Detection as In-Context Comparison
 
-**[Paper (arXiv:XXXX.XXXXX)](https://arxiv.org/abs/XXXX.XXXXX)** · **[Project page](https://knoveleng.github.io/icad/)** · **[Models and data](https://huggingface.co/collections/knoveleng/icad-6b1e8a7e7650e01af263c882)**
+**Quy-Anh Dang** · **Chris Ngo**<br>
+Knovel Engineering Lab, Singapore
+
+[![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/XXXX.XXXXX)
+[![Project page](https://img.shields.io/badge/Project-page-1f6feb?logo=googlechrome&logoColor=white)](https://knoveleng.github.io/icad/)
+[![Models](https://img.shields.io/badge/Models-ICAD-ffd21e?logo=huggingface&logoColor=black)](https://huggingface.co/knoveleng/ICAD)
+[![Datasets](https://img.shields.io/badge/Datasets-5_tracks-ffd21e?logo=huggingface&logoColor=black)](https://huggingface.co/collections/knoveleng/icad-6b1e8a7e7650e01af263c882)
+<br>
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-3776ab?logo=python&logoColor=white)](pyproject.toml)
+[![Lean 4](https://img.shields.io/badge/Proofs-Lean_4-6f42c1)](formal/)
+
+</div>
 
 <p align="center">
   <img src="docs/assets/icad_comparison.gif" width="720"
@@ -29,6 +43,35 @@ VUS-PR from 0.463 to 0.632.
 | ICAD-1 | `f2_s0` | one of those models |
 | ICAD-D | `f2_dist_half` | one model distilled from the four |
 | ICAD-J | `f8_avg` | ICAD with the join-aware rules (prefix and later data scored apart, operating-point alignment) |
+
+## Results
+
+Mean VUS-PR over series, with one configuration frozen before evaluation (the paper's main table).
+
+| | TSB-AD-U | TSB-AD-M | mTSBench | TAB-U | TAB-M |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Best other entry | 0.678 | 0.539 | 0.423 | 0.571 | **0.526** |
+| ICAD-1 | 0.694 | 0.582 | 0.490 | 0.707 | 0.377 |
+| **ICAD** | **0.718** | **0.598** | **0.508** | **0.718** | 0.361 |
+| ICAD-J (post-hoc) | 0.722 | 0.602 | 0.522 | 0.719 | 0.506 |
+
+The best other entries are CHARM (TSB-AD), AxonAD (mTSBench, TAB-M) and Syntropic (TAB-U).
+
+## Released models and data
+
+| | Hugging Face | Contents |
+|---|---|---|
+| 🤗 Model | [`knoveleng/ICAD`](https://huggingface.co/knoveleng/ICAD) | the four models of ICAD (ICAD-1 is `p9c`) |
+| 🤗 Model | [`knoveleng/ICAD-D`](https://huggingface.co/knoveleng/ICAD-D) | one model distilled from the four |
+| 🤗 Dataset | [`knoveleng/path-tsad`](https://huggingface.co/datasets/knoveleng/path-tsad) | PATH powertrain, held-out tracks PA and PB |
+| 🤗 Dataset | [`knoveleng/care-to-compare-tsad`](https://huggingface.co/datasets/knoveleng/care-to-compare-tsad) | CARE to Compare wind turbines, held-out track CW |
+| 🤗 Dataset | [`knoveleng/metropt-tsad`](https://huggingface.co/datasets/knoveleng/metropt-tsad) | MetroPT compressor failures, case study MP |
+| 🤗 Dataset | [`knoveleng/hai-tsad`](https://huggingface.co/datasets/knoveleng/hai-tsad) | HAI testbed, development track HM |
+| 🤗 Dataset | [`knoveleng/tep-tsad`](https://huggingface.co/datasets/knoveleng/tep-tsad) | Tennessee Eastman, development track TE |
+
+```bash
+hf download knoveleng/ICAD --local-dir cache/train            # the checkpoints, where the code expects them
+```
 
 ## Install
 
