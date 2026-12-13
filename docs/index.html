@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="ICAD poses time-series anomaly detection as a comparison: a 2.7M-parameter transformer reads a query window next to a reference window of normal data and returns a probability for each point. Trained once, on synthetic series only.">
+    <meta name="author" content="Quy-Anh Dang, Chris Ngo">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Normal Is Relative">
+    <meta property="og:description" content="Time-series anomaly detection as in-context comparison.">
+    <meta property="og:image" content="https://knoveleng.github.io/icad/assets/og.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <title>Normal Is Relative | Time-Series Anomaly Detection as In-Context Comparison</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b6cb0'/%3E%3Cpath d='M4 20 L9 20 L12 9 L16 24 L20 13 L23 20 L28 20' fill='none' stroke='white' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="topnav" id="topnav">
+        <div class="topnav-inner">
+            <a href="#top" class="topnav-brand">ICAD</a>
+            <div class="topnav-links">
+                <a href="#problem">Problem</a>
+                <a href="#idea">Idea</a>
+                <a href="#how">How</a>
+                <a href="#results">Results</a>
+                <a href="#limit">Limit</a>
+                <a href="#use">Use</a>
+                <a href="#citation">Cite</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================== Hero ===================== -->
+    <header class="hero" id="top">
+        <h1 class="hero-title">
+            <span class="accent">Normal Is Relative</span>: Time-Series Anomaly Detection as In-Context Comparison
+        </h1>
+        <!-- authors: keep in sync with video/gif.html and the README citation -->
+        <div class="authors">
+            <a href="mailto:quyanh.dang@knoveleng.com">Quy-Anh Dang</a>
+            <span class="sep">&middot;</span>
+            <a href="mailto:chris.ngo@knoveleng.com">Chris Ngo</a>
+        </div>
+        <p class="affiliation">Knovel Engineering Lab, Singapore</p>
+
+        <div class="hero-buttons">
+            <!-- arXiv URL: replace the href and remove "disabled" once the paper is posted (also in the footer) -->
+            <a class="btn btn-dark disabled arxiv-link" aria-disabled="true" title="Coming soon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>
+                Paper (soon)
+            </a>
+            <a href="https://github.com/knoveleng/icad" class="btn btn-dark" target="_blank">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                Code
+            </a>
+            <a href="#citation" class="btn btn-light">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+                BibTeX
+            </a>
+        </div>
+
+        <div class="tldr">
+            <span class="tldr-tag">TL;DR</span>
+            <p>Whether a stretch of a time series is anomalous depends on what is normal for the system that produced
+                it. <strong>ICAD</strong> (<em>In-Context Anomaly Detector</em>) does not learn what is normal: it
+                <em>reads</em> it. A 2.7M-parameter transformer compares a query window with a reference window of
+                normal data and returns a probability for each point. It is trained once, on synthetic series only,
+                and needs no fitting on a new system.</p>
+        </div>
+
+        <figure class="hero-media">
+            <video autoplay muted loop playsinline preload="auto" poster="assets/comparison_poster.png" width="960" height="540"
+                aria-label="Animation: the same query is normal next to its own reference and anomalous next to a reference from another process">
+                <source src="assets/comparison.mp4" type="video/mp4">
+                <img src="assets/icad_comparison.gif" alt="Animation of one query judged next to two references">
+            </video>
+            <figcaption>Outputs of the trained model on samples of its synthetic prior, replayed.
+                <a href="#idea">Try it yourself&nbsp;&darr;</a></figcaption>
+        </figure>
+    </header>
+
+    <!-- ===================== 1. Problem ===================== -->
+    <section class="section" id="problem">
+        <div class="container">
+            <p class="eyebrow">The problem</p>
+            <h2 class="section-title">Benchmarks hand every detector normal data. What is done with it?</h2>
+            <p class="lead">A vibration that is routine for one pump signals a failing bearing in another. A detector
+                therefore needs to know what is normal for <em>this</em> system. There are three ways to use the
+                stretch of data that is declared normal.</p>
+
+            <div class="card-grid">
+                <article class="card">
+                    <h3>Fit to it</h3>
+                    <p>Classical and deep detectors are trained on each series or dataset. The definition of normal is
+                        the right one: it is learned from the series itself.</p>
+                    <p class="card-cost"><strong>Cost:</strong> a fit, with its hyperparameters, for every new series.</p>
+                </article>
+                <article class="card">
+                    <h3>Ignore it</h3>
+                    <p>Foundation models are pretrained once and applied without fitting. They score a series from its
+                        own content.</p>
+                    <p class="card-cost"><strong>Cost:</strong> nothing tells the model which part is normal.</p>
+                </article>
+                <article class="card card-ours">
+                    <h3>Read it</h3>
+                    <p>ICAD is pretrained once and receives the normal data as input, next to the window to score. The
+                        reference sets what normal means, at inference.</p>
+                    <p class="card-cost"><strong>Cost:</strong> none per system. No fitting, no real training data.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== 2. Idea ===================== -->
+    <section class="section section-tint" id="idea">
+        <div class="container">
+            <p class="eyebrow">The idea</p>
+            <h2 class="section-title">What is normal is set by the reference, not by the weights</h2>
+            <p class="lead">The model answers one question for each point of the query: <em>given this reference, how
+                probable is it that an annotator would label this point?</em> Change the reference and the same query
+                gets the opposite verdict. Change the query and the answer is localised to where it departs from
+                the reference.</p>
+
+            <div class="widget" id="cmp-widget">
+                <div class="widget-controls">
+                    <span><label>Query</label>
+                        <span class="seg" data-key="query">
+                            <button class="seg-btn active" data-value="normal">Normal</button>
+                            <button class="seg-btn" data-value="anomalous">With an anomaly</button>
+                        </span></span>
+                    <span><label>Reference</label>
+                        <span class="seg" data-key="ref">
+                            <button class="seg-btn active" data-value="own">Its own series</button>
+                            <button class="seg-btn" data-value="unrelated">Another process</button>
+                        </span></span>
+                </div>
+                <div class="chart-scroll">
+                    <svg id="cmp-svg" viewBox="0 0 888 372" role="img" aria-label="Reference window, query window and the model's anomaly probability for each query point"></svg>
+                </div>
+                <p class="widget-note">Real outputs of one trained model on two samples of its prior; values are in
+                    units of the reference's standard deviation and the shaded span is the label. Over
+                    <span data-fill="normal_queries.n" data-digits="0"></span> normal queries, the mean probability is
+                    <span data-fill="normal_queries.mean_p_own" data-digits="2"></span> with the query's own reference
+                    and <span data-fill="normal_queries.mean_p_unrelated" data-digits="2"></span> with an unrelated
+                    one.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== 3. How ===================== -->
+    <section class="section" id="how">
+        <div class="container">
+            <p class="eyebrow">How it works</p>
+            <h2 class="section-title">One small model, and fixed rules that carry a window to a series</h2>
+            <p class="lead">The model is trained in the manner of prior-data fitted networks: a random process
+                generates the reference and the query, random interventions create the anomalies, and a model of how
+                benchmarks label them widens the labels. Cross-entropy is a proper loss, so the network approximates
+                the posterior probability of a label under that prior. Nothing in it is fitted to real data.</p>
+
+            <div class="figure-wide chart-scroll">
+                <img id="fig-overview" src="assets/fig_overview.svg" alt="Overview: a series at six resolutions, one frozen model comparing query with reference, and the rules that give one score for each point">
+            </div>
+
+            <div class="callouts">
+                <div class="callout"><span class="callout-num">2.7M</span><span class="callout-text">parameters: a 6-layer transformer over patches of 8 points</span></div>
+                <div class="callout"><span class="callout-num">0.37 h</span><span class="callout-text">of training on one GPU, once</span></div>
+                <div class="callout"><span class="callout-num">16.4M</span><span class="callout-text">synthetic training triples, generated on the fly and never repeated</span></div>
+                <div class="callout"><span class="callout-num">0</span><span class="callout-text">real series in training, so no benchmark series can leak</span></div>
+            </div>
+
+            <table class="rules">
+                <thead><tr><th>Inference rule</th><th>What one window lacks</th><th>What the rule does</th></tr></thead>
+                <tbody>
+                    <tr><td>Several references</td><td>Other normal states</td><td>Each query is scored against 16 reference windows from the prefix and keeps its lowest score: a point is normal if any reference explains it.</td></tr>
+                    <tr><td>Calibration</td><td>Comparable channels</td><td>Each channel's 95th-percentile score on its own prefix is subtracted.</td></tr>
+                    <tr><td>Channel root mean square</td><td>Sparse anomalies</td><td>Channels are combined by a root mean square, which dilutes an anomaly present in few channels less than a mean does.</td></tr>
+                    <tr><td>Several resolutions</td><td>Long anomalies</td><td>The series is also scored after downsampling by 2, 4, 8, 16 and 32, on block means and block extremes.</td></tr>
+                    <tr><td>Trusted prefix</td><td>The benchmark's guarantee</td><td>The prefix is declared normal, so its points receive the lowest score of the series.</td></tr>
+                </tbody>
+            </table>
+            <p class="fine">Each rule is tied to a short property that is stated and proved in the paper, and
+                formalised in Lean 4.</p>
+        </div>
+    </section>
+
+    <!-- ===================== 4. Results ===================== -->
+    <section class="section section-tint" id="results">
+        <div class="container">
+            <p class="eyebrow">Does it work?</p>
+            <h2 class="section-title">The highest mean VUS-PR on four of five tracks, with one frozen configuration</h2>
+            <p class="lead">The configuration was frozen before evaluation and run once on each benchmark. Mean
+                VUS-PR, higher is better; the bars of ICAD carry 95% intervals. Hover a bar for its value.</p>
+
+            <div class="chart-card">
+                <div class="legend">
+                    <span><i class="sw" style="background: var(--base)"></i>Best other method</span>
+                    <span><i class="sw" style="background: var(--ours)"></i>ICAD (ours)</span>
+                </div>
+                <div class="chart-scroll"><svg id="bars-a" viewBox="0 0 760 300" role="img" aria-label="Mean VUS-PR of ICAD and of the best other method on four tracks"></svg></div>
+            </div>
+
+            <div class="callouts">
+                <div class="callout"><span class="callout-num"><span data-fill="tracks.3.icad"></span> vs <span data-fill="tracks.3.best_other_value"></span></span>
+                    <span class="callout-text">on TAB-U, against the best other method</span></div>
+                <div class="callout"><span class="callout-num"><span data-fill="tracks.2.icad"></span> vs <span data-fill="tracks.2.best_other_value"></span></span>
+                    <span class="callout-text">on mTSBench</span></div>
+                <div class="callout"><span class="callout-num"><span data-fill="tracks.0.icad"></span> vs <span data-fill="tracks.0.best_other_value"></span></span>
+                    <span class="callout-text">on TSB-AD-U, against the best published entry</span></div>
+                <div class="callout"><span class="callout-num"><span data-fill="tracks.1.icad"></span> vs <span data-fill="tracks.1.best_other_value"></span></span>
+                    <span class="callout-text">on TSB-AD-M, against the best published entry</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== 5. Limit ===================== -->
+    <section class="section" id="limit">
+        <div class="container">
+            <p class="eyebrow">Where it stops, and why</p>
+            <h2 class="section-title">A limit that is predictable and repairable</h2>
+            <div class="split-grid">
+                <div>
+                    <p>On the fifth track, TAB-M, detectors trained per series are ahead. There the normal data are a
+                        <strong>separate recording</strong> and the tests are short.</p>
+                    <p>Every rule of the pipeline treats the prefix and the data after it as one recording of one
+                        process. Where two recordings are joined, the place looks to the model like an anomaly that
+                        never ends, and a short test has no room to avoid it. A count of the windows that cross the
+                        join predicts where the score drops.</p>
+                    <p>Two rules that need no retraining remove it (<strong class="c-ours">ICAD-J</strong>): the
+                        prefix and the later data are scored apart, and their operating points are aligned. PATH was
+                        first used after ICAD-J was finalised, and run once: the same drop appears and the rules
+                        remove it (<span data-fill="separate_prefix.1.icad"></span> to
+                        <span data-fill="separate_prefix.1.icad_j"></span>).</p>
+                </div>
+                <div class="chart-card">
+                    <div class="legend">
+                        <span><i class="sw" style="background: var(--base)"></i>Best other</span>
+                        <span><i class="sw" style="background: var(--ours)"></i>ICAD, frozen</span>
+                        <span><i class="sw" style="background: var(--variant)"></i>ICAD-J</span>
+                        <span><i class="sw sw-dash"></i>Constant score</span>
+                    </div>
+                    <div class="chart-scroll"><svg id="bars-b" viewBox="0 0 480 300" role="img" aria-label="Mean VUS-PR on tracks whose normal data are a separate recording"></svg></div>
+                    <p class="chart-caption">Tracks whose normal data are a separate recording and whose tests are short.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== 6. Use / scope ===================== -->
+    <section class="section section-tint" id="use">
+        <div class="container">
+            <div class="two-col">
+                <div>
+                    <p class="eyebrow">Use it</p>
+                    <h2 class="section-title left">Train once, score anything with a normal prefix</h2>
+                    <div class="code-card">
+                        <div class="code-head"><span>From the repository</span><button class="code-copy" data-target="code-snippet">Copy</button></div>
+<pre id="code-snippet"><code><span class="cm"># the four members of ICAD (0.37 GPU-hours each)</span>
+python scripts/run.py train p9c p9c_s1 p9c_s2 p12a
+
+<span class="cm"># score one track with the frozen configuration</span>
+python -m tsad.cli run --set run.detector=f2_avg \
+    --set run.track=U --set run.split=tuning
+
+<span class="cm"># every experiment of the paper, from cache</span>
+python scripts/run.py --list</code></pre>
+                        <p class="code-foot">Configuration, baselines, analyses and the Lean formalisation are in the
+                            <a href="https://github.com/knoveleng/icad" target="_blank">repository</a>.</p>
+                    </div>
+                </div>
+                <div>
+                    <p class="eyebrow">Scope</p>
+                    <h2 class="section-title left">What the comparison assumes</h2>
+                    <ul class="plain">
+                        <li><strong>A stretch of normal data.</strong> ICAD needs a prefix that is declared normal.
+                            Without one it falls back to windows drawn from the whole series.</li>
+                        <li><strong>One recording.</strong> The frozen pipeline assumes the prefix and the test are
+                            one continuous recording; ICAD-J handles a separate prefix.</li>
+                        <li><strong>One channel at a time.</strong> Each comparison sees one channel; channels are
+                            combined after scoring.</li>
+                        <li><strong>A stated prior.</strong> Every design decision is a statement about the synthetic
+                            prior, which can be read and ablated; removing its annotation model lowers VUS-PR at
+                            equal training steps.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== Gallery ===================== -->
+    <section class="section" id="figures">
+        <div class="container">
+            <details class="gallery">
+                <summary>Figures from the paper</summary>
+                <div class="gallery-grid">
+                    <figure><img src="assets/fig_teaser.svg" alt="Teaser" loading="lazy"><figcaption>ICAD against the best other method of each track.</figcaption></figure>
+                    <figure><img src="assets/fig_ablation.svg" alt="Ablations" loading="lazy"><figcaption>What removing each part of the prior and the pipeline costs.</figcaption></figure>
+                    <figure><img src="assets/fig_join.svg" alt="The join" loading="lazy"><figcaption>Where two recordings are joined, the score drops.</figcaption></figure>
+                    <figure><img src="assets/fig_fresh.svg" alt="New datasets" loading="lazy"><figcaption>The prediction and the rules on datasets not used before.</figcaption></figure>
+                </div>
+            </details>
+        </div>
+    </section>
+
+    <!-- ===================== Citation ===================== -->
+    <section class="section section-tint" id="citation">
+        <div class="container">
+            <h2 class="section-title">Citation</h2>
+            <div class="bibtex">
+                <button class="code-copy" data-target="bibtex-code">Copy</button>
+<pre id="bibtex-code">@misc{normalisrelative2026,
+  title         = {Normal Is Relative: Time-Series Anomaly Detection as In-Context Comparison},
+  author        = {Quy-Anh Dang and Chris Ngo},
+  year          = {2026},
+  eprint        = {XXXX.XXXXX},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/XXXX.XXXXX},
+}</pre>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="https://github.com/knoveleng/icad" target="_blank">GitHub</a>
+            <a class="arxiv-link disabled">Paper (soon)</a>
+            <a href="mailto:quyanh.dang@knoveleng.com">Contact</a>
+        </div>
+        <p>&copy; 2026 Knovel Engineering Lab</p>
+    </footer>
+
+    <div class="tooltip" id="tooltip"></div>
+    <script src="assets/data.js"></script>
+    <script src="compare.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

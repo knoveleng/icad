@@ -1,0 +1,4490 @@
+{
+ "meta": {
+  "analysis": "mtsbench",
+  "command": "python -m tsad.analysis.mtsbench",
+  "commit": "7229b08",
+  "dirty": true,
+  "date": "2026-12-10",
+  "study": {
+   "cells": {
+    "U": [
+     "random",
+     "sqdiff",
+     "var96",
+     "sr",
+     "poly",
+     "kshape",
+     "sub_pca",
+     "tspulse_zs",
+     "time_rcd",
+     "syntropic",
+     "p1_base",
+     "p1_base_previous",
+     "p1_noref",
+     "p1_base_ms",
+     "p1_prev_ms",
+     "p1_noref_ms",
+     "p1_rand1_ms",
+     "p1_rand4_ms",
+     "p3a_ms",
+     "p3b_ms",
+     "p3b_noref_ms",
+     "p4_syn_ms",
+     "p4_mix_ms",
+     "p4_real_ms",
+     "p5a_ms",
+     "p5b_ms",
+     "p5c_ms",
+     "p6a_ms",
+     "p6b_ms",
+     "p6c_ms",
+     "p7a_ms",
+     "p7b_ms",
+     "p7c_ms",
+     "p6c_s1_ms",
+     "p7a_s1_ms",
+     "p8b_ms",
+     "p9a_ms",
+     "p9b_ms",
+     "p9c_ms",
+     "p10a_ms",
+     "p10b_ms",
+     "p11a_ms",
+     "p12a_ms",
+     "p12b_ms",
+     "f_s0",
+     "f_avg",
+     "f_big",
+     "f2_s0",
+     "f2_avg",
+     "ab_nocal",
+     "ab_mean_ch",
+     "ab_noprefix",
+     "ab_pool_mean",
+     "ab_scale1",
+     "ab_scales8",
+     "ab_ref1",
+     "ab_ref4",
+     "ab_refmean",
+     "ab_notrust",
+     "ab_d0",
+     "ab_prior_base",
+     "ab_prior_base64",
+     "ab_prior_margins",
+     "ab_big",
+     "ab_avg2",
+     "ab_avg3",
+     "f2_s1",
+     "f2_s2",
+     "f2_gate",
+     "f_s0_near",
+     "avg_seeds",
+     "avg_priors",
+     "p14c_tr",
+     "p9c_s2_tr",
+     "p9c_s1_tr",
+     "p12a_tr",
+     "p9c_tr_min_mean",
+     "p9c_tr_min_q25",
+     "p9c_tr_min",
+     "p9c_s2_q10_b",
+     "p9c_s1_q10_b",
+     "p9c_s2_min16_b",
+     "p9c_s1_min16_b",
+     "p9c_q25_b",
+     "p9c_q10_b",
+     "p9c_min16_b",
+     "p9c_min32",
+     "p9c_min16",
+     "p9c_min4",
+     "p9c_b_ms",
+     "p9c_x_ms",
+     "p14c_ms",
+     "p14b_ms",
+     "p14a_ms",
+     "p9c_s1_ms",
+     "p9c_s2_ms",
+     "p9c_r16",
+     "p9c_s1_r16",
+     "p9c_s2_r16",
+     "p2_long_ms",
+     "p2_long_prev_ms",
+     "p2_long_noref_ms"
+    ],
+    "M": [
+     "random",
+     "sqdiff",
+     "var96",
+     "pca",
+     "tspulse_zs_m",
+     "time_rcd_m",
+     "syntropic_cw",
+     "timesfm_cw",
+     "chronos_cw",
+     "moment_zs_cw",
+     "p1_base_ms",
+     "p1_prev_ms",
+     "p1_noref_ms",
+     "p1_rand4_ms",
+     "p6c_ms",
+     "p7a_ms",
+     "p9c_ms",
+     "p9c_s1_ms",
+     "p9c_s2_ms",
+     "p9c_min16_b",
+     "p9c_tr_min_q25",
+     "avg_priors",
+     "p9c_tr_d3",
+     "avg_priors_d3",
+     "f_s0",
+     "f_avg",
+     "f_big",
+     "f2_s0",
+     "f2_avg",
+     "f3_s0",
+     "f3_avg",
+     "ab_nocal",
+     "ab_mean_ch",
+     "ab_noprefix",
+     "ab_pool_mean",
+     "ab_scale1",
+     "ab_scales8",
+     "ab_ref1",
+     "ab_ref4",
+     "ab_refmean",
+     "ab_notrust",
+     "ab_d0",
+     "ab_prior_base",
+     "ab_prior_base64",
+     "ab_prior_margins",
+     "ab_big",
+     "ab_avg2",
+     "ab_avg3",
+     "f2_s1",
+     "f2_s2",
+     "f2_gate"
+    ]
+   },
+   "breakdown": {
+    "U": [
+     "p6c_ms",
+     "p6a_ms",
+     "p5a_ms",
+     "p1_rand4_ms",
+     "p7a_ms",
+     "p7b_ms",
+     "p7c_ms",
+     "p1_noref_ms",
+     "time_rcd",
+     "tspulse_zs",
+     "sub_pca",
+     "poly",
+     "var96"
+    ],
+    "against": [
+     "time_rcd",
+     "tspulse_zs",
+     "sub_pca",
+     "poly",
+     "var96"
+    ]
+   },
+   "evalmix": {
+    "cells": [
+     "syntropic",
+     "time_rcd",
+     "p1_rand4_ms",
+     "p7a_ms",
+     "p9c_ms",
+     "p9c_b_ms",
+     "p9c_min16_b",
+     "p9c_q25_b",
+     "p9c_tr_min_q25",
+     "p9c_s1_tr",
+     "p9c_s2_tr",
+     "p12a_tr",
+     "p14c_tr",
+     "avg_seeds",
+     "avg_priors",
+     "f_s0",
+     "f_avg",
+     "f_big",
+     "f2_s0",
+     "f2_avg",
+     "f2_s1",
+     "f2_s2",
+     "f2_gate",
+     "f2_seed3",
+     "f2_dist",
+     "f2_dist_half",
+     "f2_dist_half_s4"
+    ],
+    "published": {
+     "syntropic": 0.669,
+     "time_rcd": 0.522
+    }
+   },
+   "published": {
+    "cells": [
+     "f2_avg",
+     "f2_s0",
+     "f3_avg",
+     "f3_s0",
+     "f2_dist_half",
+     "f2_dist_half_s4",
+     "f3_dist_half",
+     "f3_dist_half_s4",
+     "f8_avg",
+     "f8_s0"
+    ],
+    "top": 16,
+    "against": 5,
+    "win_margin": 0.01
+   },
+   "ablation": {
+    "base": "f2_s0",
+    "win_margin": 0.01,
+    "splits": {
+     "U": [
+      "eval",
+      "tuning",
+      "spare"
+     ],
+     "M": [
+      "eval",
+      "tuning"
+     ]
+    },
+    "rows": {
+     "U": [
+      "f2_avg",
+      "ab_avg3",
+      "ab_avg2",
+      "f2_s0",
+      "f2_s1",
+      "f2_s2",
+      "f2_gate",
+      "f2_seed3",
+      "f2_dist",
+      "f2_dist_half",
+      "f2_dist_half_s4",
+      "f_s0",
+      "ab_noprefix",
+      "ab_notrust",
+      "ab_ref1",
+      "ab_ref4",
+      "ab_refmean",
+      "ab_pool_mean",
+      "ab_scale1",
+      "ab_scales8",
+      "ab_d0",
+      "ab_prior_base",
+      "ab_prior_base64",
+      "ab_prior_margins",
+      "ab_big"
+     ],
+     "M": [
+      "f2_avg",
+      "f3_avg",
+      "ab_avg3",
+      "ab_avg2",
+      "f2_s0",
+      "f3_s0",
+      "f2_s1",
+      "f2_s2",
+      "f2_gate",
+      "f2_seed3",
+      "f2_dist",
+      "f2_dist_half",
+      "f2_dist_half_s4",
+      "f3_dist_half",
+      "f3_dist_half_s4",
+      "f_s0",
+      "ab_nocal",
+      "ab_mean_ch",
+      "ab_noprefix",
+      "ab_notrust",
+      "ab_ref1",
+      "ab_ref4",
+      "ab_refmean",
+      "ab_pool_mean",
+      "ab_scale1",
+      "ab_scales8",
+      "ab_d0",
+      "ab_prior_base",
+      "ab_prior_base64",
+      "ab_prior_margins",
+      "ab_big"
+     ]
+    }
+   },
+   "pipeline": {
+    "track": "U",
+    "split": "eval",
+    "bases": [
+     "time_rcd",
+     "syntropic"
+    ],
+    "ours": [
+     "f2_s0",
+     "f2_avg"
+    ],
+    "win_margin": 0.01
+   },
+   "mtsbench": {
+    "cells": [
+     "f2_avg",
+     "f2_s0",
+     "f3_avg",
+     "f3_s0",
+     "f2_dist_half",
+     "f2_dist_half_s4",
+     "f3_dist_half",
+     "f3_dist_half_s4",
+     "f8_avg",
+     "f8_s0"
+    ],
+    "against": 5,
+    "win_margin": 0.01,
+    "reruns": {
+     "time_rcd_cw": "test",
+     "time_rcd_m": "test",
+     "syntropic_cw": "holdout",
+     "tspulse_zs_m": "test",
+     "axonad": "holdout",
+     "timesfm_cw": "test",
+     "chronos_cw": "test",
+     "moment_zs_cw": "test"
+    },
+    "reproduction": {
+     "pca_default": "PCA",
+     "const": "KNN"
+    }
+   },
+   "heldout": {
+    "ours": [
+     "f2_avg",
+     "f2_s0",
+     "f2_dist_half",
+     "f2_dist_half_s4",
+     "f3_avg",
+     "f3_s0",
+     "f3_dist_half",
+     "f3_dist_half_s4",
+     "f4_avg",
+     "f4_s0",
+     "f4_dist_half",
+     "f4_dist_half_s4",
+     "f8_avg",
+     "f8_s0"
+    ],
+    "posthoc": [
+     "f4_avg",
+     "f4_s0",
+     "f4_dist_half",
+     "f4_dist_half_s4",
+     "f8_avg",
+     "f8_s0"
+    ],
+    "baselines": {
+     "TU": [
+      "syntropic",
+      "time_rcd",
+      "tspulse_zs",
+      "timesfm",
+      "chronos",
+      "moment_zs",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "sub_pca",
+      "kshape",
+      "poly",
+      "sr",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ],
+     "TM": [
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "tspulse_zs_m",
+      "timesfm_cw",
+      "chronos_cw",
+      "moment_zs_cw",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ]
+    },
+    "win_margin": 0.01
+   },
+   "shifted": {
+    "base": "f2_s0",
+    "cells": [
+     "al3_s0",
+     "al3g_s0",
+     "al8_s0",
+     "g2_a",
+     "g4_a",
+     "g2_b",
+     "g4_b",
+     "g2_c",
+     "g4_c",
+     "f5_s0",
+     "g5_a",
+     "g5_b",
+     "g5_c",
+     "g6_b",
+     "x0_s0",
+     "x1_s0",
+     "x2_s0",
+     "f7_s0",
+     "f8_s0",
+     "f9_s0",
+     "f7x_s0"
+    ],
+    "natural": [
+     [
+      "U",
+      "tuning"
+     ],
+     [
+      "U",
+      "spare"
+     ],
+     [
+      "M",
+      "tuning"
+     ]
+    ],
+    "win_margin": 0.01
+   },
+   "hai": {
+    "base": "f2_s0",
+    "cells": [
+     "f5_s0",
+     "f7_s0",
+     "f8_s0",
+     "f9_s0",
+     "f7x_s0",
+     "f4_s0",
+     "x1_s0",
+     "g2_c",
+     "g2_b",
+     "g6_b",
+     "f2_avg",
+     "f8_avg",
+     "pca",
+     "axonad",
+     "cnn",
+     "var96",
+     "sqdiff",
+     "const"
+    ],
+    "tables": [
+     {
+      "split": "dev",
+      "region": "full"
+     },
+     {
+      "split": "chunks_4096",
+      "region": "holdout"
+     },
+     {
+      "split": "chunks_1024",
+      "region": "holdout"
+     }
+    ],
+    "win_margin": 0.01
+   },
+   "tep": {
+    "track": "TE",
+    "title": "Development track TE: Tennessee Eastman simulation runs",
+    "groups": "faults",
+    "base": "f2_s0",
+    "cells": [
+     "f7_s0",
+     "f8_s0",
+     "f2_avg",
+     "f8_avg",
+     "pca",
+     "axonad",
+     "cnn",
+     "var96",
+     "sqdiff",
+     "const"
+    ],
+    "tables": [
+     {
+      "split": "dev",
+      "region": "holdout"
+     }
+    ],
+    "win_margin": 0.01
+   },
+   "path": {
+    "title": "Held-out PATH powertrain sequences: the fixed entries against the frozen pipeline and baselines run by us",
+    "intro": "Every detector reads the nominal sequences of the prefix and then one test sequence (PA: prefix of the test's drive cycle; PB: one prefix of any cycle). Tracks, entries and baselines were fixed before this one run; nothing was developed on PATH. A method covers fewer series where it failed.",
+    "group": "kind",
+    "ours": [
+     "f8_avg",
+     "f8_s0"
+    ],
+    "regions": {
+     "time_rcd_m": "test"
+    },
+    "posthoc": [],
+    "baselines": {
+     "PA": [
+      "f2_avg",
+      "f2_s0",
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ],
+     "PB": [
+      "f2_avg",
+      "f2_s0",
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ]
+    },
+    "win_margin": 0.01
+   },
+   "care": {
+    "title": "Held-out CARE to Compare wind-turbine events: the fixed entries against the frozen pipeline and baselines run by us",
+    "intro": "Every detector reads 20,000 normal-status records of the turbine's training year and then the test: two more weeks of normal-status records followed by the prediction frame up to the end of the labelled event. Track, entries and baselines were fixed before this one run; nothing was developed on CARE. Series are grouped by wind farm. A method covers fewer series where it failed.",
+    "group": "kind",
+    "ours": [
+     "f8_avg",
+     "f8_s0"
+    ],
+    "regions": {
+     "time_rcd_m": "test"
+    },
+    "posthoc": [],
+    "baselines": {
+     "CW": [
+      "f2_avg",
+      "f2_s0",
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ]
+    },
+    "win_margin": 0.01
+   },
+   "metropt": {
+    "title": "Case study on the MetroPT metro-train compressor failures: the fixed entries against the frozen pipeline and baselines run by us",
+    "intro": "Every detector reads the 20,000 records before the test and then the test, which runs from 48 hours before a reported failure to its end. Six series (grouped by dataset: M3 is MetroPT-3, M2 is MetroPT2) are too few for a test of significance; read the per-series values. Fixed before this one run; nothing was developed on MetroPT.",
+    "group": "kind",
+    "ours": [
+     "f8_avg",
+     "f8_s0"
+    ],
+    "regions": {
+     "time_rcd_m": "test"
+    },
+    "posthoc": [],
+    "baselines": {
+     "MP": [
+      "f2_avg",
+      "f2_s0",
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ]
+    },
+    "win_margin": 0.01
+   },
+   "remedy": {
+    "pairs": [
+     [
+      "f8_avg",
+      "f2_avg"
+     ],
+     [
+      "f8_s0",
+      "f2_s0"
+     ]
+    ],
+    "tracks": [
+     {
+      "track": "U",
+      "split": "eval",
+      "region": "full"
+     },
+     {
+      "track": "M",
+      "split": "eval",
+      "region": "full"
+     },
+     {
+      "track": "B",
+      "split": "eval",
+      "region": "holdout"
+     },
+     {
+      "track": "TU",
+      "split": "eval",
+      "region": "holdout"
+     },
+     {
+      "track": "TM",
+      "split": "eval",
+      "region": "holdout",
+      "by_dataset": true
+     }
+    ],
+    "win_margin": 0.01
+   },
+   "join": {
+    "track": "HM",
+    "split": "dev",
+    "before": "f2_s0",
+    "after": "f7_s0",
+    "max_u": 4,
+    "bins_per_window": 4
+   },
+   "paper": {
+    "names": {
+     "f2_avg": "ICAD",
+     "f2_s0": "ICAD-1",
+     "f8_avg": "ICAD-J",
+     "f8_s0": "ICAD-J (one model)",
+     "f3_avg": "ICAD + few-level filter",
+     "f3_s0": "ICAD-1 + few-level filter",
+     "f2_dist_half": "ICAD-D",
+     "f2_dist_half_s4": "ICAD-D (second seed)",
+     "f3_dist_half": "ICAD-D + few-level filter",
+     "f4_avg": "ICAD + Align only",
+     "f4_s0": "ICAD-1 + Align only",
+     "f5_s0": "Split, all resolutions",
+     "f7_s0": "Split",
+     "f9_s0": "ICAD-J (one model) + cross-channel views",
+     "x1_s0": "ICAD-1 + cross-channel views",
+     "CHARM*": "CHARM",
+     "Syntropic*": "Syntropic",
+     "VERITY*": "VERITY",
+     "TimeRCD_MAFT*": "Time-RCD-MAFT",
+     "Time_RCD*": "Time-RCD",
+     "TSPulse (FT)*": "TSPulse-FT",
+     "TSPulse (ZS)*": "TSPulse",
+     "AxonAD*": "AxonAD",
+     "StreamVAE*": "StreamVAE",
+     "MMPAD*": "MMPAD",
+     "xLSTMAD*": "xLSTMAD",
+     "MOMENT (ZS)": "MOMENT",
+     "MOMENT (FT)": "MOMENT-FT",
+     "syntropic": "Syntropic",
+     "syntropic_cw": "Syntropic-C",
+     "time_rcd": "Time-RCD",
+     "time_rcd_cw": "Time-RCD-C",
+     "time_rcd_m": "Time-RCD-M",
+     "tspulse_zs": "TSPulse",
+     "tspulse_zs_m": "TSPulse",
+     "timesfm": "TimesFM",
+     "chronos": "Chronos",
+     "moment_zs": "MOMENT",
+     "timesfm_cw": "TimesFM-C",
+     "chronos_cw": "Chronos-C",
+     "moment_zs_cw": "MOMENT-C",
+     "axonad": "AxonAD",
+     "cnn": "CNN",
+     "lstmad": "LSTMAD",
+     "omnianomaly": "OmniAnomaly",
+     "pca": "PCA",
+     "sub_pca": "Sub-PCA",
+     "kshape": "KShapeAD",
+     "poly": "POLY",
+     "sr": "SR",
+     "var96": "MovVar",
+     "sqdiff": "SqDiff",
+     "random": "Random",
+     "const": "Constant"
+    }
+   },
+   "examples": {
+    "checkpoint": "cache/train/p9c/ckpt.pt",
+    "seed": 7,
+    "n": 48,
+    "show": {
+     "anomalous": 16,
+     "normal": 17
+    }
+   },
+   "training": {
+    "runs": {
+     "seed0": "p9c",
+     "seed1": "p9c_s1",
+     "seed2": "p9c_s2",
+     "intermittent": "p12a",
+     "distilled": "p16b",
+     "distilled_s4": "p16d",
+     "base_prior": "p1_base",
+     "base_prior_steps": "p18_base",
+     "margins_only": "p7a",
+     "large": "p15a"
+    }
+   },
+   "check": {
+    "skip": [
+     "join",
+     "examples"
+    ]
+   },
+   "headline": "VUS-PR",
+   "columns": [
+    "VUS-PR",
+    "AUC-PR",
+    "VUS-ROC",
+    "AUC-ROC",
+    "Standard-F1",
+    "PA-F1"
+   ],
+   "bootstrap": {
+    "n": 2000,
+    "seed": 0
+   },
+   "rank_min_coverage": 0.9,
+   "names": {
+    "detectors": {
+     "random": "Random score",
+     "const": "Constant score",
+     "syntropic_cw": "Syntropic (prefix statistics + Time-RCD, per channel, mean over channels; reads the train split)",
+     "time_rcd_cw": "Time-RCD (zero-shot, univariate checkpoint per channel, mean over channels)",
+     "pca_default": "PCA (wrapper defaults)",
+     "sqdiff": "Squared difference",
+     "var96": "Moving variance (96)",
+     "sr": "SR",
+     "poly": "POLY",
+     "kshape": "KShapeAD",
+     "sub_pca": "Sub-PCA",
+     "pca": "PCA",
+     "tspulse_zs": "TSPulse (zero-shot)",
+     "tspulse_zs_m": "TSPulse (zero-shot)",
+     "timesfm": "TimesFM (zero-shot, one-step forecast error)",
+     "chronos": "Chronos (zero-shot, one-step forecast error)",
+     "moment_zs": "MOMENT (zero-shot, reconstruction error)",
+     "timesfm_cw": "TimesFM (zero-shot, per channel, mean over channels)",
+     "chronos_cw": "Chronos (zero-shot, per channel, mean over channels)",
+     "moment_zs_cw": "MOMENT (zero-shot, per channel, mean over channels)",
+     "time_rcd": "Time-RCD (zero-shot)",
+     "syntropic": "Syntropic (prefix statistics + Time-RCD)",
+     "time_rcd_m": "Time-RCD (zero-shot, multivariate checkpoint)",
+     "p1_base": "Ours P1, prefix reference, 1 scale",
+     "p1_base_previous": "Ours P1, previous-window reference, 1 scale",
+     "p1_noref": "Ours P1, no reference, 1 scale",
+     "p1_base_ms": "Ours P1, prefix reference, 6 scales",
+     "p1_prev_ms": "Ours P1, previous-window reference, 6 scales",
+     "p1_noref_ms": "Ours P1, no reference, 6 scales",
+     "p1_rand1_ms": "Ours P1, 1 random reference, 6 scales",
+     "p1_rand4_ms": "Ours P1, 4 random references, 6 scales",
+     "p3a_ms": "Ours P3a, 3 context windows, 6 scales",
+     "p3b_ms": "Ours P3b, 3 context windows, wider prior, 6 scales",
+     "p3b_noref_ms": "Ours P3b, no reference, wider prior, 6 scales",
+     "p6c_s1_ms": "Ours P6c, training seed 1, 4 random references, 6 scales",
+     "p7a_s1_ms": "Ours P7a, training seed 1, 4 random references, 6 scales",
+     "p8b_ms": "Ours P8b, P7a prior, 60-minute training, 4 random references, 6 scales",
+     "p9a_ms": "Ours P9a, P7a prior and piecewise-constant levels, 4 random references, 6 scales",
+     "p9b_ms": "Ours P9b, P7a prior and intermittent activity, 4 random references, 6 scales",
+     "p9c_ms": "Ours P9c, P7a prior and frequent outliers, 4 random references, 6 scales",
+     "p10b_ms": "Ours P10b, P7a prior, 14M-parameter model, learning rate 3e-4, 4 random references, 6 scales",
+     "p10a_ms": "Ours P10a, P7a prior, 14M-parameter model, learning rate 1e-3 (did not train), 4 random references, 6 scales",
+     "p11a_ms": "Ours P11a, P7a prior and fast intermittent activity, 4 random references, 6 scales",
+     "p12a_ms": "Ours P12a, candidate prior (margins, outliers, fast intermittent activity), one reference window, 4 random draws, 6 scales",
+     "p12b_ms": "Ours P12b, candidate prior, three reference windows read jointly, 4 random draws, 6 scales",
+     "p9c_s1_ms": "Ours P9c, training seed 1, 4 random references, 6 scales",
+     "p9c_s2_ms": "Ours P9c, training seed 2, 4 random references, 6 scales",
+     "p9c_r16": "Ours P9c, 16 random references, 6 scales",
+     "p9c_s1_r16": "Ours P9c, training seed 1, 16 random references, 6 scales",
+     "p9c_s2_r16": "Ours P9c, training seed 2, 16 random references, 6 scales",
+     "p14a_ms": "Ours P14a, margins 1-32 and frequent outliers, 4 random references, 6 scales",
+     "p14b_ms": "Ours P14b, margins 1-128 and outliers in 30% of series, 4 random references, 6 scales",
+     "p14c_ms": "Ours P14c, P14a prior with the 14M model, 4 random references, 6 scales",
+     "p9c_x_ms": "Ours P9c, extremum-preserving pooling, 4 random references, 6 scales",
+     "p9c_b_ms": "Ours P9c, mean and extremum-preserving pooling, 4 random references, 6 scales",
+     "p9c_min4": "Ours P9c, 4 random references combined by minimum, 6 scales",
+     "p9c_min16": "Ours P9c, 16 random references combined by minimum, 6 scales",
+     "p9c_min32": "Ours P9c, 32 random references combined by minimum, 6 scales",
+     "p9c_min16_b": "Ours P9c, 16 references by minimum, mean and extremum pooling, 6 scales",
+     "p9c_q10_b": "Ours P9c, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+     "p9c_q25_b": "Ours P9c, 25th percentile over 16 references, mean and extremum pooling, 6 scales",
+     "p9c_s1_min16_b": "Ours P9c seed 1, 16 references by minimum, mean and extremum pooling, 6 scales",
+     "p9c_s2_min16_b": "Ours P9c seed 2, 16 references by minimum, mean and extremum pooling, 6 scales",
+     "p9c_s1_q10_b": "Ours P9c seed 1, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+     "p9c_s2_q10_b": "Ours P9c seed 2, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+     "p9c_tr_min": "Ours P9c, 16 prefix references by minimum (random fallback: minimum), both poolings",
+     "p9c_tr_min_q25": "Ours P9c, 16 prefix references by minimum (random fallback: 25th percentile), both poolings",
+     "p9c_tr_min_mean": "Ours P9c, 16 prefix references by minimum (random fallback: mean), both poolings",
+     "p12a_tr": "Ours P12a (with intermittent activity), prefix references by minimum, fallback 25th percentile, both poolings",
+     "p9c_s1_tr": "Ours P9c seed 1, prefix references by minimum, fallback 25th percentile, both poolings",
+     "p9c_s2_tr": "Ours P9c seed 2, prefix references by minimum, fallback 25th percentile, both poolings",
+     "p14c_tr": "Ours P14c (14M), prefix references by minimum, fallback 25th percentile, both poolings",
+     "avg_seeds": "Ours, mean of three training seeds (P9c prior), best inference",
+     "avg_priors": "Ours, mean of three P9c seeds and the P12a model, best inference",
+     "p9c_tr_d3": "Ours P9c, best inference, two-valued channels not scored",
+     "p9c_s1_tr_d3": "Ours P9c seed 1, best inference, two-valued channels not scored",
+     "p9c_s2_tr_d3": "Ours P9c seed 2, best inference, two-valued channels not scored",
+     "p12a_tr_d3": "Ours P12a, best inference, two-valued channels not scored",
+     "avg_priors_d3": "Ours, mean of three P9c seeds and the P12a model, two-valued channels not scored",
+     "f_s0": "Ours, single model (seed 0), frozen inference",
+     "f_s0_near": "Ours, single model (seed 0), frozen inference with nearest prefix windows as references",
+     "f_s1": "Ours, single model (seed 1), frozen inference",
+     "f_s2": "Ours, single model (seed 2), frozen inference",
+     "f_gate": "Ours, intermittent-activity prior, frozen inference",
+     "f_avg": "Ours, mean of four models, frozen inference",
+     "f_big": "Ours, one 14M model on the mixture prior, frozen inference",
+     "f2_s0": "Ours, single model (seed 0), frozen inference + prefix calibration + RMS over channels",
+     "f2_avg": "Ours, mean of four models, frozen inference + prefix calibration + RMS over channels",
+     "ab_nocal": "Ablation of the frozen single model: no prefix calibration",
+     "ab_mean_ch": "Ablation of the frozen single model: mean over channels instead of RMS",
+     "ab_noprefix": "Ablation of the frozen single model: no training prefix: 16 random windows of the series as references (25th percentile), no calibration",
+     "ab_pool_mean": "Ablation of the frozen single model: mean pooling only",
+     "ab_scale1": "Ablation of the frozen single model: native resolution only",
+     "ab_scales8": "Ablation of the frozen single model: resolutions 1 to 8",
+     "ab_ref1": "Ablation of the frozen single model: 1 prefix reference",
+     "ab_ref4": "Ablation of the frozen single model: 4 prefix references",
+     "ab_refmean": "Ablation of the frozen single model: references combined by mean instead of minimum",
+     "ab_notrust": "Ablation of the frozen single model: prefix not trusted",
+     "ab_d0": "Ablation of the frozen single model: two-valued channels scored",
+     "ab_prior_base": "Ablation of the frozen single model: base prior (no label margins, no frequent outliers)",
+     "ab_prior_base64": "The same ablation retrained on the current generator with the step budget of the frozen model (64,000 steps)",
+     "ab_prior_margins": "Ablation of the frozen single model: prior with label margins, without frequent outliers",
+     "ab_big": "Ablation of the frozen single model: 14M-parameter model on the mixture prior",
+     "ab_avg2": "Ablation of the frozen single model: mean of two models (seeds 0, 1)",
+     "ab_avg3": "Ablation of the frozen single model: mean of three models (seeds 0, 1, 2)",
+     "f3_s0": "Post-evaluation variant: single model (seed 0), channels with fewer than 32 distinct values left out",
+     "f3_avg": "Post-evaluation variant: mean of four models, channels with fewer than 32 distinct values left out",
+     "f2_s1": "Ours, single model (seed 1), frozen inference + prefix calibration + RMS over channels",
+     "f2_dist": "Ours, one model distilled from the four (teachers only), frozen inference settings",
+     "f2_dist_half": "Ours, one model distilled from the four (half teachers, half labels), frozen inference settings",
+     "f2_seed3": "Ours, single model (seed 3, intermittent-activity prior; control for the distilled model)",
+     "f2_dist_half_s4": "Ours, one model distilled from the four (half teachers, half labels), student seed 4",
+     "axonad": "AxonAD (trained per series on the prefix, TSB-AD hyperparameters)",
+     "cnn": "CNN (trained per series on the prefix, TSB-AD hyperparameters)",
+     "lstmad": "LSTMAD (trained per series on the prefix, TSB-AD hyperparameters)",
+     "omnianomaly": "OmniAnomaly (trained per series on the prefix, TSB-AD hyperparameters)",
+     "f3_dist_half": "Post-evaluation variant: one model distilled from the four, channels with fewer than 32 distinct values left out",
+     "f4_avg": "Post-hoc variant: mean of four models + operating-point alignment",
+     "f4_s0": "Post-hoc variant: single model (seed 0) + operating-point alignment",
+     "f4_dist_half": "Post-hoc variant: one model distilled from the four + operating-point alignment",
+     "f4_dist_half_s4": "Post-hoc variant: one model distilled from the four (student seed 4) + operating-point alignment",
+     "g2_a": "P17a: prior with operating-point gaps, frozen inference",
+     "g4_a": "P17a + alignment",
+     "g2_b": "P17b: gaps in the prior + self-scaled query view, frozen inference",
+     "g4_b": "P17b + alignment",
+     "g2_c": "P17c: self-scaled query view only, frozen inference",
+     "g4_c": "P17c + alignment",
+     "f5_s0": "Single model, no query window across the prefix boundary",
+     "f7_s0": "Single model, prefix and later data scored apart",
+     "f8_s0": "Post-hoc variant: single model, prefix and later data scored apart + alignment",
+     "f8_avg": "Post-hoc variant: mean of four models, prefix and later data scored apart + alignment",
+     "f9_s0": "Single model, prefix and later data scored apart + alignment + cross-channel views",
+     "f7x_s0": "Single model, prefix and later data scored apart + cross-channel views",
+     "g5_a": "P17a, no query window across the prefix boundary",
+     "g5_b": "P17b, no query window across the prefix boundary",
+     "g5_c": "P17c, no query window across the prefix boundary",
+     "g6_b": "P17b + alignment, no query window across the prefix boundary",
+     "x0_s0": "Single model + cross-channel residual views (ridge 0.01)",
+     "x1_s0": "Single model + cross-channel residual views (ridge 0.1)",
+     "x2_s0": "Single model + cross-channel residual views (ridge 1.0)",
+     "al3_s0": "Single model + alignment (gate 3 sd, offset)",
+     "al3g_s0": "Single model + alignment (gate 3 sd, offset and spread)",
+     "al8_s0": "Single model + alignment (gate 8 sd, offset)",
+     "f3_dist_half_s4": "Post-evaluation variant: one model distilled from the four (student seed 4), channels with fewer than 32 distinct values left out",
+     "f2_s2": "Ours, single model (seed 2), frozen inference + prefix calibration + RMS over channels",
+     "f2_gate": "Ours, single model (intermittent-activity prior), frozen inference + prefix calibration + RMS over channels",
+     "p7a_ms": "Ours P7a, label margins always and up to 128, 4 random references, 6 scales",
+     "p7b_ms": "Ours P7b, label margins always, 4 to 64, 4 random references, 6 scales",
+     "p7c_ms": "Ours P7c, label margins always and up to 32, frequent outliers, 4 random references, 6 scales",
+     "p6a_ms": "Ours P6a, label margins always, 4 random references, 6 scales",
+     "p6b_ms": "Ours P6b, label margins up to 32, 4 random references, 6 scales",
+     "p6c_ms": "Ours P6c, label margins always and up to 32, 4 random references, 6 scales",
+     "p5a_ms": "Ours P5a, label margins, 4 random references, 6 scales",
+     "p5b_ms": "Ours P5b, persistent changes, 4 random references, 6 scales",
+     "p5c_ms": "Ours P5c, label margins and persistent changes, 4 random references, 6 scales",
+     "p4_syn_ms": "Ours P4, synthetic only, 4 random references, 6 scales",
+     "p4_mix_ms": "Ours P4, half real corpus, 4 random references, 6 scales",
+     "p4_real_ms": "Ours P4, real corpus only, 4 random references, 6 scales",
+     "p2_long_ms": "Ours P2, prefix reference, 6 scales",
+     "p2_long_prev_ms": "Ours P2, previous-window reference, 6 scales",
+     "p2_long_noref_ms": "Ours P2, no reference, 6 scales"
+    }
+   }
+  },
+  "metrics": {
+   "vus": {
+    "version": "opt",
+    "thre": 250
+   },
+   "include": [
+    "VUS-PR",
+    "AUC-PR",
+    "VUS-ROC",
+    "AUC-ROC",
+    "Standard-F1",
+    "PA-F1",
+    "Event-based-F1"
+   ]
+  }
+ },
+ "results": {
+  "track": "B",
+  "headline": "VUS-PR",
+  "unit": "fraction",
+  "n": 344,
+  "n_datasets": 19,
+  "sliding_window": 100,
+  "win_margin": 0.01,
+  "methods": {
+   "ALLM4TS": {
+    "mean": 0.2783626649328622,
+    "mean_of_datasets": 0.2618469132634303,
+    "n": 344,
+    "ours": false
+   },
+   "AnomalyTransformer": {
+    "mean": 0.15276016266567943,
+    "mean_of_datasets": 0.17361190244022764,
+    "n": 344,
+    "ours": false
+   },
+   "AutoEncoder": {
+    "mean": 0.23199822012629404,
+    "mean_of_datasets": 0.25030740029449133,
+    "n": 344,
+    "ours": false
+   },
+   "CBLOF": {
+    "mean": 0.20812293167076287,
+    "mean_of_datasets": 0.25400150000079497,
+    "n": 344,
+    "ours": false
+   },
+   "CNN": {
+    "mean": 0.2913510823318939,
+    "mean_of_datasets": 0.3211183625232706,
+    "n": 344,
+    "ours": false
+   },
+   "COPOD": {
+    "mean": 0.18963719097966864,
+    "mean_of_datasets": 0.2479630529054241,
+    "n": 344,
+    "ours": false
+   },
+   "Donut": {
+    "mean": 0.22825692967897407,
+    "mean_of_datasets": 0.26461149322224475,
+    "n": 344,
+    "ours": false
+   },
+   "EIF": {
+    "mean": 0.20586748846941713,
+    "mean_of_datasets": 0.2510780948021618,
+    "n": 344,
+    "ours": false
+   },
+   "FITS": {
+    "mean": 0.2208432896392594,
+    "mean_of_datasets": 0.24927397423669329,
+    "n": 344,
+    "ours": false
+   },
+   "HBOS": {
+    "mean": 0.18857660177718824,
+    "mean_of_datasets": 0.23901394347332286,
+    "n": 344,
+    "ours": false
+   },
+   "IForest": {
+    "mean": 0.2832163037310969,
+    "mean_of_datasets": 0.29953869039782266,
+    "n": 344,
+    "ours": false
+   },
+   "KMeansAD": {
+    "mean": 0.2642145213631533,
+    "mean_of_datasets": 0.2993986931541693,
+    "n": 344,
+    "ours": false
+   },
+   "KNN": {
+    "mean": 0.18795102855740858,
+    "mean_of_datasets": 0.2278876263999879,
+    "n": 344,
+    "ours": false
+   },
+   "LOF": {
+    "mean": 0.17313236700209597,
+    "mean_of_datasets": 0.19842048767747467,
+    "n": 344,
+    "ours": false
+   },
+   "LSTMAD": {
+    "mean": 0.26720594660335634,
+    "mean_of_datasets": 0.3148417717771446,
+    "n": 344,
+    "ours": false
+   },
+   "MCD": {
+    "mean": 0.23617104836604225,
+    "mean_of_datasets": 0.29150852274768013,
+    "n": 344,
+    "ours": false
+   },
+   "OCSVM": {
+    "mean": 0.21606801849763307,
+    "mean_of_datasets": 0.26424568520953046,
+    "n": 344,
+    "ours": false
+   },
+   "OFA": {
+    "mean": 0.3221559839692117,
+    "mean_of_datasets": 0.3127350972145513,
+    "n": 344,
+    "ours": false
+   },
+   "OmniAnomaly": {
+    "mean": 0.34738713013321504,
+    "mean_of_datasets": 0.3283786686657125,
+    "n": 344,
+    "ours": false
+   },
+   "PCA": {
+    "mean": 0.3477821340140858,
+    "mean_of_datasets": 0.3285796398260458,
+    "n": 344,
+    "ours": false
+   },
+   "RobustPCA": {
+    "mean": 0.19702009967253456,
+    "mean_of_datasets": 0.23609057751557852,
+    "n": 344,
+    "ours": false
+   },
+   "TimesNet": {
+    "mean": 0.23168254270581606,
+    "mean_of_datasets": 0.2621634342091321,
+    "n": 344,
+    "ours": false
+   },
+   "TranAD": {
+    "mean": 0.25161553945858867,
+    "mean_of_datasets": 0.2916240749618826,
+    "n": 344,
+    "ours": false
+   },
+   "USAD": {
+    "mean": 0.24935454662116657,
+    "mean_of_datasets": 0.28904005479996414,
+    "n": 344,
+    "ours": false
+   },
+   "f2_avg": {
+    "mean": 0.5081521018861221,
+    "mean_of_datasets": 0.4946184083299025,
+    "n": 344,
+    "ours": true,
+    "ci": {
+     "est": 0.5081521018861221,
+     "lo": 0.47785626044677015,
+     "hi": 0.5413381473192139,
+     "se": 0.016355845469357762
+    }
+   },
+   "f2_s0": {
+    "mean": 0.4903484238826092,
+    "mean_of_datasets": 0.4751853314570031,
+    "n": 344,
+    "ours": true,
+    "ci": {
+     "est": 0.4903484238826092,
+     "lo": 0.45942075522048303,
+     "hi": 0.5224644802906897,
+     "se": 0.016295092924148456
+    }
+   },
+   "f3_avg": {
+    "mean": 0.5139010159875328,
+    "mean_of_datasets": 0.4978659342163134,
+    "n": 344,
+    "ours": true,
+    "ci": {
+     "est": 0.5139010159875328,
+     "lo": 0.4827995799952926,
+     "hi": 0.5472161231829958,
+     "se": 0.01644523652533607
+    }
+   },
+   "f3_s0": {
+    "mean": 0.49530652364532624,
+    "mean_of_datasets": 0.477737657458196,
+    "n": 344,
+    "ours": true,
+    "ci": {
+     "est": 0.49530652364532624,
+     "lo": 0.4644563793215205,
+     "hi": 0.5277148417362669,
+     "se": 0.016392146101827335
+    }
+   },
+   "f2_dist_half": {
+    "mean": 0.5017518857125884,
+    "mean_of_datasets": 0.49871853896023915,
+    "n": 344,
+    "ours": true,
+    "ci": {
+     "est": 0.5017518857125884,
+     "lo": 0.47193156166685934,
+     "hi": 0.5353556147683967,
+     "se": 0.016486935526043186
+    }
+   },
+   "f2_dist_half_s4": {
+    "mean": 0.5044329965989355,
+    "mean_of_datasets": 0.5014723620206002,
+    "n": 344,
+    "ours": true,
+    "ci": {
+     "est": 0.5044329965989355,
+     "lo": 0.4738998230183528,
+     "hi": 0.5381963956652905,
+     "se": 0.016416369497809655
+    }
+   },
+   "f3_dist_half": {
+    "mean": 0.5083595808578655,
+    "mean_of_datasets": 0.5011658476744817,
+    "n": 344,
+    "ours": true,
+    "ci": {
+     "est": 0.5083595808578655,
+     "lo": 0.47809197408676657,
+     "hi": 0.5424147338696862,
+     "se": 0.01665084054044588
+    }
+   },
+   "f3_dist_half_s4": {
+    "mean": 0.5108294354854905,
+    "mean_of_datasets": 0.503333873200277,
+    "n": 344,
+    "ours": true,
+    "ci": {
+     "est": 0.5108294354854905,
+     "lo": 0.48030806224867123,
+     "hi": 0.5448720043370266,
+     "se": 0.016640928857351512
+    }
+   },
+   "f8_avg": {
+    "mean": 0.52164737950879,
+    "mean_of_datasets": 0.5090901023332131,
+    "n": 344,
+    "ours": true,
+    "ci": {
+     "est": 0.52164737950879,
+     "lo": 0.4894326090259502,
+     "hi": 0.5551122243485889,
+     "se": 0.016710004756591134
+    }
+   },
+   "f8_s0": {
+    "mean": 0.4990345393792793,
+    "mean_of_datasets": 0.48713536270287794,
+    "n": 344,
+    "ours": true,
+    "ci": {
+     "est": 0.4990345393792793,
+     "lo": 0.46752837571393824,
+     "hi": 0.5322014016970208,
+     "se": 0.016608454639219332
+    }
+   }
+  },
+  "oracle": {
+   "mean": 0.5235639040067805,
+   "mean_of_datasets": 0.5485746960780076,
+   "n": 344
+  },
+  "best_published": "PCA",
+  "comparisons": {
+   "f2_avg": {
+    "PCA": {
+     "diff": {
+      "est": 0.1603699678720363,
+      "lo": 0.1316931437195809,
+      "hi": 0.19084018560507376,
+      "se": 0.014962584472319398
+     },
+     "p_wilcoxon": 1.997432427926863e-20,
+     "wins": 225,
+     "losses": 86
+    },
+    "OmniAnomaly": {
+     "diff": {
+      "est": 0.16076497175290713,
+      "lo": 0.1318681095087586,
+      "hi": 0.1908459838864125,
+      "se": 0.014944908551782914
+     },
+     "p_wilcoxon": 1.2317112612128944e-20,
+     "wins": 227,
+     "losses": 85
+    },
+    "OFA": {
+     "diff": {
+      "est": 0.18599611791691048,
+      "lo": 0.15584759766437967,
+      "hi": 0.21626530576737507,
+      "se": 0.015350565884117576
+     },
+     "p_wilcoxon": 1.6178527099969558e-26,
+     "wins": 241,
+     "losses": 76
+    },
+    "CNN": {
+     "diff": {
+      "est": 0.21680101955422829,
+      "lo": 0.19009917761419343,
+      "hi": 0.24461466488353512,
+      "se": 0.014088495933224698
+     },
+     "p_wilcoxon": 1.7268518749129454e-40,
+     "wins": 279,
+     "losses": 43
+    },
+    "IForest": {
+     "diff": {
+      "est": 0.22493579815502524,
+      "lo": 0.19698066048558194,
+      "hi": 0.25491683158403194,
+      "se": 0.015117848687158621
+     },
+     "p_wilcoxon": 1.80914637179343e-36,
+     "wins": 273,
+     "losses": 53
+    }
+   },
+   "f2_s0": {
+    "PCA": {
+     "diff": {
+      "est": 0.14256628986852335,
+      "lo": 0.11447407839265318,
+      "hi": 0.170796454753789,
+      "se": 0.014193140060989587
+     },
+     "p_wilcoxon": 1.3014754820574926e-17,
+     "wins": 217,
+     "losses": 96
+    },
+    "OmniAnomaly": {
+     "diff": {
+      "est": 0.14296129374939423,
+      "lo": 0.11519414949651169,
+      "hi": 0.17148373972583084,
+      "se": 0.014182152329136473
+     },
+     "p_wilcoxon": 6.891207162928213e-18,
+     "wins": 218,
+     "losses": 93
+    },
+    "OFA": {
+     "diff": {
+      "est": 0.16819243991339758,
+      "lo": 0.13890088108506982,
+      "hi": 0.19672218164766261,
+      "se": 0.01472414573923653
+     },
+     "p_wilcoxon": 3.533322965663374e-23,
+     "wins": 231,
+     "losses": 87
+    },
+    "CNN": {
+     "diff": {
+      "est": 0.19899734155071538,
+      "lo": 0.17383168036518878,
+      "hi": 0.22594677996375592,
+      "se": 0.013598450897651972
+     },
+     "p_wilcoxon": 3.6237906710132077e-39,
+     "wins": 276,
+     "losses": 46
+    },
+    "IForest": {
+     "diff": {
+      "est": 0.20713212015151228,
+      "lo": 0.1783981220306943,
+      "hi": 0.23788836062326205,
+      "se": 0.015153172724847012
+     },
+     "p_wilcoxon": 5.2942257973822374e-33,
+     "wins": 264,
+     "losses": 61
+    }
+   },
+   "f3_avg": {
+    "PCA": {
+     "diff": {
+      "est": 0.16611888197344699,
+      "lo": 0.1373638197000435,
+      "hi": 0.19667130486890538,
+      "se": 0.015175565586800905
+     },
+     "p_wilcoxon": 6.136904590913487e-21,
+     "wins": 225,
+     "losses": 87
+    },
+    "OmniAnomaly": {
+     "diff": {
+      "est": 0.1665138858543178,
+      "lo": 0.13764304422784995,
+      "hi": 0.19703226540156513,
+      "se": 0.015156842855548469
+     },
+     "p_wilcoxon": 3.5892727787294495e-21,
+     "wins": 227,
+     "losses": 85
+    },
+    "OFA": {
+     "diff": {
+      "est": 0.19174503201832113,
+      "lo": 0.1612108390787308,
+      "hi": 0.22233282415586456,
+      "se": 0.015635961948415825
+     },
+     "p_wilcoxon": 3.95297276314458e-26,
+     "wins": 240,
+     "losses": 78
+    },
+    "CNN": {
+     "diff": {
+      "est": 0.222549933655639,
+      "lo": 0.19570239295748476,
+      "hi": 0.25064384967473097,
+      "se": 0.014251031551982027
+     },
+     "p_wilcoxon": 4.1404713542182215e-41,
+     "wins": 279,
+     "losses": 41
+    },
+    "IForest": {
+     "diff": {
+      "est": 0.2306847122564359,
+      "lo": 0.20158801560453868,
+      "hi": 0.26148837415315074,
+      "se": 0.015389594319053073
+     },
+     "p_wilcoxon": 2.5504021487564613e-36,
+     "wins": 271,
+     "losses": 56
+    }
+   },
+   "f3_s0": {
+    "PCA": {
+     "diff": {
+      "est": 0.14752438963124034,
+      "lo": 0.1197644559294424,
+      "hi": 0.176860756178306,
+      "se": 0.014409309743735164
+     },
+     "p_wilcoxon": 4.5833950969773935e-18,
+     "wins": 218,
+     "losses": 97
+    },
+    "OmniAnomaly": {
+     "diff": {
+      "est": 0.14791939351211117,
+      "lo": 0.11978383869765438,
+      "hi": 0.1765510563288987,
+      "se": 0.014398209826445709
+     },
+     "p_wilcoxon": 2.326564808588692e-18,
+     "wins": 219,
+     "losses": 94
+    },
+    "OFA": {
+     "diff": {
+      "est": 0.17315053967611452,
+      "lo": 0.14332625827215775,
+      "hi": 0.2021004299919038,
+      "se": 0.015014006754884924
+     },
+     "p_wilcoxon": 1.2679778841097993e-22,
+     "wins": 229,
+     "losses": 90
+    },
+    "CNN": {
+     "diff": {
+      "est": 0.20395544131343232,
+      "lo": 0.1779511358137101,
+      "hi": 0.23044770100666787,
+      "se": 0.01379313390590738
+     },
+     "p_wilcoxon": 1.3599118168474655e-39,
+     "wins": 277,
+     "losses": 44
+    },
+    "IForest": {
+     "diff": {
+      "est": 0.21209021991422922,
+      "lo": 0.1827840168801572,
+      "hi": 0.24347278774746034,
+      "se": 0.015402570342523444
+     },
+     "p_wilcoxon": 6.272926635996901e-33,
+     "wins": 260,
+     "losses": 63
+    }
+   },
+   "f2_dist_half": {
+    "PCA": {
+     "diff": {
+      "est": 0.15396975169850255,
+      "lo": 0.12221910022738602,
+      "hi": 0.18557741372758293,
+      "se": 0.016216862168096608
+     },
+     "p_wilcoxon": 6.541687167874319e-17,
+     "wins": 224,
+     "losses": 97
+    },
+    "OmniAnomaly": {
+     "diff": {
+      "est": 0.15436475557937337,
+      "lo": 0.12269041081131829,
+      "hi": 0.18581886319419166,
+      "se": 0.016208316498123824
+     },
+     "p_wilcoxon": 5.056767051876631e-17,
+     "wins": 224,
+     "losses": 96
+    },
+    "OFA": {
+     "diff": {
+      "est": 0.17959590174337675,
+      "lo": 0.14839466412326213,
+      "hi": 0.21222636534789346,
+      "se": 0.01638218054107128
+     },
+     "p_wilcoxon": 8.994072871533436e-23,
+     "wins": 237,
+     "losses": 86
+    },
+    "CNN": {
+     "diff": {
+      "est": 0.21040080338069453,
+      "lo": 0.18158558320371482,
+      "hi": 0.2396037981016796,
+      "se": 0.015057111844642746
+     },
+     "p_wilcoxon": 6.292209343839487e-36,
+     "wins": 271,
+     "losses": 54
+    },
+    "IForest": {
+     "diff": {
+      "est": 0.21853558198149142,
+      "lo": 0.18955454884461,
+      "hi": 0.24861355482616787,
+      "se": 0.015503395068696075
+     },
+     "p_wilcoxon": 2.1287839985526354e-34,
+     "wins": 272,
+     "losses": 57
+    }
+   },
+   "f2_dist_half_s4": {
+    "PCA": {
+     "diff": {
+      "est": 0.15665086258484967,
+      "lo": 0.12444212822726497,
+      "hi": 0.18894853449919533,
+      "se": 0.01620740183254933
+     },
+     "p_wilcoxon": 5.568505302612642e-18,
+     "wins": 227,
+     "losses": 94
+    },
+    "OmniAnomaly": {
+     "diff": {
+      "est": 0.1570458664657205,
+      "lo": 0.1247840903781384,
+      "hi": 0.18938604766232614,
+      "se": 0.01619513931264065
+     },
+     "p_wilcoxon": 4.127917806961472e-18,
+     "wins": 225,
+     "losses": 94
+    },
+    "OFA": {
+     "diff": {
+      "est": 0.18227701262972384,
+      "lo": 0.15199323487651104,
+      "hi": 0.21369973068460213,
+      "se": 0.01631130246161115
+     },
+     "p_wilcoxon": 5.676671883399922e-24,
+     "wins": 240,
+     "losses": 82
+    },
+    "CNN": {
+     "diff": {
+      "est": 0.2130819142670416,
+      "lo": 0.18433151558321836,
+      "hi": 0.2426257645666205,
+      "se": 0.014849298960489681
+     },
+     "p_wilcoxon": 1.3454419822841264e-37,
+     "wins": 274,
+     "losses": 52
+    },
+    "IForest": {
+     "diff": {
+      "est": 0.2212166928678386,
+      "lo": 0.19172789542196858,
+      "hi": 0.2517053985555249,
+      "se": 0.015606503523028984
+     },
+     "p_wilcoxon": 7.772814617207697e-34,
+     "wins": 267,
+     "losses": 61
+    }
+   },
+   "f3_dist_half": {
+    "PCA": {
+     "diff": {
+      "est": 0.16057744684377964,
+      "lo": 0.12870326410254754,
+      "hi": 0.1928665121525587,
+      "se": 0.01643795305791389
+     },
+     "p_wilcoxon": 5.103559686513377e-17,
+     "wins": 221,
+     "losses": 103
+    },
+    "OmniAnomaly": {
+     "diff": {
+      "est": 0.16097245072465047,
+      "lo": 0.12902016029389296,
+      "hi": 0.19306447802638307,
+      "se": 0.016427764495546022
+     },
+     "p_wilcoxon": 3.4468214928877894e-17,
+     "wins": 221,
+     "losses": 103
+    },
+    "OFA": {
+     "diff": {
+      "est": 0.18620359688865382,
+      "lo": 0.1547591270755795,
+      "hi": 0.21877331730882466,
+      "se": 0.01668724342062542
+     },
+     "p_wilcoxon": 8.569194059756562e-23,
+     "wins": 237,
+     "losses": 88
+    },
+    "CNN": {
+     "diff": {
+      "est": 0.21700849852597162,
+      "lo": 0.18790458593889256,
+      "hi": 0.24673624659416651,
+      "se": 0.015267685601556308
+     },
+     "p_wilcoxon": 2.9253239389233784e-36,
+     "wins": 271,
+     "losses": 53
+    },
+    "IForest": {
+     "diff": {
+      "est": 0.22514327712676854,
+      "lo": 0.19548950915837224,
+      "hi": 0.2561445425575742,
+      "se": 0.01586183079229758
+     },
+     "p_wilcoxon": 2.306124534604062e-34,
+     "wins": 269,
+     "losses": 57
+    }
+   },
+   "f3_dist_half_s4": {
+    "PCA": {
+     "diff": {
+      "est": 0.1630473014714046,
+      "lo": 0.13102139094008522,
+      "hi": 0.19637272349873688,
+      "se": 0.01637629677429605
+     },
+     "p_wilcoxon": 3.44407159159262e-18,
+     "wins": 225,
+     "losses": 97
+    },
+    "OmniAnomaly": {
+     "diff": {
+      "est": 0.1634423053522754,
+      "lo": 0.13118795534091485,
+      "hi": 0.19665502580204372,
+      "se": 0.01636105928408063
+     },
+     "p_wilcoxon": 2.3154339922759285e-18,
+     "wins": 223,
+     "losses": 96
+    },
+    "OFA": {
+     "diff": {
+      "est": 0.18867345151627876,
+      "lo": 0.1573765379866464,
+      "hi": 0.2206675221816878,
+      "se": 0.01661638994640443
+     },
+     "p_wilcoxon": 1.1050961722866447e-23,
+     "wins": 238,
+     "losses": 84
+    },
+    "CNN": {
+     "diff": {
+      "est": 0.21947835315359654,
+      "lo": 0.19072084559187855,
+      "hi": 0.24913031857821138,
+      "se": 0.01507125474118114
+     },
+     "p_wilcoxon": 4.871834242990789e-38,
+     "wins": 273,
+     "losses": 49
+    },
+    "IForest": {
+     "diff": {
+      "est": 0.2276131317543935,
+      "lo": 0.19698953767125096,
+      "hi": 0.2594416785743415,
+      "se": 0.015982404369003424
+     },
+     "p_wilcoxon": 6.084540948352984e-34,
+     "wins": 266,
+     "losses": 62
+    }
+   },
+   "f8_avg": {
+    "PCA": {
+     "diff": {
+      "est": 0.1738652454947042,
+      "lo": 0.1438617354450998,
+      "hi": 0.20553826516839643,
+      "se": 0.015634982307573427
+     },
+     "p_wilcoxon": 5.972594190673806e-23,
+     "wins": 234,
+     "losses": 82
+    },
+    "OmniAnomaly": {
+     "diff": {
+      "est": 0.174260249375575,
+      "lo": 0.1438202381458499,
+      "hi": 0.20558549464893702,
+      "se": 0.015630396526320985
+     },
+     "p_wilcoxon": 6.169157187838451e-23,
+     "wins": 235,
+     "losses": 83
+    },
+    "OFA": {
+     "diff": {
+      "est": 0.19949139553957834,
+      "lo": 0.1679667319954543,
+      "hi": 0.23151933722563103,
+      "se": 0.01602221146374649
+     },
+     "p_wilcoxon": 1.951040272752264e-27,
+     "wins": 238,
+     "losses": 79
+    },
+    "CNN": {
+     "diff": {
+      "est": 0.23029629717689618,
+      "lo": 0.20264594566337485,
+      "hi": 0.25982256042613655,
+      "se": 0.01478979319202164
+     },
+     "p_wilcoxon": 2.7710775979890846e-42,
+     "wins": 282,
+     "losses": 39
+    },
+    "IForest": {
+     "diff": {
+      "est": 0.23843107577769307,
+      "lo": 0.2091672498908034,
+      "hi": 0.2695504800124718,
+      "se": 0.015536322771937214
+     },
+     "p_wilcoxon": 2.663961044354652e-37,
+     "wins": 274,
+     "losses": 51
+    }
+   },
+   "f8_s0": {
+    "PCA": {
+     "diff": {
+      "est": 0.15125240536519344,
+      "lo": 0.12263041452925409,
+      "hi": 0.18075849648549247,
+      "se": 0.014605555954359192
+     },
+     "p_wilcoxon": 3.8681246086735985e-19,
+     "wins": 222,
+     "losses": 94
+    },
+    "OmniAnomaly": {
+     "diff": {
+      "est": 0.15164740924606426,
+      "lo": 0.12348381166790155,
+      "hi": 0.18156123313998096,
+      "se": 0.014604218900078144
+     },
+     "p_wilcoxon": 2.4607798187445332e-19,
+     "wins": 223,
+     "losses": 91
+    },
+    "OFA": {
+     "diff": {
+      "est": 0.17687855541006764,
+      "lo": 0.14706410149630827,
+      "hi": 0.2064944040661425,
+      "se": 0.015057692473880526
+     },
+     "p_wilcoxon": 6.235219702070371e-24,
+     "wins": 233,
+     "losses": 89
+    },
+    "CNN": {
+     "diff": {
+      "est": 0.20768345704738542,
+      "lo": 0.1810496572693804,
+      "hi": 0.23575824958106079,
+      "se": 0.014109318960988593
+     },
+     "p_wilcoxon": 6.438716290724035e-40,
+     "wins": 275,
+     "losses": 49
+    },
+    "IForest": {
+     "diff": {
+      "est": 0.21581823564818234,
+      "lo": 0.1868908657263373,
+      "hi": 0.2479741338219051,
+      "se": 0.015524828885653416
+     },
+     "p_wilcoxon": 1.2922499213515251e-33,
+     "wins": 266,
+     "losses": 57
+    }
+   }
+  },
+  "datasets": {
+   "f2_avg": {
+    "SVDB": {
+     "n": 78,
+     "ours": 0.47149636568036757,
+     "best_overall": 0.4367333367523706,
+     "best_here": 0.44529727013963677,
+     "best_here_method": "OFA",
+     "rank": 1
+    },
+    "SMAP": {
+     "n": 48,
+     "ours": 0.6592046970624497,
+     "best_overall": 0.30557234607870853,
+     "best_here": 0.3866718135271246,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "MITDB": {
+     "n": 47,
+     "ours": 0.4375307077302612,
+     "best_overall": 0.23027633227184152,
+     "best_here": 0.2882890168012246,
+     "best_here_method": "CNN",
+     "rank": 1
+    },
+    "GutenTAG": {
+     "n": 30,
+     "ours": 0.676473911958975,
+     "best_overall": 0.4693707147719726,
+     "best_here": 0.4696251370547985,
+     "best_here_method": "OmniAnomaly",
+     "rank": 1
+    },
+    "Exathlon": {
+     "n": 30,
+     "ours": 0.6501290573136722,
+     "best_overall": 0.5123603223190344,
+     "best_here": 0.5123603223190344,
+     "best_here_method": "PCA",
+     "rank": 1
+    },
+    "MSL": {
+     "n": 26,
+     "ours": 0.6427209765628155,
+     "best_overall": 0.35399797775980946,
+     "best_here": 0.4314386049448003,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "Daphnet": {
+     "n": 26,
+     "ours": 0.24198565569263306,
+     "best_overall": 0.2825161518797734,
+     "best_here": 0.378038845147497,
+     "best_here_method": "KMeansAD",
+     "rank": 20
+    },
+    "SMD": {
+     "n": 18,
+     "ours": 0.5338103156189081,
+     "best_overall": 0.4499731195029432,
+     "best_here": 0.48602667577980985,
+     "best_here_method": "KMeansAD",
+     "rank": 1
+    },
+    "GHL": {
+     "n": 14,
+     "ours": 0.16485847450484978,
+     "best_overall": 0.033122561823896245,
+     "best_here": 0.2768936767451131,
+     "best_here_method": "OCSVM",
+     "rank": 3
+    },
+    "OPPORTUNITY": {
+     "n": 13,
+     "ours": 0.3154701903513668,
+     "best_overall": 0.05051804537549812,
+     "best_here": 0.5778375963356964,
+     "best_here_method": "MCD",
+     "rank": 2
+    },
+    "cicids": {
+     "n": 5,
+     "ours": 0.4328695869279658,
+     "best_overall": 0.27972874626806765,
+     "best_here": 0.3881099945658636,
+     "best_here_method": "OCSVM",
+     "rank": 1
+    },
+    "room-occupancy": {
+     "n": 2,
+     "ours": 0.6681117343366955,
+     "best_overall": 0.6226412825464006,
+     "best_here": 0.8151974311539095,
+     "best_here_method": "OCSVM",
+     "rank": 8
+    },
+    "creditcard": {
+     "n": 1,
+     "ours": 0.19898673565833452,
+     "best_overall": 0.1171241873105259,
+     "best_here": 0.1322956532298231,
+     "best_here_method": "USAD",
+     "rank": 1
+    },
+    "PSM": {
+     "n": 1,
+     "ours": 0.7155562935442514,
+     "best_overall": 0.5550290123208235,
+     "best_here": 0.776479524207165,
+     "best_here_method": "CNN",
+     "rank": 2
+    },
+    "GECCO": {
+     "n": 1,
+     "ours": 0.4808083224378315,
+     "best_overall": 0.1766929384923445,
+     "best_here": 0.4461128745093164,
+     "best_here_method": "LSTMAD",
+     "rank": 1
+    },
+    "CalIt2": {
+     "n": 1,
+     "ours": 0.24219220736324573,
+     "best_overall": 0.414489595438474,
+     "best_here": 0.5953398316958982,
+     "best_here_method": "USAD",
+     "rank": 17
+    },
+    "metro": {
+     "n": 1,
+     "ours": 0.053011836843662515,
+     "best_overall": 0.059179631723529,
+     "best_here": 0.0864305882904899,
+     "best_here_method": "TranAD",
+     "rank": 9
+    },
+    "swan": {
+     "n": 1,
+     "ours": 0.8893770431445464,
+     "best_overall": 0.8869027383778371,
+     "best_here": 0.8967236551738268,
+     "best_here_method": "OFA",
+     "rank": 3
+    },
+    "Genesis": {
+     "n": 1,
+     "ours": 0.9231556455353146,
+     "best_overall": 0.0067841156810212,
+     "best_here": 0.7372994956988873,
+     "best_here_method": "KMeansAD",
+     "rank": 1
+    }
+   },
+   "f2_s0": {
+    "SVDB": {
+     "n": 78,
+     "ours": 0.45836831789852167,
+     "best_overall": 0.4367333367523706,
+     "best_here": 0.44529727013963677,
+     "best_here_method": "OFA",
+     "rank": 1
+    },
+    "SMAP": {
+     "n": 48,
+     "ours": 0.6537525703219301,
+     "best_overall": 0.30557234607870853,
+     "best_here": 0.3866718135271246,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "MITDB": {
+     "n": 47,
+     "ours": 0.40933970569200834,
+     "best_overall": 0.23027633227184152,
+     "best_here": 0.2882890168012246,
+     "best_here_method": "CNN",
+     "rank": 1
+    },
+    "GutenTAG": {
+     "n": 30,
+     "ours": 0.6875311423960219,
+     "best_overall": 0.4693707147719726,
+     "best_here": 0.4696251370547985,
+     "best_here_method": "OmniAnomaly",
+     "rank": 1
+    },
+    "Exathlon": {
+     "n": 30,
+     "ours": 0.6456922159386858,
+     "best_overall": 0.5123603223190344,
+     "best_here": 0.5123603223190344,
+     "best_here_method": "PCA",
+     "rank": 1
+    },
+    "MSL": {
+     "n": 26,
+     "ours": 0.5910666591377839,
+     "best_overall": 0.35399797775980946,
+     "best_here": 0.4314386049448003,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "Daphnet": {
+     "n": 26,
+     "ours": 0.25943734234217064,
+     "best_overall": 0.2825161518797734,
+     "best_here": 0.378038845147497,
+     "best_here_method": "KMeansAD",
+     "rank": 17
+    },
+    "SMD": {
+     "n": 18,
+     "ours": 0.538470850336485,
+     "best_overall": 0.4499731195029432,
+     "best_here": 0.48602667577980985,
+     "best_here_method": "KMeansAD",
+     "rank": 1
+    },
+    "GHL": {
+     "n": 14,
+     "ours": 0.1436290783509535,
+     "best_overall": 0.033122561823896245,
+     "best_here": 0.2768936767451131,
+     "best_here_method": "OCSVM",
+     "rank": 3
+    },
+    "OPPORTUNITY": {
+     "n": 13,
+     "ours": 0.1282885548135269,
+     "best_overall": 0.05051804537549812,
+     "best_here": 0.5778375963356964,
+     "best_here_method": "MCD",
+     "rank": 6
+    },
+    "cicids": {
+     "n": 5,
+     "ours": 0.42127971320952246,
+     "best_overall": 0.27972874626806765,
+     "best_here": 0.3881099945658636,
+     "best_here_method": "OCSVM",
+     "rank": 1
+    },
+    "room-occupancy": {
+     "n": 2,
+     "ours": 0.6291373591968016,
+     "best_overall": 0.6226412825464006,
+     "best_here": 0.8151974311539095,
+     "best_here_method": "OCSVM",
+     "rank": 10
+    },
+    "creditcard": {
+     "n": 1,
+     "ours": 0.1966562943237533,
+     "best_overall": 0.1171241873105259,
+     "best_here": 0.1322956532298231,
+     "best_here_method": "USAD",
+     "rank": 1
+    },
+    "PSM": {
+     "n": 1,
+     "ours": 0.6858973362519732,
+     "best_overall": 0.5550290123208235,
+     "best_here": 0.776479524207165,
+     "best_here_method": "CNN",
+     "rank": 2
+    },
+    "GECCO": {
+     "n": 1,
+     "ours": 0.490115829471431,
+     "best_overall": 0.1766929384923445,
+     "best_here": 0.4461128745093164,
+     "best_here_method": "LSTMAD",
+     "rank": 1
+    },
+    "CalIt2": {
+     "n": 1,
+     "ours": 0.21938763827810773,
+     "best_overall": 0.414489595438474,
+     "best_here": 0.5953398316958982,
+     "best_here_method": "USAD",
+     "rank": 18
+    },
+    "metro": {
+     "n": 1,
+     "ours": 0.05392215123678395,
+     "best_overall": 0.059179631723529,
+     "best_here": 0.0864305882904899,
+     "best_here_method": "TranAD",
+     "rank": 8
+    },
+    "swan": {
+     "n": 1,
+     "ours": 0.8943893451140835,
+     "best_overall": 0.8869027383778371,
+     "best_here": 0.8967236551738268,
+     "best_here_method": "OFA",
+     "rank": 2
+    },
+    "Genesis": {
+     "n": 1,
+     "ours": 0.9221591933725138,
+     "best_overall": 0.0067841156810212,
+     "best_here": 0.7372994956988873,
+     "best_here_method": "KMeansAD",
+     "rank": 1
+    }
+   },
+   "f3_avg": {
+    "SVDB": {
+     "n": 78,
+     "ours": 0.47149636568036757,
+     "best_overall": 0.4367333367523706,
+     "best_here": 0.44529727013963677,
+     "best_here_method": "OFA",
+     "rank": 1
+    },
+    "SMAP": {
+     "n": 48,
+     "ours": 0.6592046970624497,
+     "best_overall": 0.30557234607870853,
+     "best_here": 0.3866718135271246,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "MITDB": {
+     "n": 47,
+     "ours": 0.4375307077302612,
+     "best_overall": 0.23027633227184152,
+     "best_here": 0.2882890168012246,
+     "best_here_method": "CNN",
+     "rank": 1
+    },
+    "GutenTAG": {
+     "n": 30,
+     "ours": 0.7111495072063179,
+     "best_overall": 0.4693707147719726,
+     "best_here": 0.4696251370547985,
+     "best_here_method": "OmniAnomaly",
+     "rank": 1
+    },
+    "Exathlon": {
+     "n": 30,
+     "ours": 0.666050319243149,
+     "best_overall": 0.5123603223190344,
+     "best_here": 0.5123603223190344,
+     "best_here_method": "PCA",
+     "rank": 1
+    },
+    "MSL": {
+     "n": 26,
+     "ours": 0.6427209765628155,
+     "best_overall": 0.35399797775980946,
+     "best_here": 0.4314386049448003,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "Daphnet": {
+     "n": 26,
+     "ours": 0.24198565569263306,
+     "best_overall": 0.2825161518797734,
+     "best_here": 0.378038845147497,
+     "best_here_method": "KMeansAD",
+     "rank": 20
+    },
+    "SMD": {
+     "n": 18,
+     "ours": 0.5149789971221526,
+     "best_overall": 0.4499731195029432,
+     "best_here": 0.48602667577980985,
+     "best_here_method": "KMeansAD",
+     "rank": 1
+    },
+    "GHL": {
+     "n": 14,
+     "ours": 0.22298224683248785,
+     "best_overall": 0.033122561823896245,
+     "best_here": 0.2768936767451131,
+     "best_here_method": "OCSVM",
+     "rank": 2
+    },
+    "OPPORTUNITY": {
+     "n": 13,
+     "ours": 0.3154701903513668,
+     "best_overall": 0.05051804537549812,
+     "best_here": 0.5778375963356964,
+     "best_here_method": "MCD",
+     "rank": 2
+    },
+    "cicids": {
+     "n": 5,
+     "ours": 0.4361540807032792,
+     "best_overall": 0.27972874626806765,
+     "best_here": 0.3881099945658636,
+     "best_here_method": "OCSVM",
+     "rank": 1
+    },
+    "room-occupancy": {
+     "n": 2,
+     "ours": 0.6681117343366955,
+     "best_overall": 0.6226412825464006,
+     "best_here": 0.8151974311539095,
+     "best_here_method": "OCSVM",
+     "rank": 8
+    },
+    "creditcard": {
+     "n": 1,
+     "ours": 0.19898673565833452,
+     "best_overall": 0.1171241873105259,
+     "best_here": 0.1322956532298231,
+     "best_here_method": "USAD",
+     "rank": 1
+    },
+    "PSM": {
+     "n": 1,
+     "ours": 0.7155562935442514,
+     "best_overall": 0.5550290123208235,
+     "best_here": 0.776479524207165,
+     "best_here_method": "CNN",
+     "rank": 2
+    },
+    "GECCO": {
+     "n": 1,
+     "ours": 0.4808083224378315,
+     "best_overall": 0.1766929384923445,
+     "best_here": 0.4461128745093164,
+     "best_here_method": "LSTMAD",
+     "rank": 1
+    },
+    "CalIt2": {
+     "n": 1,
+     "ours": 0.24219220736324573,
+     "best_overall": 0.414489595438474,
+     "best_here": 0.5953398316958982,
+     "best_here_method": "USAD",
+     "rank": 17
+    },
+    "metro": {
+     "n": 1,
+     "ours": 0.052946799978953116,
+     "best_overall": 0.059179631723529,
+     "best_here": 0.0864305882904899,
+     "best_here_method": "TranAD",
+     "rank": 9
+    },
+    "swan": {
+     "n": 1,
+     "ours": 0.8452618087156342,
+     "best_overall": 0.8869027383778371,
+     "best_here": 0.8967236551738268,
+     "best_here_method": "OFA",
+     "rank": 7
+    },
+    "Genesis": {
+     "n": 1,
+     "ours": 0.9358651038877291,
+     "best_overall": 0.0067841156810212,
+     "best_here": 0.7372994956988873,
+     "best_here_method": "KMeansAD",
+     "rank": 1
+    }
+   },
+   "f3_s0": {
+    "SVDB": {
+     "n": 78,
+     "ours": 0.45836831789852167,
+     "best_overall": 0.4367333367523706,
+     "best_here": 0.44529727013963677,
+     "best_here_method": "OFA",
+     "rank": 1
+    },
+    "SMAP": {
+     "n": 48,
+     "ours": 0.6537525703219301,
+     "best_overall": 0.30557234607870853,
+     "best_here": 0.3866718135271246,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "MITDB": {
+     "n": 47,
+     "ours": 0.40933970569200834,
+     "best_overall": 0.23027633227184152,
+     "best_here": 0.2882890168012246,
+     "best_here_method": "CNN",
+     "rank": 1
+    },
+    "GutenTAG": {
+     "n": 30,
+     "ours": 0.7198102155553485,
+     "best_overall": 0.4693707147719726,
+     "best_here": 0.4696251370547985,
+     "best_here_method": "OmniAnomaly",
+     "rank": 1
+    },
+    "Exathlon": {
+     "n": 30,
+     "ours": 0.658889477492671,
+     "best_overall": 0.5123603223190344,
+     "best_here": 0.5123603223190344,
+     "best_here_method": "PCA",
+     "rank": 1
+    },
+    "MSL": {
+     "n": 26,
+     "ours": 0.5910666591377839,
+     "best_overall": 0.35399797775980946,
+     "best_here": 0.4314386049448003,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "Daphnet": {
+     "n": 26,
+     "ours": 0.25943734234217064,
+     "best_overall": 0.2825161518797734,
+     "best_here": 0.378038845147497,
+     "best_here_method": "KMeansAD",
+     "rank": 17
+    },
+    "SMD": {
+     "n": 18,
+     "ours": 0.5208616172058337,
+     "best_overall": 0.4499731195029432,
+     "best_here": 0.48602667577980985,
+     "best_here_method": "KMeansAD",
+     "rank": 1
+    },
+    "GHL": {
+     "n": 14,
+     "ours": 0.19154559960410547,
+     "best_overall": 0.033122561823896245,
+     "best_here": 0.2768936767451131,
+     "best_here_method": "OCSVM",
+     "rank": 3
+    },
+    "OPPORTUNITY": {
+     "n": 13,
+     "ours": 0.1282885548135269,
+     "best_overall": 0.05051804537549812,
+     "best_here": 0.5778375963356964,
+     "best_here_method": "MCD",
+     "rank": 6
+    },
+    "cicids": {
+     "n": 5,
+     "ours": 0.42495986435852695,
+     "best_overall": 0.27972874626806765,
+     "best_here": 0.3881099945658636,
+     "best_here_method": "OCSVM",
+     "rank": 1
+    },
+    "room-occupancy": {
+     "n": 2,
+     "ours": 0.6291373591968016,
+     "best_overall": 0.6226412825464006,
+     "best_here": 0.8151974311539095,
+     "best_here_method": "OCSVM",
+     "rank": 10
+    },
+    "creditcard": {
+     "n": 1,
+     "ours": 0.1966562943237533,
+     "best_overall": 0.1171241873105259,
+     "best_here": 0.1322956532298231,
+     "best_here_method": "USAD",
+     "rank": 1
+    },
+    "PSM": {
+     "n": 1,
+     "ours": 0.6858973362519732,
+     "best_overall": 0.5550290123208235,
+     "best_here": 0.776479524207165,
+     "best_here_method": "CNN",
+     "rank": 2
+    },
+    "GECCO": {
+     "n": 1,
+     "ours": 0.490115829471431,
+     "best_overall": 0.1766929384923445,
+     "best_here": 0.4461128745093164,
+     "best_here_method": "LSTMAD",
+     "rank": 1
+    },
+    "CalIt2": {
+     "n": 1,
+     "ours": 0.21938763827810773,
+     "best_overall": 0.414489595438474,
+     "best_here": 0.5953398316958982,
+     "best_here_method": "USAD",
+     "rank": 18
+    },
+    "metro": {
+     "n": 1,
+     "ours": 0.053896215193807516,
+     "best_overall": 0.059179631723529,
+     "best_here": 0.0864305882904899,
+     "best_here_method": "TranAD",
+     "rank": 8
+    },
+    "swan": {
+     "n": 1,
+     "ours": 0.8503355162080415,
+     "best_overall": 0.8869027383778371,
+     "best_here": 0.8967236551738268,
+     "best_here_method": "OFA",
+     "rank": 7
+    },
+    "Genesis": {
+     "n": 1,
+     "ours": 0.9352693783593821,
+     "best_overall": 0.0067841156810212,
+     "best_here": 0.7372994956988873,
+     "best_here_method": "KMeansAD",
+     "rank": 1
+    }
+   },
+   "f2_dist_half": {
+    "SVDB": {
+     "n": 78,
+     "ours": 0.4557840230743973,
+     "best_overall": 0.4367333367523706,
+     "best_here": 0.44529727013963677,
+     "best_here_method": "OFA",
+     "rank": 1
+    },
+    "SMAP": {
+     "n": 48,
+     "ours": 0.654976564459067,
+     "best_overall": 0.30557234607870853,
+     "best_here": 0.3866718135271246,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "MITDB": {
+     "n": 47,
+     "ours": 0.40894039791956355,
+     "best_overall": 0.23027633227184152,
+     "best_here": 0.2882890168012246,
+     "best_here_method": "CNN",
+     "rank": 1
+    },
+    "GutenTAG": {
+     "n": 30,
+     "ours": 0.6385782527447353,
+     "best_overall": 0.4693707147719726,
+     "best_here": 0.4696251370547985,
+     "best_here_method": "OmniAnomaly",
+     "rank": 1
+    },
+    "Exathlon": {
+     "n": 30,
+     "ours": 0.6487607359842882,
+     "best_overall": 0.5123603223190344,
+     "best_here": 0.5123603223190344,
+     "best_here_method": "PCA",
+     "rank": 1
+    },
+    "MSL": {
+     "n": 26,
+     "ours": 0.6443514688294205,
+     "best_overall": 0.35399797775980946,
+     "best_here": 0.4314386049448003,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "Daphnet": {
+     "n": 26,
+     "ours": 0.23508759893929618,
+     "best_overall": 0.2825161518797734,
+     "best_here": 0.378038845147497,
+     "best_here_method": "KMeansAD",
+     "rank": 20
+    },
+    "SMD": {
+     "n": 18,
+     "ours": 0.4822008697858106,
+     "best_overall": 0.4499731195029432,
+     "best_here": 0.48602667577980985,
+     "best_here_method": "KMeansAD",
+     "rank": 2
+    },
+    "GHL": {
+     "n": 14,
+     "ours": 0.18717648980409027,
+     "best_overall": 0.033122561823896245,
+     "best_here": 0.2768936767451131,
+     "best_here_method": "OCSVM",
+     "rank": 3
+    },
+    "OPPORTUNITY": {
+     "n": 13,
+     "ours": 0.4955819518271651,
+     "best_overall": 0.05051804537549812,
+     "best_here": 0.5778375963356964,
+     "best_here_method": "MCD",
+     "rank": 2
+    },
+    "cicids": {
+     "n": 5,
+     "ours": 0.4716158394448115,
+     "best_overall": 0.27972874626806765,
+     "best_here": 0.3881099945658636,
+     "best_here_method": "OCSVM",
+     "rank": 1
+    },
+    "room-occupancy": {
+     "n": 2,
+     "ours": 0.6535065334044108,
+     "best_overall": 0.6226412825464006,
+     "best_here": 0.8151974311539095,
+     "best_here_method": "OCSVM",
+     "rank": 9
+    },
+    "creditcard": {
+     "n": 1,
+     "ours": 0.185061830284711,
+     "best_overall": 0.1171241873105259,
+     "best_here": 0.1322956532298231,
+     "best_here_method": "USAD",
+     "rank": 1
+    },
+    "PSM": {
+     "n": 1,
+     "ours": 0.6842769321385525,
+     "best_overall": 0.5550290123208235,
+     "best_here": 0.776479524207165,
+     "best_here_method": "CNN",
+     "rank": 2
+    },
+    "GECCO": {
+     "n": 1,
+     "ours": 0.42040677389443953,
+     "best_overall": 0.1766929384923445,
+     "best_here": 0.4461128745093164,
+     "best_here_method": "LSTMAD",
+     "rank": 2
+    },
+    "CalIt2": {
+     "n": 1,
+     "ours": 0.2814400076539519,
+     "best_overall": 0.414489595438474,
+     "best_here": 0.5953398316958982,
+     "best_here_method": "USAD",
+     "rank": 16
+    },
+    "metro": {
+     "n": 1,
+     "ours": 0.053890546956056835,
+     "best_overall": 0.059179631723529,
+     "best_here": 0.0864305882904899,
+     "best_here_method": "TranAD",
+     "rank": 8
+    },
+    "swan": {
+     "n": 1,
+     "ours": 0.8919637956689356,
+     "best_overall": 0.8869027383778371,
+     "best_here": 0.8967236551738268,
+     "best_here_method": "OFA",
+     "rank": 3
+    },
+    "Genesis": {
+     "n": 1,
+     "ours": 0.9820516274308413,
+     "best_overall": 0.0067841156810212,
+     "best_here": 0.7372994956988873,
+     "best_here_method": "KMeansAD",
+     "rank": 1
+    }
+   },
+   "f2_dist_half_s4": {
+    "SVDB": {
+     "n": 78,
+     "ours": 0.46805513855846015,
+     "best_overall": 0.4367333367523706,
+     "best_here": 0.44529727013963677,
+     "best_here_method": "OFA",
+     "rank": 1
+    },
+    "SMAP": {
+     "n": 48,
+     "ours": 0.6503712304217238,
+     "best_overall": 0.30557234607870853,
+     "best_here": 0.3866718135271246,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "MITDB": {
+     "n": 47,
+     "ours": 0.4278777135822976,
+     "best_overall": 0.23027633227184152,
+     "best_here": 0.2882890168012246,
+     "best_here_method": "CNN",
+     "rank": 1
+    },
+    "GutenTAG": {
+     "n": 30,
+     "ours": 0.64983805339849,
+     "best_overall": 0.4693707147719726,
+     "best_here": 0.4696251370547985,
+     "best_here_method": "OmniAnomaly",
+     "rank": 1
+    },
+    "Exathlon": {
+     "n": 30,
+     "ours": 0.6435232864047322,
+     "best_overall": 0.5123603223190344,
+     "best_here": 0.5123603223190344,
+     "best_here_method": "PCA",
+     "rank": 1
+    },
+    "MSL": {
+     "n": 26,
+     "ours": 0.5805410605620475,
+     "best_overall": 0.35399797775980946,
+     "best_here": 0.4314386049448003,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "Daphnet": {
+     "n": 26,
+     "ours": 0.2382089538795419,
+     "best_overall": 0.2825161518797734,
+     "best_here": 0.378038845147497,
+     "best_here_method": "KMeansAD",
+     "rank": 20
+    },
+    "SMD": {
+     "n": 18,
+     "ours": 0.5002121271297852,
+     "best_overall": 0.4499731195029432,
+     "best_here": 0.48602667577980985,
+     "best_here_method": "KMeansAD",
+     "rank": 1
+    },
+    "GHL": {
+     "n": 14,
+     "ours": 0.1692522825958346,
+     "best_overall": 0.033122561823896245,
+     "best_here": 0.2768936767451131,
+     "best_here_method": "OCSVM",
+     "rank": 3
+    },
+    "OPPORTUNITY": {
+     "n": 13,
+     "ours": 0.5371535811655365,
+     "best_overall": 0.05051804537549812,
+     "best_here": 0.5778375963356964,
+     "best_here_method": "MCD",
+     "rank": 2
+    },
+    "cicids": {
+     "n": 5,
+     "ours": 0.47191397149702735,
+     "best_overall": 0.27972874626806765,
+     "best_here": 0.3881099945658636,
+     "best_here_method": "OCSVM",
+     "rank": 1
+    },
+    "room-occupancy": {
+     "n": 2,
+     "ours": 0.6932937177743357,
+     "best_overall": 0.6226412825464006,
+     "best_here": 0.8151974311539095,
+     "best_here_method": "OCSVM",
+     "rank": 6
+    },
+    "creditcard": {
+     "n": 1,
+     "ours": 0.1848120430194835,
+     "best_overall": 0.1171241873105259,
+     "best_here": 0.1322956532298231,
+     "best_here_method": "USAD",
+     "rank": 1
+    },
+    "PSM": {
+     "n": 1,
+     "ours": 0.6892406206255577,
+     "best_overall": 0.5550290123208235,
+     "best_here": 0.776479524207165,
+     "best_here_method": "CNN",
+     "rank": 2
+    },
+    "GECCO": {
+     "n": 1,
+     "ours": 0.40222446809510937,
+     "best_overall": 0.1766929384923445,
+     "best_here": 0.4461128745093164,
+     "best_here_method": "LSTMAD",
+     "rank": 3
+    },
+    "CalIt2": {
+     "n": 1,
+     "ours": 0.3019529760578077,
+     "best_overall": 0.414489595438474,
+     "best_here": 0.5953398316958982,
+     "best_here_method": "USAD",
+     "rank": 10
+    },
+    "metro": {
+     "n": 1,
+     "ours": 0.04608079305904543,
+     "best_overall": 0.059179631723529,
+     "best_here": 0.0864305882904899,
+     "best_here_method": "TranAD",
+     "rank": 12
+    },
+    "swan": {
+     "n": 1,
+     "ours": 0.8916091855365853,
+     "best_overall": 0.8869027383778371,
+     "best_here": 0.8967236551738268,
+     "best_here_method": "OFA",
+     "rank": 3
+    },
+    "Genesis": {
+     "n": 1,
+     "ours": 0.9818136750280029,
+     "best_overall": 0.0067841156810212,
+     "best_here": 0.7372994956988873,
+     "best_here_method": "KMeansAD",
+     "rank": 1
+    }
+   },
+   "f3_dist_half": {
+    "SVDB": {
+     "n": 78,
+     "ours": 0.4557840230743973,
+     "best_overall": 0.4367333367523706,
+     "best_here": 0.44529727013963677,
+     "best_here_method": "OFA",
+     "rank": 1
+    },
+    "SMAP": {
+     "n": 48,
+     "ours": 0.654976564459067,
+     "best_overall": 0.30557234607870853,
+     "best_here": 0.3866718135271246,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "MITDB": {
+     "n": 47,
+     "ours": 0.40894039791956355,
+     "best_overall": 0.23027633227184152,
+     "best_here": 0.2882890168012246,
+     "best_here_method": "CNN",
+     "rank": 1
+    },
+    "GutenTAG": {
+     "n": 30,
+     "ours": 0.6885574820312856,
+     "best_overall": 0.4693707147719726,
+     "best_here": 0.4696251370547985,
+     "best_here_method": "OmniAnomaly",
+     "rank": 1
+    },
+    "Exathlon": {
+     "n": 30,
+     "ours": 0.6684109162373129,
+     "best_overall": 0.5123603223190344,
+     "best_here": 0.5123603223190344,
+     "best_here_method": "PCA",
+     "rank": 1
+    },
+    "MSL": {
+     "n": 26,
+     "ours": 0.6443514688294205,
+     "best_overall": 0.35399797775980946,
+     "best_here": 0.4314386049448003,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "Daphnet": {
+     "n": 26,
+     "ours": 0.23508759893929618,
+     "best_overall": 0.2825161518797734,
+     "best_here": 0.378038845147497,
+     "best_here_method": "KMeansAD",
+     "rank": 20
+    },
+    "SMD": {
+     "n": 18,
+     "ours": 0.4716341225916958,
+     "best_overall": 0.4499731195029432,
+     "best_here": 0.48602667577980985,
+     "best_here_method": "KMeansAD",
+     "rank": 2
+    },
+    "GHL": {
+     "n": 14,
+     "ours": 0.21648879816338765,
+     "best_overall": 0.033122561823896245,
+     "best_here": 0.2768936767451131,
+     "best_here_method": "OCSVM",
+     "rank": 2
+    },
+    "OPPORTUNITY": {
+     "n": 13,
+     "ours": 0.4955819518271651,
+     "best_overall": 0.05051804537549812,
+     "best_here": 0.5778375963356964,
+     "best_here_method": "MCD",
+     "rank": 2
+    },
+    "cicids": {
+     "n": 5,
+     "ours": 0.4730833597913449,
+     "best_overall": 0.27972874626806765,
+     "best_here": 0.3881099945658636,
+     "best_here_method": "OCSVM",
+     "rank": 1
+    },
+    "room-occupancy": {
+     "n": 2,
+     "ours": 0.6535065334044108,
+     "best_overall": 0.6226412825464006,
+     "best_here": 0.8151974311539095,
+     "best_here_method": "OCSVM",
+     "rank": 9
+    },
+    "creditcard": {
+     "n": 1,
+     "ours": 0.185061830284711,
+     "best_overall": 0.1171241873105259,
+     "best_here": 0.1322956532298231,
+     "best_here_method": "USAD",
+     "rank": 1
+    },
+    "PSM": {
+     "n": 1,
+     "ours": 0.6842769321385525,
+     "best_overall": 0.5550290123208235,
+     "best_here": 0.776479524207165,
+     "best_here_method": "CNN",
+     "rank": 2
+    },
+    "GECCO": {
+     "n": 1,
+     "ours": 0.42040677389443953,
+     "best_overall": 0.1766929384923445,
+     "best_here": 0.4461128745093164,
+     "best_here_method": "LSTMAD",
+     "rank": 2
+    },
+    "CalIt2": {
+     "n": 1,
+     "ours": 0.2814400076539519,
+     "best_overall": 0.414489595438474,
+     "best_here": 0.5953398316958982,
+     "best_here_method": "USAD",
+     "rank": 16
+    },
+    "metro": {
+     "n": 1,
+     "ours": 0.05391693826630125,
+     "best_overall": 0.059179631723529,
+     "best_here": 0.0864305882904899,
+     "best_here_method": "TranAD",
+     "rank": 8
+    },
+    "swan": {
+     "n": 1,
+     "ours": 0.8485937788780058,
+     "best_overall": 0.8869027383778371,
+     "best_here": 0.8967236551738268,
+     "best_here_method": "OFA",
+     "rank": 7
+    },
+    "Genesis": {
+     "n": 1,
+     "ours": 0.9820516274308413,
+     "best_overall": 0.0067841156810212,
+     "best_here": 0.7372994956988873,
+     "best_here_method": "KMeansAD",
+     "rank": 1
+    }
+   },
+   "f3_dist_half_s4": {
+    "SVDB": {
+     "n": 78,
+     "ours": 0.46805513855846015,
+     "best_overall": 0.4367333367523706,
+     "best_here": 0.44529727013963677,
+     "best_here_method": "OFA",
+     "rank": 1
+    },
+    "SMAP": {
+     "n": 48,
+     "ours": 0.6503712304217238,
+     "best_overall": 0.30557234607870853,
+     "best_here": 0.3866718135271246,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "MITDB": {
+     "n": 47,
+     "ours": 0.4278777135822976,
+     "best_overall": 0.23027633227184152,
+     "best_here": 0.2882890168012246,
+     "best_here_method": "CNN",
+     "rank": 1
+    },
+    "GutenTAG": {
+     "n": 30,
+     "ours": 0.7004827218658006,
+     "best_overall": 0.4693707147719726,
+     "best_here": 0.4696251370547985,
+     "best_here_method": "OmniAnomaly",
+     "rank": 1
+    },
+    "Exathlon": {
+     "n": 30,
+     "ours": 0.6652302195104327,
+     "best_overall": 0.5123603223190344,
+     "best_here": 0.5123603223190344,
+     "best_here_method": "PCA",
+     "rank": 1
+    },
+    "MSL": {
+     "n": 26,
+     "ours": 0.5805410605620475,
+     "best_overall": 0.35399797775980946,
+     "best_here": 0.4314386049448003,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "Daphnet": {
+     "n": 26,
+     "ours": 0.2382089538795419,
+     "best_overall": 0.2825161518797734,
+     "best_here": 0.378038845147497,
+     "best_here_method": "KMeansAD",
+     "rank": 20
+    },
+    "SMD": {
+     "n": 18,
+     "ours": 0.49667034621536565,
+     "best_overall": 0.4499731195029432,
+     "best_here": 0.48602667577980985,
+     "best_here_method": "KMeansAD",
+     "rank": 1
+    },
+    "GHL": {
+     "n": 14,
+     "ours": 0.17900632023955684,
+     "best_overall": 0.033122561823896245,
+     "best_here": 0.2768936767451131,
+     "best_here_method": "OCSVM",
+     "rank": 3
+    },
+    "OPPORTUNITY": {
+     "n": 13,
+     "ours": 0.5371535811655365,
+     "best_overall": 0.05051804537549812,
+     "best_here": 0.5778375963356964,
+     "best_here_method": "MCD",
+     "rank": 2
+    },
+    "cicids": {
+     "n": 5,
+     "ours": 0.47196837277714093,
+     "best_overall": 0.27972874626806765,
+     "best_here": 0.3881099945658636,
+     "best_here_method": "OCSVM",
+     "rank": 1
+    },
+    "room-occupancy": {
+     "n": 2,
+     "ours": 0.6932937177743357,
+     "best_overall": 0.6226412825464006,
+     "best_here": 0.8151974311539095,
+     "best_here_method": "OCSVM",
+     "rank": 6
+    },
+    "creditcard": {
+     "n": 1,
+     "ours": 0.1848120430194835,
+     "best_overall": 0.1171241873105259,
+     "best_here": 0.1322956532298231,
+     "best_here_method": "USAD",
+     "rank": 1
+    },
+    "PSM": {
+     "n": 1,
+     "ours": 0.6892406206255577,
+     "best_overall": 0.5550290123208235,
+     "best_here": 0.776479524207165,
+     "best_here_method": "CNN",
+     "rank": 2
+    },
+    "GECCO": {
+     "n": 1,
+     "ours": 0.40222446809510937,
+     "best_overall": 0.1766929384923445,
+     "best_here": 0.4461128745093164,
+     "best_here_method": "LSTMAD",
+     "rank": 3
+    },
+    "CalIt2": {
+     "n": 1,
+     "ours": 0.3019529760578077,
+     "best_overall": 0.414489595438474,
+     "best_here": 0.5953398316958982,
+     "best_here_method": "USAD",
+     "rank": 10
+    },
+    "metro": {
+     "n": 1,
+     "ours": 0.046047888583767245,
+     "best_overall": 0.059179631723529,
+     "best_here": 0.0864305882904899,
+     "best_here_method": "TranAD",
+     "rank": 12
+    },
+    "swan": {
+     "n": 1,
+     "ours": 0.8483925428432944,
+     "best_overall": 0.8869027383778371,
+     "best_here": 0.8967236551738268,
+     "best_here_method": "OFA",
+     "rank": 7
+    },
+    "Genesis": {
+     "n": 1,
+     "ours": 0.9818136750280029,
+     "best_overall": 0.0067841156810212,
+     "best_here": 0.7372994956988873,
+     "best_here_method": "KMeansAD",
+     "rank": 1
+    }
+   },
+   "f8_avg": {
+    "SVDB": {
+     "n": 78,
+     "ours": 0.4687649654822184,
+     "best_overall": 0.4367333367523706,
+     "best_here": 0.44529727013963677,
+     "best_here_method": "OFA",
+     "rank": 1
+    },
+    "SMAP": {
+     "n": 48,
+     "ours": 0.7219247129436855,
+     "best_overall": 0.30557234607870853,
+     "best_here": 0.3866718135271246,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "MITDB": {
+     "n": 47,
+     "ours": 0.43999866431237616,
+     "best_overall": 0.23027633227184152,
+     "best_here": 0.2882890168012246,
+     "best_here_method": "CNN",
+     "rank": 1
+    },
+    "GutenTAG": {
+     "n": 30,
+     "ours": 0.676473911958975,
+     "best_overall": 0.4693707147719726,
+     "best_here": 0.4696251370547985,
+     "best_here_method": "OmniAnomaly",
+     "rank": 1
+    },
+    "Exathlon": {
+     "n": 30,
+     "ours": 0.6583517546496407,
+     "best_overall": 0.5123603223190344,
+     "best_here": 0.5123603223190344,
+     "best_here_method": "PCA",
+     "rank": 1
+    },
+    "MSL": {
+     "n": 26,
+     "ours": 0.6615198051041296,
+     "best_overall": 0.35399797775980946,
+     "best_here": 0.4314386049448003,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "Daphnet": {
+     "n": 26,
+     "ours": 0.24385925547128756,
+     "best_overall": 0.2825161518797734,
+     "best_here": 0.378038845147497,
+     "best_here_method": "KMeansAD",
+     "rank": 20
+    },
+    "SMD": {
+     "n": 18,
+     "ours": 0.5386379802755186,
+     "best_overall": 0.4499731195029432,
+     "best_here": 0.48602667577980985,
+     "best_here_method": "KMeansAD",
+     "rank": 1
+    },
+    "GHL": {
+     "n": 14,
+     "ours": 0.21736328802058796,
+     "best_overall": 0.033122561823896245,
+     "best_here": 0.2768936767451131,
+     "best_here_method": "OCSVM",
+     "rank": 2
+    },
+    "OPPORTUNITY": {
+     "n": 13,
+     "ours": 0.31049424456216806,
+     "best_overall": 0.05051804537549812,
+     "best_here": 0.5778375963356964,
+     "best_here_method": "MCD",
+     "rank": 2
+    },
+    "cicids": {
+     "n": 5,
+     "ours": 0.43420829985926906,
+     "best_overall": 0.27972874626806765,
+     "best_here": 0.3881099945658636,
+     "best_here_method": "OCSVM",
+     "rank": 1
+    },
+    "room-occupancy": {
+     "n": 2,
+     "ours": 0.7189308086695423,
+     "best_overall": 0.6226412825464006,
+     "best_here": 0.8151974311539095,
+     "best_here_method": "OCSVM",
+     "rank": 4
+    },
+    "creditcard": {
+     "n": 1,
+     "ours": 0.197440462418043,
+     "best_overall": 0.1171241873105259,
+     "best_here": 0.1322956532298231,
+     "best_here_method": "USAD",
+     "rank": 1
+    },
+    "PSM": {
+     "n": 1,
+     "ours": 0.725438893598975,
+     "best_overall": 0.5550290123208235,
+     "best_here": 0.776479524207165,
+     "best_here_method": "CNN",
+     "rank": 2
+    },
+    "GECCO": {
+     "n": 1,
+     "ours": 0.49239772702002926,
+     "best_overall": 0.1766929384923445,
+     "best_here": 0.4461128745093164,
+     "best_here_method": "LSTMAD",
+     "rank": 1
+    },
+    "CalIt2": {
+     "n": 1,
+     "ours": 0.24219220736324573,
+     "best_overall": 0.414489595438474,
+     "best_here": 0.5953398316958982,
+     "best_here_method": "USAD",
+     "rank": 17
+    },
+    "metro": {
+     "n": 1,
+     "ours": 0.0537314337035757,
+     "best_overall": 0.059179631723529,
+     "best_here": 0.0864305882904899,
+     "best_here_method": "TranAD",
+     "rank": 9
+    },
+    "swan": {
+     "n": 1,
+     "ours": 0.8967266053606496,
+     "best_overall": 0.8869027383778371,
+     "best_here": 0.8967236551738268,
+     "best_here_method": "OFA",
+     "rank": 1
+    },
+    "Genesis": {
+     "n": 1,
+     "ours": 0.974256923557131,
+     "best_overall": 0.0067841156810212,
+     "best_here": 0.7372994956988873,
+     "best_here_method": "KMeansAD",
+     "rank": 1
+    }
+   },
+   "f8_s0": {
+    "SVDB": {
+     "n": 78,
+     "ours": 0.456930138611138,
+     "best_overall": 0.4367333367523706,
+     "best_here": 0.44529727013963677,
+     "best_here_method": "OFA",
+     "rank": 1
+    },
+    "SMAP": {
+     "n": 48,
+     "ours": 0.7022308741340543,
+     "best_overall": 0.30557234607870853,
+     "best_here": 0.3866718135271246,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "MITDB": {
+     "n": 47,
+     "ours": 0.40518155275558304,
+     "best_overall": 0.23027633227184152,
+     "best_here": 0.2882890168012246,
+     "best_here_method": "CNN",
+     "rank": 1
+    },
+    "GutenTAG": {
+     "n": 30,
+     "ours": 0.6875311423960219,
+     "best_overall": 0.4693707147719726,
+     "best_here": 0.4696251370547985,
+     "best_here_method": "OmniAnomaly",
+     "rank": 1
+    },
+    "Exathlon": {
+     "n": 30,
+     "ours": 0.6528507736357023,
+     "best_overall": 0.5123603223190344,
+     "best_here": 0.5123603223190344,
+     "best_here_method": "PCA",
+     "rank": 1
+    },
+    "MSL": {
+     "n": 26,
+     "ours": 0.6057781714301208,
+     "best_overall": 0.35399797775980946,
+     "best_here": 0.4314386049448003,
+     "best_here_method": "IForest",
+     "rank": 1
+    },
+    "Daphnet": {
+     "n": 26,
+     "ours": 0.2656027964857128,
+     "best_overall": 0.2825161518797734,
+     "best_here": 0.378038845147497,
+     "best_here_method": "KMeansAD",
+     "rank": 14
+    },
+    "SMD": {
+     "n": 18,
+     "ours": 0.5327829190781355,
+     "best_overall": 0.4499731195029432,
+     "best_here": 0.48602667577980985,
+     "best_here_method": "KMeansAD",
+     "rank": 1
+    },
+    "GHL": {
+     "n": 14,
+     "ours": 0.15790895459544124,
+     "best_overall": 0.033122561823896245,
+     "best_here": 0.2768936767451131,
+     "best_here_method": "OCSVM",
+     "rank": 3
+    },
+    "OPPORTUNITY": {
+     "n": 13,
+     "ours": 0.12084572300839946,
+     "best_overall": 0.05051804537549812,
+     "best_here": 0.5778375963356964,
+     "best_here_method": "MCD",
+     "rank": 6
+    },
+    "cicids": {
+     "n": 5,
+     "ours": 0.4230814596671662,
+     "best_overall": 0.27972874626806765,
+     "best_here": 0.3881099945658636,
+     "best_here_method": "OCSVM",
+     "rank": 1
+    },
+    "room-occupancy": {
+     "n": 2,
+     "ours": 0.6772861593480535,
+     "best_overall": 0.6226412825464006,
+     "best_here": 0.8151974311539095,
+     "best_here_method": "OCSVM",
+     "rank": 8
+    },
+    "creditcard": {
+     "n": 1,
+     "ours": 0.19288281283397665,
+     "best_overall": 0.1171241873105259,
+     "best_here": 0.1322956532298231,
+     "best_here_method": "USAD",
+     "rank": 1
+    },
+    "PSM": {
+     "n": 1,
+     "ours": 0.7277713700829779,
+     "best_overall": 0.5550290123208235,
+     "best_here": 0.776479524207165,
+     "best_here_method": "CNN",
+     "rank": 2
+    },
+    "GECCO": {
+     "n": 1,
+     "ours": 0.5004265683593044,
+     "best_overall": 0.1766929384923445,
+     "best_here": 0.4461128745093164,
+     "best_here_method": "LSTMAD",
+     "rank": 1
+    },
+    "CalIt2": {
+     "n": 1,
+     "ours": 0.21938763827810773,
+     "best_overall": 0.414489595438474,
+     "best_here": 0.5953398316958982,
+     "best_here_method": "USAD",
+     "rank": 18
+    },
+    "metro": {
+     "n": 1,
+     "ours": 0.0530373041762977,
+     "best_overall": 0.059179631723529,
+     "best_here": 0.0864305882904899,
+     "best_here_method": "TranAD",
+     "rank": 9
+    },
+    "swan": {
+     "n": 1,
+     "ours": 0.8997986089213572,
+     "best_overall": 0.8869027383778371,
+     "best_here": 0.8967236551738268,
+     "best_here_method": "OFA",
+     "rank": 1
+    },
+    "Genesis": {
+     "n": 1,
+     "ours": 0.974256923557131,
+     "best_overall": 0.0067841156810212,
+     "best_here": 0.7372994956988873,
+     "best_here_method": "KMeansAD",
+     "rank": 1
+    }
+   }
+  },
+  "reruns": {
+   "time_rcd_cw": {
+    "n": 344,
+    "region": "test",
+    "mean": 0.33308740800865805,
+    "mean_of_datasets": 0.32845953107112924,
+    "n_datasets": 19,
+    "against": {
+     "f2_avg": {
+      "ours_mean": 0.5081521018861221,
+      "diff": {
+       "est": 0.17506469387746412,
+       "lo": 0.1495623185907095,
+       "hi": 0.20422911762151277,
+       "se": 0.013774909720255735
+      },
+      "p_wilcoxon": 1.6991085530368442e-29,
+      "wins": 259,
+      "losses": 63
+     },
+     "f2_s0": {
+      "ours_mean": 0.4903484238826092,
+      "diff": {
+       "est": 0.15726101587395122,
+       "lo": 0.13308950656378923,
+       "hi": 0.18565131046594363,
+       "se": 0.013312183140953933
+      },
+      "p_wilcoxon": 9.428447859535039e-26,
+      "wins": 246,
+      "losses": 77
+     },
+     "f3_avg": {
+      "ours_mean": 0.5139010159875328,
+      "diff": {
+       "est": 0.18081360797887483,
+       "lo": 0.15535616339843294,
+       "hi": 0.20978920167302098,
+       "se": 0.013712577220480224
+      },
+      "p_wilcoxon": 9.342064982048578e-31,
+      "wins": 258,
+      "losses": 59
+     },
+     "f3_s0": {
+      "ours_mean": 0.49530652364532624,
+      "diff": {
+       "est": 0.16221911563666816,
+       "lo": 0.1383917537077681,
+       "hi": 0.190796005081245,
+       "se": 0.013269253406415722
+      },
+      "p_wilcoxon": 7.614325896817456e-27,
+      "wins": 245,
+      "losses": 72
+     },
+     "f2_dist_half": {
+      "ours_mean": 0.5017518857125884,
+      "diff": {
+       "est": 0.1686644777039304,
+       "lo": 0.14064220005268574,
+       "hi": 0.19812848127733212,
+       "se": 0.0144549070888288
+      },
+      "p_wilcoxon": 4.386085056913439e-26,
+      "wins": 248,
+      "losses": 71
+     },
+     "f2_dist_half_s4": {
+      "ours_mean": 0.5044329965989355,
+      "diff": {
+       "est": 0.1713455885902775,
+       "lo": 0.1436845420101114,
+       "hi": 0.2000404038514963,
+       "se": 0.01435094764829526
+      },
+      "p_wilcoxon": 4.646698371472401e-26,
+      "wins": 249,
+      "losses": 78
+     },
+     "f3_dist_half": {
+      "ours_mean": 0.5083595808578655,
+      "diff": {
+       "est": 0.1752721728492075,
+       "lo": 0.147341695985554,
+       "hi": 0.20470824502829876,
+       "se": 0.014294280537033976
+      },
+      "p_wilcoxon": 9.50191153105017e-28,
+      "wins": 246,
+      "losses": 67
+     },
+     "f3_dist_half_s4": {
+      "ours_mean": 0.5108294354854905,
+      "diff": {
+       "est": 0.17774202747683243,
+       "lo": 0.1507759557142366,
+       "hi": 0.20629894128488113,
+       "se": 0.014145672749459886
+      },
+      "p_wilcoxon": 6.640302908826055e-28,
+      "wins": 249,
+      "losses": 73
+     },
+     "f8_avg": {
+      "ours_mean": 0.52164737950879,
+      "diff": {
+       "est": 0.188559971500132,
+       "lo": 0.16142460225357558,
+       "hi": 0.21804352671521016,
+       "se": 0.014458749309706151
+      },
+      "p_wilcoxon": 5.53577960769208e-31,
+      "wins": 264,
+      "losses": 60
+     },
+     "f8_s0": {
+      "ours_mean": 0.4990345393792793,
+      "diff": {
+       "est": 0.1659471313706213,
+       "lo": 0.14085840149577583,
+       "hi": 0.19467994496966834,
+       "se": 0.013701435865414857
+      },
+      "p_wilcoxon": 2.607780790302948e-27,
+      "wins": 250,
+      "losses": 70
+     }
+    },
+    "best_published_same_series": [
+     0.3477821340140858,
+     "PCA"
+    ]
+   },
+   "time_rcd_m": {
+    "n": 267,
+    "region": "test",
+    "mean": 0.3196892826494016,
+    "mean_of_datasets": 0.35651462999006583,
+    "n_datasets": 12,
+    "against": {
+     "f2_avg": {
+      "ours_mean": 0.5356087253580902,
+      "diff": {
+       "est": 0.21591944270868874,
+       "lo": 0.18394460799096785,
+       "hi": 0.24773678390458057,
+       "se": 0.016546513523067085
+      },
+      "p_wilcoxon": 3.68004679065216e-28,
+      "wins": 206,
+      "losses": 38
+     },
+     "f2_s0": {
+      "ours_mean": 0.5223850988592762,
+      "diff": {
+       "est": 0.2026958162098747,
+       "lo": 0.17139534777573318,
+       "hi": 0.23409749809958302,
+       "se": 0.01604474310967888
+      },
+      "p_wilcoxon": 4.385346794863069e-27,
+      "wins": 204,
+      "losses": 40
+     },
+     "f3_avg": {
+      "ours_mean": 0.541204571917224,
+      "diff": {
+       "est": 0.2215152892678225,
+       "lo": 0.18922882663531118,
+       "hi": 0.25317430465798707,
+       "se": 0.016478696946423548
+      },
+      "p_wilcoxon": 3.2400495650247953e-29,
+      "wins": 209,
+      "losses": 36
+     },
+     "f3_s0": {
+      "ours_mean": 0.5277967423495762,
+      "diff": {
+       "est": 0.2081074597001747,
+       "lo": 0.17658682416351457,
+       "hi": 0.2393758176835324,
+       "se": 0.016034393274060123
+      },
+      "p_wilcoxon": 4.124947610023934e-28,
+      "wins": 206,
+      "losses": 39
+     },
+     "f2_dist_half": {
+      "ours_mean": 0.519601900768548,
+      "diff": {
+       "est": 0.19991261811914626,
+       "lo": 0.16686800262860219,
+       "hi": 0.23298359388506382,
+       "se": 0.017024136572145302
+      },
+      "p_wilcoxon": 6.898845788363752e-26,
+      "wins": 205,
+      "losses": 43
+     },
+     "f2_dist_half_s4": {
+      "ours_mean": 0.5231177971984846,
+      "diff": {
+       "est": 0.203428514549083,
+       "lo": 0.17065423282447642,
+       "hi": 0.236074853229024,
+       "se": 0.017044197588119224
+      },
+      "p_wilcoxon": 2.318408933312914e-25,
+      "wins": 199,
+      "losses": 45
+     },
+     "f3_dist_half": {
+      "ours_mean": 0.5270872857471658,
+      "diff": {
+       "est": 0.20739800309776418,
+       "lo": 0.17479854777199322,
+       "hi": 0.2400509735947163,
+       "se": 0.016813707709496698
+      },
+      "p_wilcoxon": 1.3410177604222724e-27,
+      "wins": 206,
+      "losses": 41
+     },
+     "f3_dist_half_s4": {
+      "ours_mean": 0.5313323275331104,
+      "diff": {
+       "est": 0.21164304488370883,
+       "lo": 0.17934004253351876,
+       "hi": 0.2445895745503838,
+       "se": 0.01676840632582701
+      },
+      "p_wilcoxon": 2.2369631047091677e-27,
+      "wins": 201,
+      "losses": 42
+     },
+     "f8_avg": {
+      "ours_mean": 0.5489570390025706,
+      "diff": {
+       "est": 0.22926775635316904,
+       "lo": 0.1947947139277383,
+       "hi": 0.26333295927251527,
+       "se": 0.017508294096909852
+      },
+      "p_wilcoxon": 8.267089343704478e-29,
+      "wins": 212,
+      "losses": 37
+     },
+     "f8_s0": {
+      "ours_mean": 0.5321201732273652,
+      "diff": {
+       "est": 0.21243089057796358,
+       "lo": 0.1797423365495207,
+       "hi": 0.2439744523191343,
+       "se": 0.016664436471624404
+      },
+      "p_wilcoxon": 7.67917631345132e-28,
+      "wins": 208,
+      "losses": 35
+     }
+    },
+    "best_published_same_series": [
+     0.3716480497329713,
+     "PCA"
+    ]
+   },
+   "syntropic_cw": {
+    "n": 344,
+    "region": "holdout",
+    "mean": 0.3603860669190114,
+    "mean_of_datasets": 0.3392281170517262,
+    "n_datasets": 19,
+    "against": {
+     "f2_avg": {
+      "ours_mean": 0.5081521018861221,
+      "diff": {
+       "est": 0.14776603496711072,
+       "lo": 0.11763044229458962,
+       "hi": 0.1790246439030686,
+       "se": 0.0157111457684567
+      },
+      "p_wilcoxon": 6.923875107426541e-18,
+      "wins": 222,
+      "losses": 96
+     },
+     "f2_s0": {
+      "ours_mean": 0.4903484238826092,
+      "diff": {
+       "est": 0.12996235696359779,
+       "lo": 0.10124698858862134,
+       "hi": 0.15953468396733672,
+       "se": 0.015203142693691768
+      },
+      "p_wilcoxon": 3.092289829901836e-14,
+      "wins": 210,
+      "losses": 110
+     },
+     "f3_avg": {
+      "ours_mean": 0.5139010159875328,
+      "diff": {
+       "est": 0.1535149490685214,
+       "lo": 0.1234264106759882,
+       "hi": 0.18464693764337065,
+       "se": 0.015812484182557606
+      },
+      "p_wilcoxon": 1.2563181828231354e-18,
+      "wins": 224,
+      "losses": 96
+     },
+     "f3_s0": {
+      "ours_mean": 0.49530652364532624,
+      "diff": {
+       "est": 0.13492045672631472,
+       "lo": 0.10540903652482919,
+       "hi": 0.16499660457526852,
+       "se": 0.015320713262995356
+      },
+      "p_wilcoxon": 1.233759330057224e-14,
+      "wins": 209,
+      "losses": 111
+     },
+     "f2_dist_half": {
+      "ours_mean": 0.5017518857125884,
+      "diff": {
+       "est": 0.14136581879357699,
+       "lo": 0.10910601838246135,
+       "hi": 0.17384023813729996,
+       "se": 0.016905989958644625
+      },
+      "p_wilcoxon": 6.69946291500031e-14,
+      "wins": 209,
+      "losses": 104
+     },
+     "f2_dist_half_s4": {
+      "ours_mean": 0.5044329965989355,
+      "diff": {
+       "est": 0.14404692967992408,
+       "lo": 0.11138074997607564,
+       "hi": 0.17574589138360575,
+       "se": 0.01652808888570258
+      },
+      "p_wilcoxon": 1.9347501676945407e-15,
+      "wins": 217,
+      "losses": 99
+     },
+     "f3_dist_half": {
+      "ours_mean": 0.5083595808578655,
+      "diff": {
+       "est": 0.14797351393885408,
+       "lo": 0.11584903136530118,
+       "hi": 0.181163011782271,
+       "se": 0.01703675152105551
+      },
+      "p_wilcoxon": 1.040789101334167e-14,
+      "wins": 212,
+      "losses": 104
+     },
+     "f3_dist_half_s4": {
+      "ours_mean": 0.5108294354854905,
+      "diff": {
+       "est": 0.15044336856647897,
+       "lo": 0.11832893736511708,
+       "hi": 0.18233787858106587,
+       "se": 0.016673400871867715
+      },
+      "p_wilcoxon": 2.581685422594748e-16,
+      "wins": 218,
+      "losses": 97
+     },
+     "f8_avg": {
+      "ours_mean": 0.52164737950879,
+      "diff": {
+       "est": 0.1612613125897786,
+       "lo": 0.13003472740742084,
+       "hi": 0.19372740728673557,
+       "se": 0.016282543696981996
+      },
+      "p_wilcoxon": 1.4212121571092077e-19,
+      "wins": 228,
+      "losses": 95
+     },
+     "f8_s0": {
+      "ours_mean": 0.4990345393792793,
+      "diff": {
+       "est": 0.13864847246026785,
+       "lo": 0.10976056981996855,
+       "hi": 0.17007894765364376,
+       "se": 0.015550474746049347
+      },
+      "p_wilcoxon": 1.3626012598564562e-15,
+      "wins": 212,
+      "losses": 103
+     }
+    },
+    "best_published_same_series": [
+     0.3477821340140858,
+     "PCA"
+    ]
+   },
+   "tspulse_zs_m": {
+    "n": 344,
+    "region": "test",
+    "mean": 0.34253455088079937,
+    "mean_of_datasets": 0.3327812015100572,
+    "n_datasets": 19,
+    "against": {
+     "f2_avg": {
+      "ours_mean": 0.5081521018861221,
+      "diff": {
+       "est": 0.16561755100532274,
+       "lo": 0.133899268799948,
+       "hi": 0.1986093734721214,
+       "se": 0.01657267521112706
+      },
+      "p_wilcoxon": 6.368432345904215e-19,
+      "wins": 231,
+      "losses": 95
+     },
+     "f2_s0": {
+      "ours_mean": 0.4903484238826092,
+      "diff": {
+       "est": 0.14781387300180981,
+       "lo": 0.1183563057030676,
+       "hi": 0.1786797321532151,
+       "se": 0.015669291184941793
+      },
+      "p_wilcoxon": 5.161407748726637e-18,
+      "wins": 229,
+      "losses": 98
+     },
+     "f3_avg": {
+      "ours_mean": 0.5139010159875328,
+      "diff": {
+       "est": 0.17136646510673345,
+       "lo": 0.13943894672536689,
+       "hi": 0.20395892048187086,
+       "se": 0.016739095978688313
+      },
+      "p_wilcoxon": 1.6008085845189361e-19,
+      "wins": 229,
+      "losses": 95
+     },
+     "f3_s0": {
+      "ours_mean": 0.49530652364532624,
+      "diff": {
+       "est": 0.15277197276452675,
+       "lo": 0.12235425654787108,
+       "hi": 0.18421482727864855,
+       "se": 0.01583831464607326
+      },
+      "p_wilcoxon": 2.50000739834369e-18,
+      "wins": 228,
+      "losses": 97
+     },
+     "f2_dist_half": {
+      "ours_mean": 0.5017518857125884,
+      "diff": {
+       "est": 0.159217334831789,
+       "lo": 0.12613046681516102,
+       "hi": 0.19411793007154565,
+       "se": 0.017684696414522926
+      },
+      "p_wilcoxon": 9.96708173992791e-16,
+      "wins": 221,
+      "losses": 104
+     },
+     "f2_dist_half_s4": {
+      "ours_mean": 0.5044329965989355,
+      "diff": {
+       "est": 0.16189844571813608,
+       "lo": 0.12799502591357234,
+       "hi": 0.19692375688600966,
+       "se": 0.01775574092442539
+      },
+      "p_wilcoxon": 4.481730204643284e-16,
+      "wins": 221,
+      "losses": 104
+     },
+     "f3_dist_half": {
+      "ours_mean": 0.5083595808578655,
+      "diff": {
+       "est": 0.16582502997706608,
+       "lo": 0.131948610372535,
+       "hi": 0.20123222302047003,
+       "se": 0.017891778377790518
+      },
+      "p_wilcoxon": 2.4130189084178475e-16,
+      "wins": 219,
+      "losses": 106
+     },
+     "f3_dist_half_s4": {
+      "ours_mean": 0.5108294354854905,
+      "diff": {
+       "est": 0.16829488460469103,
+       "lo": 0.13382185967932575,
+       "hi": 0.2046873914565792,
+       "se": 0.017949439747345905
+      },
+      "p_wilcoxon": 1.2068417395995724e-16,
+      "wins": 221,
+      "losses": 104
+     },
+     "f8_avg": {
+      "ours_mean": 0.52164737950879,
+      "diff": {
+       "est": 0.1791128286279906,
+       "lo": 0.1465385496133062,
+       "hi": 0.2133391673835608,
+       "se": 0.01712942991196575
+      },
+      "p_wilcoxon": 1.2830213998147121e-20,
+      "wins": 234,
+      "losses": 93
+     },
+     "f8_s0": {
+      "ours_mean": 0.4990345393792793,
+      "diff": {
+       "est": 0.15649998849847988,
+       "lo": 0.12626004549941494,
+       "hi": 0.18870252563715054,
+       "se": 0.015987275161187628
+      },
+      "p_wilcoxon": 6.430802409106881e-19,
+      "wins": 232,
+      "losses": 93
+     }
+    },
+    "best_published_same_series": [
+     0.3477821340140858,
+     "PCA"
+    ]
+   },
+   "axonad": {
+    "n": 344,
+    "region": "holdout",
+    "mean": 0.4232920626067318,
+    "mean_of_datasets": 0.4414091258672502,
+    "n_datasets": 19,
+    "against": {
+     "f2_avg": {
+      "ours_mean": 0.5081521018861221,
+      "diff": {
+       "est": 0.08486003927939036,
+       "lo": 0.05522159047267166,
+       "hi": 0.1157627774276979,
+       "se": 0.015810189502003597
+      },
+      "p_wilcoxon": 1.3908509559046903e-07,
+      "wins": 197,
+      "losses": 122
+     },
+     "f2_s0": {
+      "ours_mean": 0.4903484238826092,
+      "diff": {
+       "est": 0.06705636127587745,
+       "lo": 0.03881658903990137,
+       "hi": 0.09721045866668845,
+       "se": 0.015444579043096072
+      },
+      "p_wilcoxon": 1.0870359452416502e-05,
+      "wins": 195,
+      "losses": 124
+     },
+     "f3_avg": {
+      "ours_mean": 0.5139010159875328,
+      "diff": {
+       "est": 0.09060895338080106,
+       "lo": 0.060852478840610943,
+       "hi": 0.1212969253278002,
+       "se": 0.015599701845919255
+      },
+      "p_wilcoxon": 2.8689509991642035e-08,
+      "wins": 200,
+      "losses": 118
+     },
+     "f3_s0": {
+      "ours_mean": 0.49530652364532624,
+      "diff": {
+       "est": 0.0720144610385944,
+       "lo": 0.043502682164826,
+       "hi": 0.10216486392678074,
+       "se": 0.015308610285375628
+      },
+      "p_wilcoxon": 3.620604955417198e-06,
+      "wins": 196,
+      "losses": 119
+     },
+     "f2_dist_half": {
+      "ours_mean": 0.5017518857125884,
+      "diff": {
+       "est": 0.07845982310585663,
+       "lo": 0.04730298647377569,
+       "hi": 0.11097075800450149,
+       "se": 0.016383895219208466
+      },
+      "p_wilcoxon": 4.8742217084952975e-05,
+      "wins": 190,
+      "losses": 133
+     },
+     "f2_dist_half_s4": {
+      "ours_mean": 0.5044329965989355,
+      "diff": {
+       "est": 0.08114093399220372,
+       "lo": 0.049477860756675644,
+       "hi": 0.1130251339626897,
+       "se": 0.016366461136715173
+      },
+      "p_wilcoxon": 1.1426161468747434e-05,
+      "wins": 192,
+      "losses": 135
+     },
+     "f3_dist_half": {
+      "ours_mean": 0.5083595808578655,
+      "diff": {
+       "est": 0.08506751825113372,
+       "lo": 0.05357582859059145,
+       "hi": 0.11669263742454986,
+       "se": 0.016274391854962298
+      },
+      "p_wilcoxon": 1.1743310655818579e-05,
+      "wins": 191,
+      "losses": 127
+     },
+     "f3_dist_half_s4": {
+      "ours_mean": 0.5108294354854905,
+      "diff": {
+       "est": 0.08753737287875864,
+       "lo": 0.05563072840714208,
+       "hi": 0.12003302010399763,
+       "se": 0.01636642010378317
+      },
+      "p_wilcoxon": 2.782872074263908e-06,
+      "wins": 191,
+      "losses": 131
+     },
+     "f8_avg": {
+      "ours_mean": 0.52164737950879,
+      "diff": {
+       "est": 0.09835531690205825,
+       "lo": 0.06800859987599524,
+       "hi": 0.1304338699937162,
+       "se": 0.016074999587021285
+      },
+      "p_wilcoxon": 7.2081845345159855e-09,
+      "wins": 204,
+      "losses": 118
+     },
+     "f8_s0": {
+      "ours_mean": 0.4990345393792793,
+      "diff": {
+       "est": 0.07574247677254752,
+       "lo": 0.046759927037599326,
+       "hi": 0.10677937726728656,
+       "se": 0.015459818402216063
+      },
+      "p_wilcoxon": 2.268060131880393e-06,
+      "wins": 195,
+      "losses": 124
+     }
+    },
+    "best_published_same_series": [
+     0.3477821340140858,
+     "PCA"
+    ]
+   },
+   "timesfm_cw": {
+    "n": 343,
+    "region": "test",
+    "mean": 0.19351390835640933,
+    "mean_of_datasets": 0.20287074986712014,
+    "n_datasets": 18,
+    "against": {
+     "f2_avg": {
+      "ours_mean": 0.5070406589086923,
+      "diff": {
+       "est": 0.3135267505522829,
+       "lo": 0.284027029637921,
+       "hi": 0.3452695650476806,
+       "se": 0.015601574831944347
+      },
+      "p_wilcoxon": 2.483411208735548e-50,
+      "wins": 301,
+      "losses": 22
+     },
+     "f2_s0": {
+      "ours_mean": 0.48917046201312964,
+      "diff": {
+       "est": 0.2956565536567204,
+       "lo": 0.2675252001462327,
+       "hi": 0.32571350878224575,
+       "se": 0.015123523624963622
+      },
+      "p_wilcoxon": 8.075667859772515e-50,
+      "wins": 303,
+      "losses": 24
+     },
+     "f3_avg": {
+      "ours_mean": 0.5129349495364306,
+      "diff": {
+       "est": 0.3194210411800211,
+       "lo": 0.28929095009160183,
+       "hi": 0.3517359641559378,
+       "se": 0.015790714100764998
+      },
+      "p_wilcoxon": 2.5867418671569797e-50,
+      "wins": 302,
+      "losses": 22
+     },
+     "f3_s0": {
+      "ours_mean": 0.49427145369616377,
+      "diff": {
+       "est": 0.30075754533975435,
+       "lo": 0.2720364762895874,
+       "hi": 0.33077832165926657,
+       "se": 0.015302919837124701
+      },
+      "p_wilcoxon": 6.810431091527125e-50,
+      "wins": 302,
+      "losses": 23
+     },
+     "f2_dist_half": {
+      "ours_mean": 0.5006142416602375,
+      "diff": {
+       "est": 0.30710033330382813,
+       "lo": 0.2765376968729038,
+       "hi": 0.34022899252709743,
+       "se": 0.016126666167932967
+      },
+      "p_wilcoxon": 9.530499510728483e-49,
+      "wins": 302,
+      "losses": 27
+     },
+     "f2_dist_half_s4": {
+      "ours_mean": 0.5033042030451815,
+      "diff": {
+       "est": 0.309790294688772,
+       "lo": 0.2780389802722858,
+       "hi": 0.3434159292607937,
+       "se": 0.01633538098444853
+      },
+      "p_wilcoxon": 2.89789415518539e-48,
+      "wins": 299,
+      "losses": 28
+     },
+     "f3_dist_half": {
+      "ours_mean": 0.5073676444204891,
+      "diff": {
+       "est": 0.31385373606407957,
+       "lo": 0.28279415807055847,
+       "hi": 0.3472802803065163,
+       "se": 0.01634583253408083
+      },
+      "p_wilcoxon": 1.1928967717367755e-48,
+      "wins": 298,
+      "losses": 27
+     },
+     "f3_dist_half_s4": {
+      "ours_mean": 0.5098452864844473,
+      "diff": {
+       "est": 0.3163313781280379,
+       "lo": 0.28384991680000066,
+       "hi": 0.35007482058644773,
+       "se": 0.016591461671647656
+      },
+      "p_wilcoxon": 2.6755881341608788e-48,
+      "wins": 297,
+      "losses": 28
+     },
+     "f8_avg": {
+      "ours_mean": 0.5205538540689887,
+      "diff": {
+       "est": 0.32703994571257927,
+       "lo": 0.29749002617245995,
+       "hi": 0.35971119103242444,
+       "se": 0.01596875360376049
+      },
+      "p_wilcoxon": 4.203311365725614e-51,
+      "wins": 307,
+      "losses": 20
+     },
+     "f8_s0": {
+      "ours_mean": 0.49786613101326743,
+      "diff": {
+       "est": 0.3043522226568581,
+       "lo": 0.27549220016653947,
+       "hi": 0.33540719530729113,
+       "se": 0.015353526469570465
+      },
+      "p_wilcoxon": 9.014761026993583e-51,
+      "wins": 309,
+      "losses": 20
+     }
+    },
+    "best_published_same_series": [
+     0.3462103538264364,
+     "PCA"
+    ]
+   },
+   "moment_zs_cw": {
+    "n": 344,
+    "region": "test",
+    "mean": 0.31928946017425963,
+    "mean_of_datasets": 0.3375790904076078,
+    "n_datasets": 19,
+    "against": {
+     "f2_avg": {
+      "ours_mean": 0.5081521018861221,
+      "diff": {
+       "est": 0.18886264171186254,
+       "lo": 0.15902976415602518,
+       "hi": 0.21988237353658588,
+       "se": 0.015442293016239587
+      },
+      "p_wilcoxon": 9.130168026513357e-27,
+      "wins": 244,
+      "losses": 73
+     },
+     "f2_s0": {
+      "ours_mean": 0.4903484238826092,
+      "diff": {
+       "est": 0.17105896370834964,
+       "lo": 0.1427589834972671,
+       "hi": 0.20027612306092474,
+       "se": 0.014656022587064162
+      },
+      "p_wilcoxon": 1.8938649869771896e-25,
+      "wins": 246,
+      "losses": 75
+     },
+     "f3_avg": {
+      "ours_mean": 0.5139010159875328,
+      "diff": {
+       "est": 0.19461155581327325,
+       "lo": 0.1646967542981886,
+       "hi": 0.2255901197868644,
+       "se": 0.015682509636837916
+      },
+      "p_wilcoxon": 3.5244924463618225e-27,
+      "wins": 245,
+      "losses": 72
+     },
+     "f3_s0": {
+      "ours_mean": 0.49530652364532624,
+      "diff": {
+       "est": 0.1760170634710666,
+       "lo": 0.14669512193852802,
+       "hi": 0.20551618078400966,
+       "se": 0.01488496143367005
+      },
+      "p_wilcoxon": 7.157269915941134e-26,
+      "wins": 246,
+      "losses": 75
+     },
+     "f2_dist_half": {
+      "ours_mean": 0.5017518857125884,
+      "diff": {
+       "est": 0.18246242553832878,
+       "lo": 0.15022086682931615,
+       "hi": 0.2156503944644758,
+       "se": 0.016622026054002943
+      },
+      "p_wilcoxon": 2.6205280911685203e-23,
+      "wins": 241,
+      "losses": 82
+     },
+     "f2_dist_half_s4": {
+      "ours_mean": 0.5044329965989355,
+      "diff": {
+       "est": 0.1851435364246759,
+       "lo": 0.15288029875267412,
+       "hi": 0.21914127905266806,
+       "se": 0.01667318077687845
+      },
+      "p_wilcoxon": 1.1358346232742704e-23,
+      "wins": 242,
+      "losses": 81
+     },
+     "f3_dist_half": {
+      "ours_mean": 0.5083595808578655,
+      "diff": {
+       "est": 0.18907012068360593,
+       "lo": 0.15655272638476897,
+       "hi": 0.22261142090356692,
+       "se": 0.016879672053729148
+      },
+      "p_wilcoxon": 1.5777900803679534e-23,
+      "wins": 242,
+      "losses": 86
+     },
+     "f3_dist_half_s4": {
+      "ours_mean": 0.5108294354854905,
+      "diff": {
+       "est": 0.19153997531123085,
+       "lo": 0.1587971172150837,
+       "hi": 0.2256249613971831,
+       "se": 0.01690310231559575
+      },
+      "p_wilcoxon": 5.4312643775339565e-24,
+      "wins": 243,
+      "losses": 83
+     },
+     "f8_avg": {
+      "ours_mean": 0.52164737950879,
+      "diff": {
+       "est": 0.20235791933453043,
+       "lo": 0.17218421871068035,
+       "hi": 0.234465982897448,
+       "se": 0.015950685548529606
+      },
+      "p_wilcoxon": 1.2226278080333347e-28,
+      "wins": 253,
+      "losses": 71
+     },
+     "f8_s0": {
+      "ours_mean": 0.4990345393792793,
+      "diff": {
+       "est": 0.1797450792050197,
+       "lo": 0.15041759543739816,
+       "hi": 0.21019291043696325,
+       "se": 0.014999534354000936
+      },
+      "p_wilcoxon": 8.971265191156607e-27,
+      "wins": 251,
+      "losses": 74
+     }
+    },
+    "best_published_same_series": [
+     0.3477821340140858,
+     "PCA"
+    ]
+   }
+  },
+  "reproduction": {
+   "pca_default": {
+    "published": "PCA",
+    "n": 333,
+    "ours_mean": 0.3474226858339458,
+    "published_mean": 0.3475509552438781,
+    "mean_abs_diff": 0.0001991672222326965,
+    "max_abs_diff": 0.04963174789181206,
+    "pearson": 0.9999548765962848
+   },
+   "const": {
+    "published": "KNN",
+    "n": 344,
+    "ours_mean": 0.14183818969547793,
+    "published_mean": 0.18795102855740858,
+    "mean_abs_diff": 0.052019395746971044,
+    "max_abs_diff": 0.5609925410745155,
+    "pearson": 0.847854817321431
+   }
+  },
+  "names": {
+   "random": "Random score",
+   "const": "Constant score",
+   "syntropic_cw": "Syntropic (prefix statistics + Time-RCD, per channel, mean over channels; reads the train split)",
+   "time_rcd_cw": "Time-RCD (zero-shot, univariate checkpoint per channel, mean over channels)",
+   "pca_default": "PCA (wrapper defaults)",
+   "sqdiff": "Squared difference",
+   "var96": "Moving variance (96)",
+   "sr": "SR",
+   "poly": "POLY",
+   "kshape": "KShapeAD",
+   "sub_pca": "Sub-PCA",
+   "pca": "PCA",
+   "tspulse_zs": "TSPulse (zero-shot)",
+   "tspulse_zs_m": "TSPulse (zero-shot)",
+   "timesfm": "TimesFM (zero-shot, one-step forecast error)",
+   "chronos": "Chronos (zero-shot, one-step forecast error)",
+   "moment_zs": "MOMENT (zero-shot, reconstruction error)",
+   "timesfm_cw": "TimesFM (zero-shot, per channel, mean over channels)",
+   "chronos_cw": "Chronos (zero-shot, per channel, mean over channels)",
+   "moment_zs_cw": "MOMENT (zero-shot, per channel, mean over channels)",
+   "time_rcd": "Time-RCD (zero-shot)",
+   "syntropic": "Syntropic (prefix statistics + Time-RCD)",
+   "time_rcd_m": "Time-RCD (zero-shot, multivariate checkpoint)",
+   "p1_base": "Ours P1, prefix reference, 1 scale",
+   "p1_base_previous": "Ours P1, previous-window reference, 1 scale",
+   "p1_noref": "Ours P1, no reference, 1 scale",
+   "p1_base_ms": "Ours P1, prefix reference, 6 scales",
+   "p1_prev_ms": "Ours P1, previous-window reference, 6 scales",
+   "p1_noref_ms": "Ours P1, no reference, 6 scales",
+   "p1_rand1_ms": "Ours P1, 1 random reference, 6 scales",
+   "p1_rand4_ms": "Ours P1, 4 random references, 6 scales",
+   "p3a_ms": "Ours P3a, 3 context windows, 6 scales",
+   "p3b_ms": "Ours P3b, 3 context windows, wider prior, 6 scales",
+   "p3b_noref_ms": "Ours P3b, no reference, wider prior, 6 scales",
+   "p6c_s1_ms": "Ours P6c, training seed 1, 4 random references, 6 scales",
+   "p7a_s1_ms": "Ours P7a, training seed 1, 4 random references, 6 scales",
+   "p8b_ms": "Ours P8b, P7a prior, 60-minute training, 4 random references, 6 scales",
+   "p9a_ms": "Ours P9a, P7a prior and piecewise-constant levels, 4 random references, 6 scales",
+   "p9b_ms": "Ours P9b, P7a prior and intermittent activity, 4 random references, 6 scales",
+   "p9c_ms": "Ours P9c, P7a prior and frequent outliers, 4 random references, 6 scales",
+   "p10b_ms": "Ours P10b, P7a prior, 14M-parameter model, learning rate 3e-4, 4 random references, 6 scales",
+   "p10a_ms": "Ours P10a, P7a prior, 14M-parameter model, learning rate 1e-3 (did not train), 4 random references, 6 scales",
+   "p11a_ms": "Ours P11a, P7a prior and fast intermittent activity, 4 random references, 6 scales",
+   "p12a_ms": "Ours P12a, candidate prior (margins, outliers, fast intermittent activity), one reference window, 4 random draws, 6 scales",
+   "p12b_ms": "Ours P12b, candidate prior, three reference windows read jointly, 4 random draws, 6 scales",
+   "p9c_s1_ms": "Ours P9c, training seed 1, 4 random references, 6 scales",
+   "p9c_s2_ms": "Ours P9c, training seed 2, 4 random references, 6 scales",
+   "p9c_r16": "Ours P9c, 16 random references, 6 scales",
+   "p9c_s1_r16": "Ours P9c, training seed 1, 16 random references, 6 scales",
+   "p9c_s2_r16": "Ours P9c, training seed 2, 16 random references, 6 scales",
+   "p14a_ms": "Ours P14a, margins 1-32 and frequent outliers, 4 random references, 6 scales",
+   "p14b_ms": "Ours P14b, margins 1-128 and outliers in 30% of series, 4 random references, 6 scales",
+   "p14c_ms": "Ours P14c, P14a prior with the 14M model, 4 random references, 6 scales",
+   "p9c_x_ms": "Ours P9c, extremum-preserving pooling, 4 random references, 6 scales",
+   "p9c_b_ms": "Ours P9c, mean and extremum-preserving pooling, 4 random references, 6 scales",
+   "p9c_min4": "Ours P9c, 4 random references combined by minimum, 6 scales",
+   "p9c_min16": "Ours P9c, 16 random references combined by minimum, 6 scales",
+   "p9c_min32": "Ours P9c, 32 random references combined by minimum, 6 scales",
+   "p9c_min16_b": "Ours P9c, 16 references by minimum, mean and extremum pooling, 6 scales",
+   "p9c_q10_b": "Ours P9c, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+   "p9c_q25_b": "Ours P9c, 25th percentile over 16 references, mean and extremum pooling, 6 scales",
+   "p9c_s1_min16_b": "Ours P9c seed 1, 16 references by minimum, mean and extremum pooling, 6 scales",
+   "p9c_s2_min16_b": "Ours P9c seed 2, 16 references by minimum, mean and extremum pooling, 6 scales",
+   "p9c_s1_q10_b": "Ours P9c seed 1, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+   "p9c_s2_q10_b": "Ours P9c seed 2, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+   "p9c_tr_min": "Ours P9c, 16 prefix references by minimum (random fallback: minimum), both poolings",
+   "p9c_tr_min_q25": "Ours P9c, 16 prefix references by minimum (random fallback: 25th percentile), both poolings",
+   "p9c_tr_min_mean": "Ours P9c, 16 prefix references by minimum (random fallback: mean), both poolings",
+   "p12a_tr": "Ours P12a (with intermittent activity), prefix references by minimum, fallback 25th percentile, both poolings",
+   "p9c_s1_tr": "Ours P9c seed 1, prefix references by minimum, fallback 25th percentile, both poolings",
+   "p9c_s2_tr": "Ours P9c seed 2, prefix references by minimum, fallback 25th percentile, both poolings",
+   "p14c_tr": "Ours P14c (14M), prefix references by minimum, fallback 25th percentile, both poolings",
+   "avg_seeds": "Ours, mean of three training seeds (P9c prior), best inference",
+   "avg_priors": "Ours, mean of three P9c seeds and the P12a model, best inference",
+   "p9c_tr_d3": "Ours P9c, best inference, two-valued channels not scored",
+   "p9c_s1_tr_d3": "Ours P9c seed 1, best inference, two-valued channels not scored",
+   "p9c_s2_tr_d3": "Ours P9c seed 2, best inference, two-valued channels not scored",
+   "p12a_tr_d3": "Ours P12a, best inference, two-valued channels not scored",
+   "avg_priors_d3": "Ours, mean of three P9c seeds and the P12a model, two-valued channels not scored",
+   "f_s0": "Ours, single model (seed 0), frozen inference",
+   "f_s0_near": "Ours, single model (seed 0), frozen inference with nearest prefix windows as references",
+   "f_s1": "Ours, single model (seed 1), frozen inference",
+   "f_s2": "Ours, single model (seed 2), frozen inference",
+   "f_gate": "Ours, intermittent-activity prior, frozen inference",
+   "f_avg": "Ours, mean of four models, frozen inference",
+   "f_big": "Ours, one 14M model on the mixture prior, frozen inference",
+   "f2_s0": "Ours, single model (seed 0), frozen inference + prefix calibration + RMS over channels",
+   "f2_avg": "Ours, mean of four models, frozen inference + prefix calibration + RMS over channels",
+   "ab_nocal": "Ablation of the frozen single model: no prefix calibration",
+   "ab_mean_ch": "Ablation of the frozen single model: mean over channels instead of RMS",
+   "ab_noprefix": "Ablation of the frozen single model: no training prefix: 16 random windows of the series as references (25th percentile), no calibration",
+   "ab_pool_mean": "Ablation of the frozen single model: mean pooling only",
+   "ab_scale1": "Ablation of the frozen single model: native resolution only",
+   "ab_scales8": "Ablation of the frozen single model: resolutions 1 to 8",
+   "ab_ref1": "Ablation of the frozen single model: 1 prefix reference",
+   "ab_ref4": "Ablation of the frozen single model: 4 prefix references",
+   "ab_refmean": "Ablation of the frozen single model: references combined by mean instead of minimum",
+   "ab_notrust": "Ablation of the frozen single model: prefix not trusted",
+   "ab_d0": "Ablation of the frozen single model: two-valued channels scored",
+   "ab_prior_base": "Ablation of the frozen single model: base prior (no label margins, no frequent outliers)",
+   "ab_prior_base64": "The same ablation retrained on the current generator with the step budget of the frozen model (64,000 steps)",
+   "ab_prior_margins": "Ablation of the frozen single model: prior with label margins, without frequent outliers",
+   "ab_big": "Ablation of the frozen single model: 14M-parameter model on the mixture prior",
+   "ab_avg2": "Ablation of the frozen single model: mean of two models (seeds 0, 1)",
+   "ab_avg3": "Ablation of the frozen single model: mean of three models (seeds 0, 1, 2)",
+   "f3_s0": "Post-evaluation variant: single model (seed 0), channels with fewer than 32 distinct values left out",
+   "f3_avg": "Post-evaluation variant: mean of four models, channels with fewer than 32 distinct values left out",
+   "f2_s1": "Ours, single model (seed 1), frozen inference + prefix calibration + RMS over channels",
+   "f2_dist": "Ours, one model distilled from the four (teachers only), frozen inference settings",
+   "f2_dist_half": "Ours, one model distilled from the four (half teachers, half labels), frozen inference settings",
+   "f2_seed3": "Ours, single model (seed 3, intermittent-activity prior; control for the distilled model)",
+   "f2_dist_half_s4": "Ours, one model distilled from the four (half teachers, half labels), student seed 4",
+   "axonad": "AxonAD (trained per series on the prefix, TSB-AD hyperparameters)",
+   "cnn": "CNN (trained per series on the prefix, TSB-AD hyperparameters)",
+   "lstmad": "LSTMAD (trained per series on the prefix, TSB-AD hyperparameters)",
+   "omnianomaly": "OmniAnomaly (trained per series on the prefix, TSB-AD hyperparameters)",
+   "f3_dist_half": "Post-evaluation variant: one model distilled from the four, channels with fewer than 32 distinct values left out",
+   "f4_avg": "Post-hoc variant: mean of four models + operating-point alignment",
+   "f4_s0": "Post-hoc variant: single model (seed 0) + operating-point alignment",
+   "f4_dist_half": "Post-hoc variant: one model distilled from the four + operating-point alignment",
+   "f4_dist_half_s4": "Post-hoc variant: one model distilled from the four (student seed 4) + operating-point alignment",
+   "g2_a": "P17a: prior with operating-point gaps, frozen inference",
+   "g4_a": "P17a + alignment",
+   "g2_b": "P17b: gaps in the prior + self-scaled query view, frozen inference",
+   "g4_b": "P17b + alignment",
+   "g2_c": "P17c: self-scaled query view only, frozen inference",
+   "g4_c": "P17c + alignment",
+   "f5_s0": "Single model, no query window across the prefix boundary",
+   "f7_s0": "Single model, prefix and later data scored apart",
+   "f8_s0": "Post-hoc variant: single model, prefix and later data scored apart + alignment",
+   "f8_avg": "Post-hoc variant: mean of four models, prefix and later data scored apart + alignment",
+   "f9_s0": "Single model, prefix and later data scored apart + alignment + cross-channel views",
+   "f7x_s0": "Single model, prefix and later data scored apart + cross-channel views",
+   "g5_a": "P17a, no query window across the prefix boundary",
+   "g5_b": "P17b, no query window across the prefix boundary",
+   "g5_c": "P17c, no query window across the prefix boundary",
+   "g6_b": "P17b + alignment, no query window across the prefix boundary",
+   "x0_s0": "Single model + cross-channel residual views (ridge 0.01)",
+   "x1_s0": "Single model + cross-channel residual views (ridge 0.1)",
+   "x2_s0": "Single model + cross-channel residual views (ridge 1.0)",
+   "al3_s0": "Single model + alignment (gate 3 sd, offset)",
+   "al3g_s0": "Single model + alignment (gate 3 sd, offset and spread)",
+   "al8_s0": "Single model + alignment (gate 8 sd, offset)",
+   "f3_dist_half_s4": "Post-evaluation variant: one model distilled from the four (student seed 4), channels with fewer than 32 distinct values left out",
+   "f2_s2": "Ours, single model (seed 2), frozen inference + prefix calibration + RMS over channels",
+   "f2_gate": "Ours, single model (intermittent-activity prior), frozen inference + prefix calibration + RMS over channels",
+   "p7a_ms": "Ours P7a, label margins always and up to 128, 4 random references, 6 scales",
+   "p7b_ms": "Ours P7b, label margins always, 4 to 64, 4 random references, 6 scales",
+   "p7c_ms": "Ours P7c, label margins always and up to 32, frequent outliers, 4 random references, 6 scales",
+   "p6a_ms": "Ours P6a, label margins always, 4 random references, 6 scales",
+   "p6b_ms": "Ours P6b, label margins up to 32, 4 random references, 6 scales",
+   "p6c_ms": "Ours P6c, label margins always and up to 32, 4 random references, 6 scales",
+   "p5a_ms": "Ours P5a, label margins, 4 random references, 6 scales",
+   "p5b_ms": "Ours P5b, persistent changes, 4 random references, 6 scales",
+   "p5c_ms": "Ours P5c, label margins and persistent changes, 4 random references, 6 scales",
+   "p4_syn_ms": "Ours P4, synthetic only, 4 random references, 6 scales",
+   "p4_mix_ms": "Ours P4, half real corpus, 4 random references, 6 scales",
+   "p4_real_ms": "Ours P4, real corpus only, 4 random references, 6 scales",
+   "p2_long_ms": "Ours P2, prefix reference, 6 scales",
+   "p2_long_prev_ms": "Ours P2, previous-window reference, 6 scales",
+   "p2_long_noref_ms": "Ours P2, no reference, 6 scales"
+  }
+ }
+}

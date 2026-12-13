@@ -1,0 +1,35 @@
+# Caches: detector scores, metrics and training runs (expensive to rebuild; back them up).
+cache/
+# Downloaded inputs (re-downloadable; see docs/usage.md).
+data/sources/
+# Built training corpus (rebuilt by python -m tsad.synth.corpus).
+data/corpus/
+# Track file lists written by scripts/make_*.py (only the two hand-made lists are versioned).
+data/lists/*
+!data/lists/TSB-AD-U-Spare.csv
+!data/lists/mTSBench.csv
+# Pinned external code, cloned at the commit in config/default.yaml.
+third_party/
+.venv/
+*.egg-info/
+__pycache__/
+*.pyc
+.env
+.env.*
+# Figure previews and plotted values (the PDFs go to paper/figures/).
+results/previews/
+# Lean build products and the Mathlib checkout; `lake exe cache get` restores them.
+formal/.lake/
+
+# Not part of the release
+# the LaTeX paper is its own git repository (anchored: tsad/paper/ is code and is versioned)
+/paper/
+# frozen logs, retired scripts and old previews
+legacy/
+# working notes, literature summaries and drafts
+docs/literatures/
+docs/writeup/
+research_notes/
+reports/
+# GIF/video sources and renders for the project page (made locally, not versioned)
+/video/

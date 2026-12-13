@@ -1,0 +1,1832 @@
+{
+ "meta": {
+  "analysis": "care",
+  "command": "python -m tsad.analysis.heldout --study care",
+  "commit": "7229b08",
+  "dirty": true,
+  "date": "2026-12-05",
+  "study": {
+   "cells": {
+    "U": [
+     "random",
+     "sqdiff",
+     "var96",
+     "sr",
+     "poly",
+     "kshape",
+     "sub_pca",
+     "tspulse_zs",
+     "time_rcd",
+     "syntropic",
+     "p1_base",
+     "p1_base_previous",
+     "p1_noref",
+     "p1_base_ms",
+     "p1_prev_ms",
+     "p1_noref_ms",
+     "p1_rand1_ms",
+     "p1_rand4_ms",
+     "p3a_ms",
+     "p3b_ms",
+     "p3b_noref_ms",
+     "p4_syn_ms",
+     "p4_mix_ms",
+     "p4_real_ms",
+     "p5a_ms",
+     "p5b_ms",
+     "p5c_ms",
+     "p6a_ms",
+     "p6b_ms",
+     "p6c_ms",
+     "p7a_ms",
+     "p7b_ms",
+     "p7c_ms",
+     "p6c_s1_ms",
+     "p7a_s1_ms",
+     "p8b_ms",
+     "p9a_ms",
+     "p9b_ms",
+     "p9c_ms",
+     "p10a_ms",
+     "p10b_ms",
+     "p11a_ms",
+     "p12a_ms",
+     "p12b_ms",
+     "f_s0",
+     "f_avg",
+     "f_big",
+     "f2_s0",
+     "f2_avg",
+     "ab_nocal",
+     "ab_mean_ch",
+     "ab_noprefix",
+     "ab_pool_mean",
+     "ab_scale1",
+     "ab_scales8",
+     "ab_ref1",
+     "ab_ref4",
+     "ab_refmean",
+     "ab_notrust",
+     "ab_d0",
+     "ab_prior_base",
+     "ab_prior_margins",
+     "ab_big",
+     "ab_avg2",
+     "ab_avg3",
+     "f2_s1",
+     "f2_s2",
+     "f2_gate",
+     "f_s0_near",
+     "avg_seeds",
+     "avg_priors",
+     "p14c_tr",
+     "p9c_s2_tr",
+     "p9c_s1_tr",
+     "p12a_tr",
+     "p9c_tr_min_mean",
+     "p9c_tr_min_q25",
+     "p9c_tr_min",
+     "p9c_s2_q10_b",
+     "p9c_s1_q10_b",
+     "p9c_s2_min16_b",
+     "p9c_s1_min16_b",
+     "p9c_q25_b",
+     "p9c_q10_b",
+     "p9c_min16_b",
+     "p9c_min32",
+     "p9c_min16",
+     "p9c_min4",
+     "p9c_b_ms",
+     "p9c_x_ms",
+     "p14c_ms",
+     "p14b_ms",
+     "p14a_ms",
+     "p9c_s1_ms",
+     "p9c_s2_ms",
+     "p9c_r16",
+     "p9c_s1_r16",
+     "p9c_s2_r16",
+     "p2_long_ms",
+     "p2_long_prev_ms",
+     "p2_long_noref_ms"
+    ],
+    "M": [
+     "random",
+     "sqdiff",
+     "var96",
+     "pca",
+     "tspulse_zs_m",
+     "time_rcd_m",
+     "p1_base_ms",
+     "p1_prev_ms",
+     "p1_noref_ms",
+     "p1_rand4_ms",
+     "p6c_ms",
+     "p7a_ms",
+     "p9c_ms",
+     "p9c_s1_ms",
+     "p9c_s2_ms",
+     "p9c_min16_b",
+     "p9c_tr_min_q25",
+     "avg_priors",
+     "p9c_tr_d3",
+     "avg_priors_d3",
+     "f_s0",
+     "f_avg",
+     "f_big",
+     "f2_s0",
+     "f2_avg",
+     "f3_s0",
+     "f3_avg",
+     "ab_nocal",
+     "ab_mean_ch",
+     "ab_noprefix",
+     "ab_pool_mean",
+     "ab_scale1",
+     "ab_scales8",
+     "ab_ref1",
+     "ab_ref4",
+     "ab_refmean",
+     "ab_notrust",
+     "ab_d0",
+     "ab_prior_base",
+     "ab_prior_margins",
+     "ab_big",
+     "ab_avg2",
+     "ab_avg3",
+     "f2_s1",
+     "f2_s2",
+     "f2_gate"
+    ]
+   },
+   "breakdown": {
+    "U": [
+     "p6c_ms",
+     "p6a_ms",
+     "p5a_ms",
+     "p1_rand4_ms",
+     "p7a_ms",
+     "p7b_ms",
+     "p7c_ms",
+     "p1_noref_ms",
+     "time_rcd",
+     "tspulse_zs",
+     "sub_pca",
+     "poly",
+     "var96"
+    ],
+    "against": [
+     "time_rcd",
+     "tspulse_zs",
+     "sub_pca",
+     "poly",
+     "var96"
+    ]
+   },
+   "evalmix": {
+    "cells": [
+     "syntropic",
+     "time_rcd",
+     "p1_rand4_ms",
+     "p7a_ms",
+     "p9c_ms",
+     "p9c_b_ms",
+     "p9c_min16_b",
+     "p9c_q25_b",
+     "p9c_tr_min_q25",
+     "p9c_s1_tr",
+     "p9c_s2_tr",
+     "p12a_tr",
+     "p14c_tr",
+     "avg_seeds",
+     "avg_priors",
+     "f_s0",
+     "f_avg",
+     "f_big",
+     "f2_s0",
+     "f2_avg",
+     "f2_s1",
+     "f2_s2",
+     "f2_gate",
+     "f2_seed3",
+     "f2_dist",
+     "f2_dist_half",
+     "f2_dist_half_s4"
+    ],
+    "published": {
+     "syntropic": 0.669,
+     "time_rcd": 0.522
+    }
+   },
+   "published": {
+    "cells": [
+     "f2_avg",
+     "f2_s0",
+     "f3_avg",
+     "f3_s0",
+     "f2_dist_half",
+     "f2_dist_half_s4",
+     "f3_dist_half",
+     "f3_dist_half_s4",
+     "f8_avg",
+     "f8_s0"
+    ],
+    "top": 16,
+    "against": 5,
+    "win_margin": 0.01
+   },
+   "ablation": {
+    "base": "f2_s0",
+    "win_margin": 0.01,
+    "splits": {
+     "U": [
+      "eval",
+      "tuning",
+      "spare"
+     ],
+     "M": [
+      "eval",
+      "tuning"
+     ]
+    },
+    "rows": {
+     "U": [
+      "f2_avg",
+      "ab_avg3",
+      "ab_avg2",
+      "f2_s0",
+      "f2_s1",
+      "f2_s2",
+      "f2_gate",
+      "f2_seed3",
+      "f2_dist",
+      "f2_dist_half",
+      "f2_dist_half_s4",
+      "f_s0",
+      "ab_noprefix",
+      "ab_notrust",
+      "ab_ref1",
+      "ab_ref4",
+      "ab_refmean",
+      "ab_pool_mean",
+      "ab_scale1",
+      "ab_scales8",
+      "ab_d0",
+      "ab_prior_base",
+      "ab_prior_margins",
+      "ab_big"
+     ],
+     "M": [
+      "f2_avg",
+      "f3_avg",
+      "ab_avg3",
+      "ab_avg2",
+      "f2_s0",
+      "f3_s0",
+      "f2_s1",
+      "f2_s2",
+      "f2_gate",
+      "f2_seed3",
+      "f2_dist",
+      "f2_dist_half",
+      "f2_dist_half_s4",
+      "f3_dist_half",
+      "f3_dist_half_s4",
+      "f_s0",
+      "ab_nocal",
+      "ab_mean_ch",
+      "ab_noprefix",
+      "ab_notrust",
+      "ab_ref1",
+      "ab_ref4",
+      "ab_refmean",
+      "ab_pool_mean",
+      "ab_scale1",
+      "ab_scales8",
+      "ab_d0",
+      "ab_prior_base",
+      "ab_prior_margins",
+      "ab_big"
+     ]
+    }
+   },
+   "mtsbench": {
+    "cells": [
+     "f2_avg",
+     "f2_s0",
+     "f3_avg",
+     "f3_s0",
+     "f2_dist_half",
+     "f2_dist_half_s4",
+     "f3_dist_half",
+     "f3_dist_half_s4",
+     "f8_avg",
+     "f8_s0"
+    ],
+    "against": 5,
+    "win_margin": 0.01,
+    "reruns": {
+     "time_rcd_cw": "test",
+     "time_rcd_m": "test",
+     "syntropic_cw": "holdout"
+    },
+    "reproduction": {
+     "pca_default": "PCA",
+     "const": "KNN"
+    }
+   },
+   "heldout": {
+    "ours": [
+     "f2_avg",
+     "f2_s0",
+     "f2_dist_half",
+     "f2_dist_half_s4",
+     "f3_avg",
+     "f3_s0",
+     "f3_dist_half",
+     "f3_dist_half_s4",
+     "f4_avg",
+     "f4_s0",
+     "f4_dist_half",
+     "f4_dist_half_s4",
+     "f8_avg",
+     "f8_s0"
+    ],
+    "posthoc": [
+     "f4_avg",
+     "f4_s0",
+     "f4_dist_half",
+     "f4_dist_half_s4",
+     "f8_avg",
+     "f8_s0"
+    ],
+    "baselines": {
+     "TU": [
+      "syntropic",
+      "time_rcd",
+      "tspulse_zs",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "sub_pca",
+      "kshape",
+      "poly",
+      "sr",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ],
+     "TM": [
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ]
+    },
+    "win_margin": 0.01
+   },
+   "shifted": {
+    "base": "f2_s0",
+    "cells": [
+     "al3_s0",
+     "al3g_s0",
+     "al8_s0",
+     "g2_a",
+     "g4_a",
+     "g2_b",
+     "g4_b",
+     "g2_c",
+     "g4_c",
+     "f5_s0",
+     "g5_a",
+     "g5_b",
+     "g5_c",
+     "g6_b",
+     "x0_s0",
+     "x1_s0",
+     "x2_s0",
+     "f7_s0",
+     "f8_s0",
+     "f9_s0",
+     "f7x_s0"
+    ],
+    "natural": [
+     [
+      "U",
+      "tuning"
+     ],
+     [
+      "U",
+      "spare"
+     ],
+     [
+      "M",
+      "tuning"
+     ]
+    ],
+    "win_margin": 0.01
+   },
+   "hai": {
+    "base": "f2_s0",
+    "cells": [
+     "f5_s0",
+     "f7_s0",
+     "f8_s0",
+     "f9_s0",
+     "f7x_s0",
+     "f4_s0",
+     "x1_s0",
+     "g2_c",
+     "g2_b",
+     "g6_b",
+     "f2_avg",
+     "f8_avg",
+     "pca",
+     "axonad",
+     "cnn",
+     "var96",
+     "sqdiff",
+     "const"
+    ],
+    "tables": [
+     {
+      "split": "dev",
+      "region": "full"
+     },
+     {
+      "split": "chunks_4096",
+      "region": "holdout"
+     },
+     {
+      "split": "chunks_1024",
+      "region": "holdout"
+     }
+    ],
+    "win_margin": 0.01
+   },
+   "tep": {
+    "track": "TE",
+    "title": "Development track TE: Tennessee Eastman simulation runs",
+    "groups": "faults",
+    "base": "f2_s0",
+    "cells": [
+     "f7_s0",
+     "f8_s0",
+     "f2_avg",
+     "f8_avg",
+     "pca",
+     "axonad",
+     "cnn",
+     "var96",
+     "sqdiff",
+     "const"
+    ],
+    "tables": [
+     {
+      "split": "dev",
+      "region": "holdout"
+     }
+    ],
+    "win_margin": 0.01
+   },
+   "path": {
+    "title": "Held-out PATH powertrain sequences: the fixed entries against the frozen pipeline and baselines run by us",
+    "intro": "Every detector reads the nominal sequences of the prefix and then one test sequence (PA: prefix of the test's drive cycle; PB: one prefix of any cycle). Tracks, entries and baselines were fixed before this one run; nothing was developed on PATH. A method covers fewer series where it failed.",
+    "group": "kind",
+    "ours": [
+     "f8_avg",
+     "f8_s0"
+    ],
+    "regions": {
+     "time_rcd_m": "test"
+    },
+    "posthoc": [],
+    "baselines": {
+     "PA": [
+      "f2_avg",
+      "f2_s0",
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ],
+     "PB": [
+      "f2_avg",
+      "f2_s0",
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ]
+    },
+    "win_margin": 0.01
+   },
+   "care": {
+    "title": "Held-out CARE to Compare wind-turbine events: the fixed entries against the frozen pipeline and baselines run by us",
+    "intro": "Every detector reads 20,000 normal-status records of the turbine's training year and then the test: two more weeks of normal-status records followed by the prediction frame up to the end of the labelled event. Track, entries and baselines were fixed before this one run; nothing was developed on CARE. Series are grouped by wind farm. A method covers fewer series where it failed.",
+    "group": "kind",
+    "ours": [
+     "f8_avg",
+     "f8_s0"
+    ],
+    "regions": {
+     "time_rcd_m": "test"
+    },
+    "posthoc": [],
+    "baselines": {
+     "CW": [
+      "f2_avg",
+      "f2_s0",
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ]
+    },
+    "win_margin": 0.01
+   },
+   "metropt": {
+    "title": "Case study on the MetroPT metro-train compressor failures: the fixed entries against the frozen pipeline and baselines run by us",
+    "intro": "Every detector reads the 20,000 records before the test and then the test, which runs from 48 hours before a reported failure to its end. Six series (grouped by dataset: M3 is MetroPT-3, M2 is MetroPT2) are too few for a test of significance; read the per-series values. Fixed before this one run; nothing was developed on MetroPT.",
+    "group": "kind",
+    "ours": [
+     "f8_avg",
+     "f8_s0"
+    ],
+    "regions": {
+     "time_rcd_m": "test"
+    },
+    "posthoc": [],
+    "baselines": {
+     "MP": [
+      "f2_avg",
+      "f2_s0",
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ]
+    },
+    "win_margin": 0.01
+   },
+   "remedy": {
+    "pairs": [
+     [
+      "f8_avg",
+      "f2_avg"
+     ],
+     [
+      "f8_s0",
+      "f2_s0"
+     ]
+    ],
+    "tracks": [
+     {
+      "track": "U",
+      "split": "eval",
+      "region": "full"
+     },
+     {
+      "track": "M",
+      "split": "eval",
+      "region": "full"
+     },
+     {
+      "track": "B",
+      "split": "eval",
+      "region": "holdout"
+     },
+     {
+      "track": "TU",
+      "split": "eval",
+      "region": "holdout"
+     },
+     {
+      "track": "TM",
+      "split": "eval",
+      "region": "holdout",
+      "by_dataset": true
+     }
+    ],
+    "win_margin": 0.01
+   },
+   "join": {
+    "track": "HM",
+    "split": "dev",
+    "before": "f2_s0",
+    "after": "f7_s0",
+    "max_u": 4,
+    "bins_per_window": 4
+   },
+   "paper": {
+    "names": {
+     "f2_avg": "ICAD",
+     "f2_s0": "ICAD-1",
+     "f8_avg": "ICAD-J",
+     "f8_s0": "ICAD-J-1",
+     "f3_avg": "ICAD-F",
+     "f3_s0": "ICAD-F-1",
+     "f2_dist_half": "ICAD-D",
+     "f2_dist_half_s4": "ICAD-D (second seed)",
+     "f3_dist_half": "ICAD-D-F",
+     "f4_avg": "ICAD-A",
+     "f4_s0": "ICAD-A-1",
+     "f5_s0": "Split, all resolutions",
+     "f7_s0": "Split",
+     "f9_s0": "ICAD-J-1 + cross-channel views",
+     "x1_s0": "ICAD-1 + cross-channel views",
+     "CHARM*": "CHARM",
+     "Syntropic*": "Syntropic",
+     "VERITY*": "VERITY",
+     "TimeRCD_MAFT*": "Time-RCD-MAFT",
+     "Time_RCD*": "Time-RCD",
+     "TSPulse (FT)*": "TSPulse-FT",
+     "TSPulse (ZS)*": "TSPulse",
+     "AxonAD*": "AxonAD",
+     "StreamVAE*": "StreamVAE",
+     "MMPAD*": "MMPAD",
+     "xLSTMAD*": "xLSTMAD",
+     "MOMENT (ZS)": "MOMENT",
+     "MOMENT (FT)": "MOMENT-FT",
+     "syntropic": "Syntropic",
+     "syntropic_cw": "Syntropic-C",
+     "time_rcd": "Time-RCD",
+     "time_rcd_cw": "Time-RCD-C",
+     "time_rcd_m": "Time-RCD-M",
+     "tspulse_zs": "TSPulse",
+     "axonad": "AxonAD",
+     "cnn": "CNN",
+     "lstmad": "LSTMAD",
+     "omnianomaly": "OmniAnomaly",
+     "pca": "PCA",
+     "sub_pca": "Sub-PCA",
+     "kshape": "KShapeAD",
+     "poly": "POLY",
+     "sr": "SR",
+     "var96": "MovVar",
+     "sqdiff": "SqDiff",
+     "random": "Random",
+     "const": "Constant"
+    }
+   },
+   "examples": {
+    "checkpoint": "cache/train/p9c/ckpt.pt",
+    "seed": 7,
+    "n": 48,
+    "show": {
+     "anomalous": 16,
+     "normal": 17
+    }
+   },
+   "training": {
+    "runs": {
+     "seed0": "p9c",
+     "seed1": "p9c_s1",
+     "seed2": "p9c_s2",
+     "intermittent": "p12a",
+     "distilled": "p16b",
+     "distilled_s4": "p16d",
+     "base_prior": "p1_base",
+     "margins_only": "p7a",
+     "large": "p15a"
+    }
+   },
+   "check": {
+    "skip": [
+     "join",
+     "examples"
+    ]
+   },
+   "headline": "VUS-PR",
+   "columns": [
+    "VUS-PR",
+    "AUC-PR",
+    "VUS-ROC",
+    "AUC-ROC",
+    "Standard-F1",
+    "PA-F1"
+   ],
+   "bootstrap": {
+    "n": 2000,
+    "seed": 0
+   },
+   "rank_min_coverage": 0.9,
+   "names": {
+    "detectors": {
+     "random": "Random score",
+     "const": "Constant score",
+     "syntropic_cw": "Syntropic (prefix statistics + Time-RCD, per channel, mean over channels; reads the train split)",
+     "time_rcd_cw": "Time-RCD (zero-shot, univariate checkpoint per channel, mean over channels)",
+     "pca_default": "PCA (wrapper defaults)",
+     "sqdiff": "Squared difference",
+     "var96": "Moving variance (96)",
+     "sr": "SR",
+     "poly": "POLY",
+     "kshape": "KShapeAD",
+     "sub_pca": "Sub-PCA",
+     "pca": "PCA",
+     "tspulse_zs": "TSPulse (zero-shot)",
+     "tspulse_zs_m": "TSPulse (zero-shot)",
+     "time_rcd": "Time-RCD (zero-shot)",
+     "syntropic": "Syntropic (prefix statistics + Time-RCD)",
+     "time_rcd_m": "Time-RCD (zero-shot, multivariate checkpoint)",
+     "p1_base": "Ours P1, prefix reference, 1 scale",
+     "p1_base_previous": "Ours P1, previous-window reference, 1 scale",
+     "p1_noref": "Ours P1, no reference, 1 scale",
+     "p1_base_ms": "Ours P1, prefix reference, 6 scales",
+     "p1_prev_ms": "Ours P1, previous-window reference, 6 scales",
+     "p1_noref_ms": "Ours P1, no reference, 6 scales",
+     "p1_rand1_ms": "Ours P1, 1 random reference, 6 scales",
+     "p1_rand4_ms": "Ours P1, 4 random references, 6 scales",
+     "p3a_ms": "Ours P3a, 3 context windows, 6 scales",
+     "p3b_ms": "Ours P3b, 3 context windows, wider prior, 6 scales",
+     "p3b_noref_ms": "Ours P3b, no reference, wider prior, 6 scales",
+     "p6c_s1_ms": "Ours P6c, training seed 1, 4 random references, 6 scales",
+     "p7a_s1_ms": "Ours P7a, training seed 1, 4 random references, 6 scales",
+     "p8b_ms": "Ours P8b, P7a prior, 60-minute training, 4 random references, 6 scales",
+     "p9a_ms": "Ours P9a, P7a prior and piecewise-constant levels, 4 random references, 6 scales",
+     "p9b_ms": "Ours P9b, P7a prior and intermittent activity, 4 random references, 6 scales",
+     "p9c_ms": "Ours P9c, P7a prior and frequent outliers, 4 random references, 6 scales",
+     "p10b_ms": "Ours P10b, P7a prior, 14M-parameter model, learning rate 3e-4, 4 random references, 6 scales",
+     "p10a_ms": "Ours P10a, P7a prior, 14M-parameter model, learning rate 1e-3 (did not train), 4 random references, 6 scales",
+     "p11a_ms": "Ours P11a, P7a prior and fast intermittent activity, 4 random references, 6 scales",
+     "p12a_ms": "Ours P12a, candidate prior (margins, outliers, fast intermittent activity), one reference window, 4 random draws, 6 scales",
+     "p12b_ms": "Ours P12b, candidate prior, three reference windows read jointly, 4 random draws, 6 scales",
+     "p9c_s1_ms": "Ours P9c, training seed 1, 4 random references, 6 scales",
+     "p9c_s2_ms": "Ours P9c, training seed 2, 4 random references, 6 scales",
+     "p9c_r16": "Ours P9c, 16 random references, 6 scales",
+     "p9c_s1_r16": "Ours P9c, training seed 1, 16 random references, 6 scales",
+     "p9c_s2_r16": "Ours P9c, training seed 2, 16 random references, 6 scales",
+     "p14a_ms": "Ours P14a, margins 1-32 and frequent outliers, 4 random references, 6 scales",
+     "p14b_ms": "Ours P14b, margins 1-128 and outliers in 30% of series, 4 random references, 6 scales",
+     "p14c_ms": "Ours P14c, P14a prior with the 14M model, 4 random references, 6 scales",
+     "p9c_x_ms": "Ours P9c, extremum-preserving pooling, 4 random references, 6 scales",
+     "p9c_b_ms": "Ours P9c, mean and extremum-preserving pooling, 4 random references, 6 scales",
+     "p9c_min4": "Ours P9c, 4 random references combined by minimum, 6 scales",
+     "p9c_min16": "Ours P9c, 16 random references combined by minimum, 6 scales",
+     "p9c_min32": "Ours P9c, 32 random references combined by minimum, 6 scales",
+     "p9c_min16_b": "Ours P9c, 16 references by minimum, mean and extremum pooling, 6 scales",
+     "p9c_q10_b": "Ours P9c, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+     "p9c_q25_b": "Ours P9c, 25th percentile over 16 references, mean and extremum pooling, 6 scales",
+     "p9c_s1_min16_b": "Ours P9c seed 1, 16 references by minimum, mean and extremum pooling, 6 scales",
+     "p9c_s2_min16_b": "Ours P9c seed 2, 16 references by minimum, mean and extremum pooling, 6 scales",
+     "p9c_s1_q10_b": "Ours P9c seed 1, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+     "p9c_s2_q10_b": "Ours P9c seed 2, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+     "p9c_tr_min": "Ours P9c, 16 prefix references by minimum (random fallback: minimum), both poolings",
+     "p9c_tr_min_q25": "Ours P9c, 16 prefix references by minimum (random fallback: 25th percentile), both poolings",
+     "p9c_tr_min_mean": "Ours P9c, 16 prefix references by minimum (random fallback: mean), both poolings",
+     "p12a_tr": "Ours P12a (with intermittent activity), prefix references by minimum, fallback 25th percentile, both poolings",
+     "p9c_s1_tr": "Ours P9c seed 1, prefix references by minimum, fallback 25th percentile, both poolings",
+     "p9c_s2_tr": "Ours P9c seed 2, prefix references by minimum, fallback 25th percentile, both poolings",
+     "p14c_tr": "Ours P14c (14M), prefix references by minimum, fallback 25th percentile, both poolings",
+     "avg_seeds": "Ours, mean of three training seeds (P9c prior), best inference",
+     "avg_priors": "Ours, mean of three P9c seeds and the P12a model, best inference",
+     "p9c_tr_d3": "Ours P9c, best inference, two-valued channels not scored",
+     "p9c_s1_tr_d3": "Ours P9c seed 1, best inference, two-valued channels not scored",
+     "p9c_s2_tr_d3": "Ours P9c seed 2, best inference, two-valued channels not scored",
+     "p12a_tr_d3": "Ours P12a, best inference, two-valued channels not scored",
+     "avg_priors_d3": "Ours, mean of three P9c seeds and the P12a model, two-valued channels not scored",
+     "f_s0": "Ours, single model (seed 0), frozen inference",
+     "f_s0_near": "Ours, single model (seed 0), frozen inference with nearest prefix windows as references",
+     "f_s1": "Ours, single model (seed 1), frozen inference",
+     "f_s2": "Ours, single model (seed 2), frozen inference",
+     "f_gate": "Ours, intermittent-activity prior, frozen inference",
+     "f_avg": "Ours, mean of four models, frozen inference",
+     "f_big": "Ours, one 14M model on the mixture prior, frozen inference",
+     "f2_s0": "Ours, single model (seed 0), frozen inference + prefix calibration + RMS over channels",
+     "f2_avg": "Ours, mean of four models, frozen inference + prefix calibration + RMS over channels",
+     "ab_nocal": "Ablation of the frozen single model: no prefix calibration",
+     "ab_mean_ch": "Ablation of the frozen single model: mean over channels instead of RMS",
+     "ab_noprefix": "Ablation of the frozen single model: no training prefix: 16 random windows of the series as references (25th percentile), no calibration",
+     "ab_pool_mean": "Ablation of the frozen single model: mean pooling only",
+     "ab_scale1": "Ablation of the frozen single model: native resolution only",
+     "ab_scales8": "Ablation of the frozen single model: resolutions 1 to 8",
+     "ab_ref1": "Ablation of the frozen single model: 1 prefix reference",
+     "ab_ref4": "Ablation of the frozen single model: 4 prefix references",
+     "ab_refmean": "Ablation of the frozen single model: references combined by mean instead of minimum",
+     "ab_notrust": "Ablation of the frozen single model: prefix not trusted",
+     "ab_d0": "Ablation of the frozen single model: two-valued channels scored",
+     "ab_prior_base": "Ablation of the frozen single model: base prior (no label margins, no frequent outliers)",
+     "ab_prior_margins": "Ablation of the frozen single model: prior with label margins, without frequent outliers",
+     "ab_big": "Ablation of the frozen single model: 14M-parameter model on the mixture prior",
+     "ab_avg2": "Ablation of the frozen single model: mean of two models (seeds 0, 1)",
+     "ab_avg3": "Ablation of the frozen single model: mean of three models (seeds 0, 1, 2)",
+     "f3_s0": "Post-evaluation variant: single model (seed 0), channels with fewer than 32 distinct values left out",
+     "f3_avg": "Post-evaluation variant: mean of four models, channels with fewer than 32 distinct values left out",
+     "f2_s1": "Ours, single model (seed 1), frozen inference + prefix calibration + RMS over channels",
+     "f2_dist": "Ours, one model distilled from the four (teachers only), frozen inference settings",
+     "f2_dist_half": "Ours, one model distilled from the four (half teachers, half labels), frozen inference settings",
+     "f2_seed3": "Ours, single model (seed 3, intermittent-activity prior; control for the distilled model)",
+     "f2_dist_half_s4": "Ours, one model distilled from the four (half teachers, half labels), student seed 4",
+     "axonad": "AxonAD (trained per series on the prefix, TSB-AD hyperparameters)",
+     "cnn": "CNN (trained per series on the prefix, TSB-AD hyperparameters)",
+     "lstmad": "LSTMAD (trained per series on the prefix, TSB-AD hyperparameters)",
+     "omnianomaly": "OmniAnomaly (trained per series on the prefix, TSB-AD hyperparameters)",
+     "f3_dist_half": "Post-evaluation variant: one model distilled from the four, channels with fewer than 32 distinct values left out",
+     "f4_avg": "Post-hoc variant: mean of four models + operating-point alignment",
+     "f4_s0": "Post-hoc variant: single model (seed 0) + operating-point alignment",
+     "f4_dist_half": "Post-hoc variant: one model distilled from the four + operating-point alignment",
+     "f4_dist_half_s4": "Post-hoc variant: one model distilled from the four (student seed 4) + operating-point alignment",
+     "g2_a": "P17a: prior with operating-point gaps, frozen inference",
+     "g4_a": "P17a + alignment",
+     "g2_b": "P17b: gaps in the prior + self-scaled query view, frozen inference",
+     "g4_b": "P17b + alignment",
+     "g2_c": "P17c: self-scaled query view only, frozen inference",
+     "g4_c": "P17c + alignment",
+     "f5_s0": "Single model, no query window across the prefix boundary",
+     "f7_s0": "Single model, prefix and later data scored apart",
+     "f8_s0": "Post-hoc variant: single model, prefix and later data scored apart + alignment",
+     "f8_avg": "Post-hoc variant: mean of four models, prefix and later data scored apart + alignment",
+     "f9_s0": "Single model, prefix and later data scored apart + alignment + cross-channel views",
+     "f7x_s0": "Single model, prefix and later data scored apart + cross-channel views",
+     "g5_a": "P17a, no query window across the prefix boundary",
+     "g5_b": "P17b, no query window across the prefix boundary",
+     "g5_c": "P17c, no query window across the prefix boundary",
+     "g6_b": "P17b + alignment, no query window across the prefix boundary",
+     "x0_s0": "Single model + cross-channel residual views (ridge 0.01)",
+     "x1_s0": "Single model + cross-channel residual views (ridge 0.1)",
+     "x2_s0": "Single model + cross-channel residual views (ridge 1.0)",
+     "al3_s0": "Single model + alignment (gate 3 sd, offset)",
+     "al3g_s0": "Single model + alignment (gate 3 sd, offset and spread)",
+     "al8_s0": "Single model + alignment (gate 8 sd, offset)",
+     "f3_dist_half_s4": "Post-evaluation variant: one model distilled from the four (student seed 4), channels with fewer than 32 distinct values left out",
+     "f2_s2": "Ours, single model (seed 2), frozen inference + prefix calibration + RMS over channels",
+     "f2_gate": "Ours, single model (intermittent-activity prior), frozen inference + prefix calibration + RMS over channels",
+     "p7a_ms": "Ours P7a, label margins always and up to 128, 4 random references, 6 scales",
+     "p7b_ms": "Ours P7b, label margins always, 4 to 64, 4 random references, 6 scales",
+     "p7c_ms": "Ours P7c, label margins always and up to 32, frequent outliers, 4 random references, 6 scales",
+     "p6a_ms": "Ours P6a, label margins always, 4 random references, 6 scales",
+     "p6b_ms": "Ours P6b, label margins up to 32, 4 random references, 6 scales",
+     "p6c_ms": "Ours P6c, label margins always and up to 32, 4 random references, 6 scales",
+     "p5a_ms": "Ours P5a, label margins, 4 random references, 6 scales",
+     "p5b_ms": "Ours P5b, persistent changes, 4 random references, 6 scales",
+     "p5c_ms": "Ours P5c, label margins and persistent changes, 4 random references, 6 scales",
+     "p4_syn_ms": "Ours P4, synthetic only, 4 random references, 6 scales",
+     "p4_mix_ms": "Ours P4, half real corpus, 4 random references, 6 scales",
+     "p4_real_ms": "Ours P4, real corpus only, 4 random references, 6 scales",
+     "p2_long_ms": "Ours P2, prefix reference, 6 scales",
+     "p2_long_prev_ms": "Ours P2, previous-window reference, 6 scales",
+     "p2_long_noref_ms": "Ours P2, no reference, 6 scales"
+    }
+   }
+  },
+  "metrics": {
+   "vus": {
+    "version": "opt",
+    "thre": 250
+   },
+   "include": [
+    "VUS-PR",
+    "AUC-PR",
+    "VUS-ROC",
+    "AUC-ROC",
+    "Standard-F1",
+    "PA-F1",
+    "Event-based-F1"
+   ]
+  }
+ },
+ "results": {
+  "headline": "VUS-PR",
+  "unit": "fraction",
+  "region": "holdout",
+  "win_margin": 0.01,
+  "posthoc": [],
+  "tracks": {
+   "CW": {
+    "n": 45,
+    "n_clean_prefix": 45,
+    "datasets": {
+     "C": 27,
+     "A": 12,
+     "B": 6
+    },
+    "methods": {
+     "f8_avg": {
+      "ours": true,
+      "n": 45,
+      "mean": {
+       "est": 0.6446919261237919,
+       "lo": 0.5800713332760589,
+       "hi": 0.7119989114449806,
+       "se": 0.03372963195535361
+      },
+      "mean_of_datasets": 0.6521006696441934,
+      "mean_clean_prefix": 0.6446919261237919,
+      "by_dataset": {
+       "A": 0.545243396373964,
+       "B": 0.7443031723809321,
+       "C": 0.6667554401776842
+      },
+      "cost": {
+       "unit": "seconds, detector only",
+       "mean_per_series": 128.56452615142075,
+       "points_per_second": 192.26696392127562,
+       "peak_gpu_mb": 1052.83154296875,
+       "workers": 1
+      }
+     },
+     "f8_s0": {
+      "ours": true,
+      "n": 45,
+      "mean": {
+       "est": 0.6352293386166931,
+       "lo": 0.5749182819617864,
+       "hi": 0.7012237247828023,
+       "se": 0.03279377782613824
+      },
+      "mean_of_datasets": 0.6467499188981812,
+      "mean_clean_prefix": 0.6352293386166931,
+      "by_dataset": {
+       "A": 0.5186942792240746,
+       "B": 0.7629051906971603,
+       "C": 0.6586502867733086
+      },
+      "cost": {
+       "unit": "seconds, detector only",
+       "mean_per_series": 32.66095388117764,
+       "points_per_second": 756.8275930041466,
+       "peak_gpu_mb": 1022.04638671875,
+       "workers": 1
+      }
+     },
+     "f2_avg": {
+      "ours": false,
+      "n": 45,
+      "mean": {
+       "est": 0.6285413406104474,
+       "lo": 0.5538827386729523,
+       "hi": 0.7096664213839358,
+       "se": 0.04014437586969814
+      },
+      "mean_of_datasets": 0.6126963202139005,
+      "mean_clean_prefix": 0.6285413406104474,
+      "by_dataset": {
+       "A": 0.4818095076907331,
+       "B": 0.6722332854521337,
+       "C": 0.6840461674988347
+      },
+      "cost": {
+       "unit": "seconds, detector only",
+       "mean_per_series": 222.1375650133265,
+       "points_per_second": 111.27659164548861,
+       "peak_gpu_mb": 1052.83154296875,
+       "workers": 1
+      }
+     },
+     "f2_s0": {
+      "ours": false,
+      "n": 45,
+      "mean": {
+       "est": 0.6334285347154738,
+       "lo": 0.5600818943798008,
+       "hi": 0.7149549632614063,
+       "se": 0.03929540329955761
+      },
+      "mean_of_datasets": 0.6215693712323681,
+      "mean_clean_prefix": 0.6334285347154738,
+      "by_dataset": {
+       "A": 0.5000080509984934,
+       "B": 0.682986392507052,
+       "C": 0.6817136701915588
+      },
+      "cost": {
+       "unit": "seconds, detector only",
+       "mean_per_series": 56.25103027081738,
+       "points_per_second": 439.4357044147331,
+       "peak_gpu_mb": 1022.04638671875,
+       "workers": 1
+      }
+     },
+     "syntropic_cw": {
+      "ours": false,
+      "n": 45,
+      "mean": {
+       "est": 0.6850727008935333,
+       "lo": 0.6157713166447225,
+       "hi": 0.7567869515340444,
+       "se": 0.03572134440926539
+      },
+      "mean_of_datasets": 0.6731373660841262,
+      "mean_clean_prefix": 0.6850727008935333,
+      "by_dataset": {
+       "A": 0.503481887939847,
+       "B": 0.7687441330241672,
+       "C": 0.7471860772883642
+      },
+      "cost": {
+       "unit": "seconds, detector only",
+       "mean_per_series": 169.34466342900154,
+       "points_per_second": 145.96687377441057,
+       "peak_gpu_mb": 574.8310546875,
+       "workers": 1
+      }
+     },
+     "time_rcd_cw": {
+      "ours": false,
+      "n": 45,
+      "mean": {
+       "est": 0.5088371647237148,
+       "lo": 0.436335101528327,
+       "hi": 0.5857984043076212,
+       "se": 0.0381736041836068
+      },
+      "mean_of_datasets": 0.5613467301557723,
+      "mean_clean_prefix": 0.5088371647237148,
+      "by_dataset": {
+       "A": 0.49846528639050774,
+       "B": 0.7187825444853705,
+       "C": 0.46679235959143905
+      },
+      "cost": {
+       "unit": "seconds, detector only",
+       "mean_per_series": 80.77984612920942,
+       "points_per_second": 306.0009680084424,
+       "peak_gpu_mb": 574.8310546875,
+       "workers": 1
+      }
+     },
+     "time_rcd_m": {
+      "ours": false,
+      "n": 10,
+      "mean": {
+       "est": 0.3533831980695853,
+       "lo": 0.25489814227063046,
+       "hi": 0.4811854261712422,
+       "se": 0.058410355167423295
+      },
+      "mean_of_datasets": 0.35338319806958535,
+      "mean_clean_prefix": 0.3533831980695853,
+      "by_dataset": {
+       "A": 0.3533831980695853
+      },
+      "cost": {
+       "unit": "seconds, detector only",
+       "mean_per_series": 0.7479839409003034,
+       "points_per_second": 4550.899844056557,
+       "peak_gpu_mb": 17279.38623046875,
+       "workers": 1
+      }
+     },
+     "axonad": {
+      "ours": false,
+      "n": 45,
+      "mean": {
+       "est": 0.6942888244908315,
+       "lo": 0.6310116912194926,
+       "hi": 0.7600411838684338,
+       "se": 0.032853390460022364
+      },
+      "mean_of_datasets": 0.6779473790545313,
+      "mean_clean_prefix": 0.6942888244908315,
+      "by_dataset": {
+       "A": 0.5319486928061543,
+       "B": 0.7472147718684427,
+       "C": 0.7546786724889967
+      },
+      "cost": {
+       "unit": "seconds, detector only",
+       "mean_per_series": 54.82421676356656,
+       "points_per_second": 450.8721249536926,
+       "peak_gpu_mb": 271.73291015625,
+       "workers": 1
+      }
+     },
+     "cnn": {
+      "ours": false,
+      "n": 45,
+      "mean": {
+       "est": 0.6372262583704237,
+       "lo": 0.5796128075321917,
+       "hi": 0.698097400868167,
+       "se": 0.030425519491111577
+      },
+      "mean_of_datasets": 0.627432703272354,
+      "mean_clean_prefix": 0.6372262583704237,
+      "by_dataset": {
+       "A": 0.43901408264977176,
+       "B": 0.7410312427926206,
+       "C": 0.7022527843746696
+      },
+      "cost": {
+       "unit": "seconds, detector only",
+       "mean_per_series": 7.038813198068076,
+       "points_per_second": 3511.772569542773,
+       "peak_gpu_mb": 31.60888671875,
+       "workers": 1
+      }
+     },
+     "lstmad": {
+      "ours": false,
+      "n": 45,
+      "mean": {
+       "est": 0.6313573339197323,
+       "lo": 0.5731399775130611,
+       "hi": 0.6956570610886296,
+       "se": 0.030711504888088957
+      },
+      "mean_of_datasets": 0.622774310923453,
+      "mean_clean_prefix": 0.6313573339197323,
+      "by_dataset": {
+       "A": 0.4319331708618414,
+       "B": 0.7406972188325773,
+       "C": 0.6956925430759405
+      },
+      "cost": {
+       "unit": "seconds, detector only",
+       "mean_per_series": 21.159514557166645,
+       "points_per_second": 1168.2078548791176,
+       "peak_gpu_mb": 168.8759765625,
+       "workers": 1
+      }
+     },
+     "omnianomaly": {
+      "ours": false,
+      "n": 45,
+      "mean": {
+       "est": 0.6113024824210718,
+       "lo": 0.5549226058232991,
+       "hi": 0.6719085496129833,
+       "se": 0.03008702280218493
+      },
+      "mean_of_datasets": 0.6103588580434071,
+      "mean_clean_prefix": 0.6113024824210718,
+      "by_dataset": {
+       "A": 0.45595432189948165,
+       "B": 0.7186257601940723,
+       "C": 0.6564964920366675
+      },
+      "cost": {
+       "unit": "seconds, detector only",
+       "mean_per_series": 70.06324637106412,
+       "points_per_second": 352.8056776044544,
+       "peak_gpu_mb": 157.91455078125,
+       "workers": 1
+      }
+     },
+     "pca": {
+      "ours": false,
+      "n": 18,
+      "mean": {
+       "est": 0.5683198457323131,
+       "lo": 0.47725129100796304,
+       "hi": 0.6591040487991849,
+       "se": 0.04648204226035794
+      },
+      "mean_of_datasets": 0.6076382598177791,
+      "mean_clean_prefix": 0.5683198457323131,
+      "by_dataset": {
+       "A": 0.48968301756138105,
+       "B": 0.7255935020741769
+      },
+      "cost": {
+       "unit": "seconds, detector only",
+       "mean_per_series": 79.78471596286788,
+       "points_per_second": 314.81732820608084,
+       "peak_gpu_mb": null,
+       "workers": 1
+      }
+     },
+     "var96": {
+      "ours": false,
+      "n": 45,
+      "mean": {
+       "est": 0.5907089578202714,
+       "lo": 0.539128629412734,
+       "hi": 0.6446239702451175,
+       "se": 0.02662979700937218
+      },
+      "mean_of_datasets": 0.5974152436845653,
+      "mean_clean_prefix": 0.5907089578202714,
+      "by_dataset": {
+       "A": 0.41485209004653595,
+       "B": 0.742188108849502,
+       "C": 0.6352055321576583
+      },
+      "cost": {
+       "unit": "seconds, detector only",
+       "mean_per_series": 0.0853926488612261,
+       "points_per_second": 289471.1833015293,
+       "peak_gpu_mb": null,
+       "workers": 2
+      }
+     },
+     "sqdiff": {
+      "ours": false,
+      "n": 45,
+      "mean": {
+       "est": 0.465524248761709,
+       "lo": 0.41011054224048665,
+       "hi": 0.526312988545037,
+       "se": 0.029543363741159775
+      },
+      "mean_of_datasets": 0.513549842873359,
+      "mean_clean_prefix": 0.465524248761709,
+      "by_dataset": {
+       "A": 0.3934160417730006,
+       "B": 0.7022716881842938,
+       "C": 0.44496179866278274
+      },
+      "cost": {
+       "unit": "seconds, detector only",
+       "mean_per_series": 0.03875315570169025,
+       "points_per_second": 637850.2773138804,
+       "peak_gpu_mb": null,
+       "workers": 2
+      }
+     },
+     "random": {
+      "ours": false,
+      "n": 45,
+      "mean": {
+       "est": 0.45407637721213084,
+       "lo": 0.3976381186082585,
+       "hi": 0.5156623866758784,
+       "se": 0.030097226569393842
+      },
+      "mean_of_datasets": 0.5059050413095916,
+      "mean_clean_prefix": 0.45407637721213084,
+      "by_dataset": {
+       "A": 0.39079727344737974,
+       "B": 0.6991862985628732,
+       "C": 0.42773155191852186
+      },
+      "cost": {
+       "unit": "seconds, detector only",
+       "mean_per_series": 0.00037588173420064977,
+       "points_per_second": 65761937.497915216,
+       "peak_gpu_mb": null,
+       "workers": 2
+      }
+     },
+     "const": {
+      "ours": false,
+      "n": 45,
+      "mean": {
+       "est": 0.451424746898461,
+       "lo": 0.3945321270888552,
+       "hi": 0.5141913603080406,
+       "se": 0.030309145586410735
+      },
+      "mean_of_datasets": 0.5030061498834613,
+      "mean_clean_prefix": 0.451424746898461,
+      "by_dataset": {
+       "A": 0.38680397084026524,
+       "B": 0.6965392841678871,
+       "C": 0.4256751946422312
+      },
+      "cost": {
+       "unit": "seconds, detector only",
+       "mean_per_series": 1.8761068996455934e-05,
+       "points_per_second": 1317553446.223166,
+       "peak_gpu_mb": null,
+       "workers": 2
+      }
+     }
+    },
+    "comparisons": {
+     "f8_avg": {
+      "f2_avg": {
+       "n": 45,
+       "diff": {
+        "est": 0.01615058551334446,
+        "lo": -0.022663498941856777,
+        "hi": 0.06369443991661945,
+        "se": 0.021406641809966712
+       },
+       "p_wilcoxon": 0.6147444267971309,
+       "wins": 19,
+       "losses": 16
+      },
+      "f2_s0": {
+       "n": 45,
+       "diff": {
+        "est": 0.01126339140831813,
+        "lo": -0.0289402781923241,
+        "hi": 0.05902206318029558,
+        "se": 0.021870025951803984
+       },
+       "p_wilcoxon": 1.0,
+       "wins": 18,
+       "losses": 18
+      },
+      "syntropic_cw": {
+       "n": 45,
+       "diff": {
+        "est": -0.040380774769741515,
+        "lo": -0.09908141598960908,
+        "hi": 0.015756044654960836,
+        "se": 0.029284830696087477
+       },
+       "p_wilcoxon": 0.3075094087528214,
+       "wins": 22,
+       "losses": 22
+      },
+      "time_rcd_cw": {
+       "n": 45,
+       "diff": {
+        "est": 0.13585476140007705,
+        "lo": 0.08535937835234467,
+        "hi": 0.19334905099084962,
+        "se": 0.027792609455990297
+       },
+       "p_wilcoxon": 4.043553758492635e-06,
+       "wins": 33,
+       "losses": 9
+      },
+      "time_rcd_m": {
+       "n": 10,
+       "diff": {
+        "est": 0.13319162387355177,
+        "lo": 0.04072930466573081,
+        "hi": 0.2270299311814949,
+        "se": 0.04795725593706571
+       },
+       "p_wilcoxon": 0.02734375,
+       "wins": 8,
+       "losses": 2
+      },
+      "axonad": {
+       "n": 45,
+       "diff": {
+        "est": -0.04959689836703958,
+        "lo": -0.09476756666127915,
+        "hi": -0.0043050175591308765,
+        "se": 0.023377075606573802
+       },
+       "p_wilcoxon": 0.030130527591666123,
+       "wins": 14,
+       "losses": 29
+      },
+      "cnn": {
+       "n": 45,
+       "diff": {
+        "est": 0.0074656677533683075,
+        "lo": -0.027489856814697625,
+        "hi": 0.04588011986733315,
+        "se": 0.0189508695976427
+       },
+       "p_wilcoxon": 0.7627843151159936,
+       "wins": 23,
+       "losses": 22
+      },
+      "lstmad": {
+       "n": 45,
+       "diff": {
+        "est": 0.013334592204059545,
+        "lo": -0.020864416650975458,
+        "hi": 0.05032033020032665,
+        "se": 0.01852951448228433
+       },
+       "p_wilcoxon": 0.7205201468991618,
+       "wins": 26,
+       "losses": 18
+      },
+      "omnianomaly": {
+       "n": 45,
+       "diff": {
+        "est": 0.0333894437027201,
+        "lo": 0.0027276635497866363,
+        "hi": 0.06375807272436891,
+        "se": 0.015567688065505432
+       },
+       "p_wilcoxon": 0.015180224864423053,
+       "wins": 29,
+       "losses": 16
+      },
+      "pca": {
+       "n": 18,
+       "diff": {
+        "est": 0.043276809310640346,
+        "lo": 0.006749158506404464,
+        "hi": 0.08286870813601663,
+        "se": 0.019226962766463893
+       },
+       "p_wilcoxon": 0.04827880859375,
+       "wins": 11,
+       "losses": 5
+      },
+      "var96": {
+       "n": 45,
+       "diff": {
+        "est": 0.05398296830352043,
+        "lo": -0.00516891418771032,
+        "hi": 0.11373812540121701,
+        "se": 0.02980848780320759
+       },
+       "p_wilcoxon": 0.08214138411182148,
+       "wins": 26,
+       "losses": 17
+      },
+      "sqdiff": {
+       "n": 45,
+       "diff": {
+        "est": 0.17916767736208294,
+        "lo": 0.12044458238136632,
+        "hi": 0.24135325219047474,
+        "se": 0.03097020170591156
+       },
+       "p_wilcoxon": 4.1770465486479225e-07,
+       "wins": 33,
+       "losses": 9
+      },
+      "random": {
+       "n": 45,
+       "diff": {
+        "est": 0.1906155489116611,
+        "lo": 0.13264430885965103,
+        "hi": 0.2501818997361109,
+        "se": 0.030415330723764098
+       },
+       "p_wilcoxon": 3.7565541788353585e-08,
+       "wins": 37,
+       "losses": 7
+      },
+      "const": {
+       "n": 45,
+       "diff": {
+        "est": 0.19326717922533085,
+        "lo": 0.13537374733258056,
+        "hi": 0.25272407064665936,
+        "se": 0.03041723170352269
+       },
+       "p_wilcoxon": 2.069197080345475e-08,
+       "wins": 38,
+       "losses": 7
+      }
+     },
+     "f8_s0": {
+      "f2_avg": {
+       "n": 45,
+       "diff": {
+        "est": 0.006687998006245646,
+        "lo": -0.03295919692911146,
+        "hi": 0.04694723600707754,
+        "se": 0.020182043638322975
+       },
+       "p_wilcoxon": 0.43312024361824797,
+       "wins": 24,
+       "losses": 18
+      },
+      "f2_s0": {
+       "n": 45,
+       "diff": {
+        "est": 0.0018008039012193228,
+        "lo": -0.035942234787081834,
+        "hi": 0.04225219698099346,
+        "se": 0.019902130197016085
+       },
+       "p_wilcoxon": 0.9821680753024111,
+       "wins": 19,
+       "losses": 22
+      },
+      "syntropic_cw": {
+       "n": 45,
+       "diff": {
+        "est": -0.049843362276840324,
+        "lo": -0.10931346711411974,
+        "hi": 0.00626480605806171,
+        "se": 0.029460560200222113
+       },
+       "p_wilcoxon": 0.2617784817531401,
+       "wins": 20,
+       "losses": 21
+      },
+      "time_rcd_cw": {
+       "n": 45,
+       "diff": {
+        "est": 0.12639217389297822,
+        "lo": 0.07523608431117539,
+        "hi": 0.18200000433666477,
+        "se": 0.027624335350315287
+       },
+       "p_wilcoxon": 3.6132389936938125e-05,
+       "wins": 30,
+       "losses": 11
+      },
+      "time_rcd_m": {
+       "n": 10,
+       "diff": {
+        "est": 0.11561865384440913,
+        "lo": -0.0007004949711985228,
+        "hi": 0.2190371829557646,
+        "se": 0.05622825357175173
+       },
+       "p_wilcoxon": 0.10546875,
+       "wins": 8,
+       "losses": 2
+      },
+      "axonad": {
+       "n": 45,
+       "diff": {
+        "est": -0.059059485874138395,
+        "lo": -0.10268191345647319,
+        "hi": -0.017323173813501493,
+        "se": 0.022037033490244343
+       },
+       "p_wilcoxon": 0.01673688206335555,
+       "wins": 16,
+       "losses": 28
+      },
+      "cnn": {
+       "n": 45,
+       "diff": {
+        "est": -0.0019969197537305057,
+        "lo": -0.03564124003861084,
+        "hi": 0.03178004218913101,
+        "se": 0.0173781753568077
+       },
+       "p_wilcoxon": 0.7542712759805568,
+       "wins": 20,
+       "losses": 20
+      },
+      "lstmad": {
+       "n": 45,
+       "diff": {
+        "est": 0.0038720046969607314,
+        "lo": -0.028835942136884334,
+        "hi": 0.0362874927286933,
+        "se": 0.016731199596243033
+       },
+       "p_wilcoxon": 0.9198822334947749,
+       "wins": 23,
+       "losses": 19
+      },
+      "omnianomaly": {
+       "n": 45,
+       "diff": {
+        "est": 0.023926856195621286,
+        "lo": -0.006690665164430687,
+        "hi": 0.0527722183933504,
+        "se": 0.015062506883159296
+       },
+       "p_wilcoxon": 0.06375807424768709,
+       "wins": 26,
+       "losses": 13
+      },
+      "pca": {
+       "n": 18,
+       "diff": {
+        "est": 0.03177807064945684,
+        "lo": -0.011860173508288722,
+        "hi": 0.07749218841861433,
+        "se": 0.02306887172350817
+       },
+       "p_wilcoxon": 0.18146514892578125,
+       "wins": 9,
+       "losses": 7
+      },
+      "var96": {
+       "n": 45,
+       "diff": {
+        "est": 0.044520380796421614,
+        "lo": -0.010063285686560317,
+        "hi": 0.09876395037412387,
+        "se": 0.027605572322966575
+       },
+       "p_wilcoxon": 0.10697788896510474,
+       "wins": 24,
+       "losses": 17
+      },
+      "sqdiff": {
+       "n": 45,
+       "diff": {
+        "est": 0.16970508985498414,
+        "lo": 0.11436504402049542,
+        "hi": 0.22971485850971488,
+        "se": 0.02894359674575304
+       },
+       "p_wilcoxon": 1.793997057575325e-07,
+       "wins": 34,
+       "losses": 9
+      },
+      "random": {
+       "n": 45,
+       "diff": {
+        "est": 0.18115296140456225,
+        "lo": 0.1277136605917163,
+        "hi": 0.2375299128466531,
+        "se": 0.02838365056556167
+       },
+       "p_wilcoxon": 9.969596703740535e-09,
+       "wins": 37,
+       "losses": 7
+      },
+      "const": {
+       "n": 45,
+       "diff": {
+        "est": 0.18380459171823205,
+        "lo": 0.13034400608086305,
+        "hi": 0.23987195957874352,
+        "se": 0.028376750488216657
+       },
+       "p_wilcoxon": 5.769493327534292e-09,
+       "wins": 37,
+       "losses": 7
+      }
+     }
+    }
+   }
+  },
+  "title": "Held-out CARE to Compare wind-turbine events: the fixed entries against the frozen pipeline and baselines run by us",
+  "intro": "Every detector reads 20,000 normal-status records of the turbine's training year and then the test: two more weeks of normal-status records followed by the prediction frame up to the end of the labelled event. Track, entries and baselines were fixed before this one run; nothing was developed on CARE. Series are grouped by wind farm. A method covers fewer series where it failed.",
+  "names": {
+   "random": "Random score",
+   "const": "Constant score",
+   "syntropic_cw": "Syntropic (prefix statistics + Time-RCD, per channel, mean over channels; reads the train split)",
+   "time_rcd_cw": "Time-RCD (zero-shot, univariate checkpoint per channel, mean over channels)",
+   "pca_default": "PCA (wrapper defaults)",
+   "sqdiff": "Squared difference",
+   "var96": "Moving variance (96)",
+   "sr": "SR",
+   "poly": "POLY",
+   "kshape": "KShapeAD",
+   "sub_pca": "Sub-PCA",
+   "pca": "PCA",
+   "tspulse_zs": "TSPulse (zero-shot)",
+   "tspulse_zs_m": "TSPulse (zero-shot)",
+   "time_rcd": "Time-RCD (zero-shot)",
+   "syntropic": "Syntropic (prefix statistics + Time-RCD)",
+   "time_rcd_m": "Time-RCD (zero-shot, multivariate checkpoint)",
+   "p1_base": "Ours P1, prefix reference, 1 scale",
+   "p1_base_previous": "Ours P1, previous-window reference, 1 scale",
+   "p1_noref": "Ours P1, no reference, 1 scale",
+   "p1_base_ms": "Ours P1, prefix reference, 6 scales",
+   "p1_prev_ms": "Ours P1, previous-window reference, 6 scales",
+   "p1_noref_ms": "Ours P1, no reference, 6 scales",
+   "p1_rand1_ms": "Ours P1, 1 random reference, 6 scales",
+   "p1_rand4_ms": "Ours P1, 4 random references, 6 scales",
+   "p3a_ms": "Ours P3a, 3 context windows, 6 scales",
+   "p3b_ms": "Ours P3b, 3 context windows, wider prior, 6 scales",
+   "p3b_noref_ms": "Ours P3b, no reference, wider prior, 6 scales",
+   "p6c_s1_ms": "Ours P6c, training seed 1, 4 random references, 6 scales",
+   "p7a_s1_ms": "Ours P7a, training seed 1, 4 random references, 6 scales",
+   "p8b_ms": "Ours P8b, P7a prior, 60-minute training, 4 random references, 6 scales",
+   "p9a_ms": "Ours P9a, P7a prior and piecewise-constant levels, 4 random references, 6 scales",
+   "p9b_ms": "Ours P9b, P7a prior and intermittent activity, 4 random references, 6 scales",
+   "p9c_ms": "Ours P9c, P7a prior and frequent outliers, 4 random references, 6 scales",
+   "p10b_ms": "Ours P10b, P7a prior, 14M-parameter model, learning rate 3e-4, 4 random references, 6 scales",
+   "p10a_ms": "Ours P10a, P7a prior, 14M-parameter model, learning rate 1e-3 (did not train), 4 random references, 6 scales",
+   "p11a_ms": "Ours P11a, P7a prior and fast intermittent activity, 4 random references, 6 scales",
+   "p12a_ms": "Ours P12a, candidate prior (margins, outliers, fast intermittent activity), one reference window, 4 random draws, 6 scales",
+   "p12b_ms": "Ours P12b, candidate prior, three reference windows read jointly, 4 random draws, 6 scales",
+   "p9c_s1_ms": "Ours P9c, training seed 1, 4 random references, 6 scales",
+   "p9c_s2_ms": "Ours P9c, training seed 2, 4 random references, 6 scales",
+   "p9c_r16": "Ours P9c, 16 random references, 6 scales",
+   "p9c_s1_r16": "Ours P9c, training seed 1, 16 random references, 6 scales",
+   "p9c_s2_r16": "Ours P9c, training seed 2, 16 random references, 6 scales",
+   "p14a_ms": "Ours P14a, margins 1-32 and frequent outliers, 4 random references, 6 scales",
+   "p14b_ms": "Ours P14b, margins 1-128 and outliers in 30% of series, 4 random references, 6 scales",
+   "p14c_ms": "Ours P14c, P14a prior with the 14M model, 4 random references, 6 scales",
+   "p9c_x_ms": "Ours P9c, extremum-preserving pooling, 4 random references, 6 scales",
+   "p9c_b_ms": "Ours P9c, mean and extremum-preserving pooling, 4 random references, 6 scales",
+   "p9c_min4": "Ours P9c, 4 random references combined by minimum, 6 scales",
+   "p9c_min16": "Ours P9c, 16 random references combined by minimum, 6 scales",
+   "p9c_min32": "Ours P9c, 32 random references combined by minimum, 6 scales",
+   "p9c_min16_b": "Ours P9c, 16 references by minimum, mean and extremum pooling, 6 scales",
+   "p9c_q10_b": "Ours P9c, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+   "p9c_q25_b": "Ours P9c, 25th percentile over 16 references, mean and extremum pooling, 6 scales",
+   "p9c_s1_min16_b": "Ours P9c seed 1, 16 references by minimum, mean and extremum pooling, 6 scales",
+   "p9c_s2_min16_b": "Ours P9c seed 2, 16 references by minimum, mean and extremum pooling, 6 scales",
+   "p9c_s1_q10_b": "Ours P9c seed 1, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+   "p9c_s2_q10_b": "Ours P9c seed 2, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+   "p9c_tr_min": "Ours P9c, 16 prefix references by minimum (random fallback: minimum), both poolings",
+   "p9c_tr_min_q25": "Ours P9c, 16 prefix references by minimum (random fallback: 25th percentile), both poolings",
+   "p9c_tr_min_mean": "Ours P9c, 16 prefix references by minimum (random fallback: mean), both poolings",
+   "p12a_tr": "Ours P12a (with intermittent activity), prefix references by minimum, fallback 25th percentile, both poolings",
+   "p9c_s1_tr": "Ours P9c seed 1, prefix references by minimum, fallback 25th percentile, both poolings",
+   "p9c_s2_tr": "Ours P9c seed 2, prefix references by minimum, fallback 25th percentile, both poolings",
+   "p14c_tr": "Ours P14c (14M), prefix references by minimum, fallback 25th percentile, both poolings",
+   "avg_seeds": "Ours, mean of three training seeds (P9c prior), best inference",
+   "avg_priors": "Ours, mean of three P9c seeds and the P12a model, best inference",
+   "p9c_tr_d3": "Ours P9c, best inference, two-valued channels not scored",
+   "p9c_s1_tr_d3": "Ours P9c seed 1, best inference, two-valued channels not scored",
+   "p9c_s2_tr_d3": "Ours P9c seed 2, best inference, two-valued channels not scored",
+   "p12a_tr_d3": "Ours P12a, best inference, two-valued channels not scored",
+   "avg_priors_d3": "Ours, mean of three P9c seeds and the P12a model, two-valued channels not scored",
+   "f_s0": "Ours, single model (seed 0), frozen inference",
+   "f_s0_near": "Ours, single model (seed 0), frozen inference with nearest prefix windows as references",
+   "f_s1": "Ours, single model (seed 1), frozen inference",
+   "f_s2": "Ours, single model (seed 2), frozen inference",
+   "f_gate": "Ours, intermittent-activity prior, frozen inference",
+   "f_avg": "Ours, mean of four models, frozen inference",
+   "f_big": "Ours, one 14M model on the mixture prior, frozen inference",
+   "f2_s0": "Ours, single model (seed 0), frozen inference + prefix calibration + RMS over channels",
+   "f2_avg": "Ours, mean of four models, frozen inference + prefix calibration + RMS over channels",
+   "ab_nocal": "Ablation of the frozen single model: no prefix calibration",
+   "ab_mean_ch": "Ablation of the frozen single model: mean over channels instead of RMS",
+   "ab_noprefix": "Ablation of the frozen single model: no training prefix: 16 random windows of the series as references (25th percentile), no calibration",
+   "ab_pool_mean": "Ablation of the frozen single model: mean pooling only",
+   "ab_scale1": "Ablation of the frozen single model: native resolution only",
+   "ab_scales8": "Ablation of the frozen single model: resolutions 1 to 8",
+   "ab_ref1": "Ablation of the frozen single model: 1 prefix reference",
+   "ab_ref4": "Ablation of the frozen single model: 4 prefix references",
+   "ab_refmean": "Ablation of the frozen single model: references combined by mean instead of minimum",
+   "ab_notrust": "Ablation of the frozen single model: prefix not trusted",
+   "ab_d0": "Ablation of the frozen single model: two-valued channels scored",
+   "ab_prior_base": "Ablation of the frozen single model: base prior (no label margins, no frequent outliers)",
+   "ab_prior_margins": "Ablation of the frozen single model: prior with label margins, without frequent outliers",
+   "ab_big": "Ablation of the frozen single model: 14M-parameter model on the mixture prior",
+   "ab_avg2": "Ablation of the frozen single model: mean of two models (seeds 0, 1)",
+   "ab_avg3": "Ablation of the frozen single model: mean of three models (seeds 0, 1, 2)",
+   "f3_s0": "Post-evaluation variant: single model (seed 0), channels with fewer than 32 distinct values left out",
+   "f3_avg": "Post-evaluation variant: mean of four models, channels with fewer than 32 distinct values left out",
+   "f2_s1": "Ours, single model (seed 1), frozen inference + prefix calibration + RMS over channels",
+   "f2_dist": "Ours, one model distilled from the four (teachers only), frozen inference settings",
+   "f2_dist_half": "Ours, one model distilled from the four (half teachers, half labels), frozen inference settings",
+   "f2_seed3": "Ours, single model (seed 3, intermittent-activity prior; control for the distilled model)",
+   "f2_dist_half_s4": "Ours, one model distilled from the four (half teachers, half labels), student seed 4",
+   "axonad": "AxonAD (trained per series on the prefix, TSB-AD hyperparameters)",
+   "cnn": "CNN (trained per series on the prefix, TSB-AD hyperparameters)",
+   "lstmad": "LSTMAD (trained per series on the prefix, TSB-AD hyperparameters)",
+   "omnianomaly": "OmniAnomaly (trained per series on the prefix, TSB-AD hyperparameters)",
+   "f3_dist_half": "Post-evaluation variant: one model distilled from the four, channels with fewer than 32 distinct values left out",
+   "f4_avg": "Post-hoc variant: mean of four models + operating-point alignment",
+   "f4_s0": "Post-hoc variant: single model (seed 0) + operating-point alignment",
+   "f4_dist_half": "Post-hoc variant: one model distilled from the four + operating-point alignment",
+   "f4_dist_half_s4": "Post-hoc variant: one model distilled from the four (student seed 4) + operating-point alignment",
+   "g2_a": "P17a: prior with operating-point gaps, frozen inference",
+   "g4_a": "P17a + alignment",
+   "g2_b": "P17b: gaps in the prior + self-scaled query view, frozen inference",
+   "g4_b": "P17b + alignment",
+   "g2_c": "P17c: self-scaled query view only, frozen inference",
+   "g4_c": "P17c + alignment",
+   "f5_s0": "Single model, no query window across the prefix boundary",
+   "f7_s0": "Single model, prefix and later data scored apart",
+   "f8_s0": "Post-hoc variant: single model, prefix and later data scored apart + alignment",
+   "f8_avg": "Post-hoc variant: mean of four models, prefix and later data scored apart + alignment",
+   "f9_s0": "Single model, prefix and later data scored apart + alignment + cross-channel views",
+   "f7x_s0": "Single model, prefix and later data scored apart + cross-channel views",
+   "g5_a": "P17a, no query window across the prefix boundary",
+   "g5_b": "P17b, no query window across the prefix boundary",
+   "g5_c": "P17c, no query window across the prefix boundary",
+   "g6_b": "P17b + alignment, no query window across the prefix boundary",
+   "x0_s0": "Single model + cross-channel residual views (ridge 0.01)",
+   "x1_s0": "Single model + cross-channel residual views (ridge 0.1)",
+   "x2_s0": "Single model + cross-channel residual views (ridge 1.0)",
+   "al3_s0": "Single model + alignment (gate 3 sd, offset)",
+   "al3g_s0": "Single model + alignment (gate 3 sd, offset and spread)",
+   "al8_s0": "Single model + alignment (gate 8 sd, offset)",
+   "f3_dist_half_s4": "Post-evaluation variant: one model distilled from the four (student seed 4), channels with fewer than 32 distinct values left out",
+   "f2_s2": "Ours, single model (seed 2), frozen inference + prefix calibration + RMS over channels",
+   "f2_gate": "Ours, single model (intermittent-activity prior), frozen inference + prefix calibration + RMS over channels",
+   "p7a_ms": "Ours P7a, label margins always and up to 128, 4 random references, 6 scales",
+   "p7b_ms": "Ours P7b, label margins always, 4 to 64, 4 random references, 6 scales",
+   "p7c_ms": "Ours P7c, label margins always and up to 32, frequent outliers, 4 random references, 6 scales",
+   "p6a_ms": "Ours P6a, label margins always, 4 random references, 6 scales",
+   "p6b_ms": "Ours P6b, label margins up to 32, 4 random references, 6 scales",
+   "p6c_ms": "Ours P6c, label margins always and up to 32, 4 random references, 6 scales",
+   "p5a_ms": "Ours P5a, label margins, 4 random references, 6 scales",
+   "p5b_ms": "Ours P5b, persistent changes, 4 random references, 6 scales",
+   "p5c_ms": "Ours P5c, label margins and persistent changes, 4 random references, 6 scales",
+   "p4_syn_ms": "Ours P4, synthetic only, 4 random references, 6 scales",
+   "p4_mix_ms": "Ours P4, half real corpus, 4 random references, 6 scales",
+   "p4_real_ms": "Ours P4, real corpus only, 4 random references, 6 scales",
+   "p2_long_ms": "Ours P2, prefix reference, 6 scales",
+   "p2_long_prev_ms": "Ours P2, previous-window reference, 6 scales",
+   "p2_long_noref_ms": "Ours P2, no reference, 6 scales"
+  }
+ }
+}

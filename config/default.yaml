@@ -1,0 +1,986 @@
+# config/default.yaml: the only config file. Every tunable value lives here; the code holds none.
+# Change anything for one run with --set, e.g.
+#   python -m tsad.cli run --set run.detector=sub_pca --set run.track=U --set run.split=eval
+
+# Facts the code cannot derive.
+resources:
+  tsb_ad:
+    repo: third_party/TSB-AD
+    commit: 303dffbfc11612995b17b06633f8c9d0ea0e38e5   # recorded in cache keys of TSB-AD-backed detectors
+  tracks:
+    U:
+      data_dir: data/sources/TSB-AD-U
+      file_lists:
+        tuning: third_party/TSB-AD/Datasets/File_List/TSB-AD-U-Tuning.csv
+        eval: third_party/TSB-AD/Datasets/File_List/TSB-AD-U-Eva.csv
+        # development only: curated series in neither list above (scripts/make_spare_list.py); UCR, YAHOO, WSD, Stock
+        spare: data/lists/TSB-AD-U-Spare.csv
+    M:
+      data_dir: data/sources/TSB-AD-M
+      file_lists:
+        tuning: third_party/TSB-AD/Datasets/File_List/TSB-AD-M-Tuning.csv
+        eval: third_party/TSB-AD/Datasets/File_List/TSB-AD-M-Eva.csv
+    # Held-out tracks (scripts/make_tab.py): the TAB series that neither TSB-AD nor mTSBench contains. TU: GAIA, 184
+    # univariate series; TM: SKAB 34, ASD 12, PUMP 1, multivariate. Run with run.region=holdout (TAB's train split is the
+    # prefix, metrics on the test split), VUS-PR as on TSB-AD (window estimated per series). Entries were fixed before
+    # the one run; nothing is developed here. `univariate` selects TSB-AD's univariate hyperparameters for its methods.
+    TU: {data_dir: data/sources/TAB-TSB, univariate: true, file_lists: {eval: data/lists/TAB-U.csv}}
+    TM: {data_dir: data/sources/TAB-TSB, file_lists: {eval: data/lists/TAB-M.csv}}
+    # Development tracks (scripts/make_shifted.py): tuning series of U and M with the data after the prefix moved to
+    # another operating point (`shifted` below); run with run.split=dev.
+    SU: {data_dir: data/sources/TSB-AD-shifted, univariate: true, file_lists: {dev: data/lists/shifted-U.csv, dev_short: data/lists/shifted-U-short.csv}}
+    SM: {data_dir: data/sources/TSB-AD-shifted, file_lists: {dev: data/lists/shifted-M.csv, dev_short: data/lists/shifted-M-short.csv}}
+    # Development track (scripts/make_hai.py, `hai` below): 13 test recordings of the HAI industrial-control testbed, in
+    # none of the benchmarks above; made after every benchmark had been seen, so nothing on it is a held-out result.
+    HM: {data_dir: data/sources/HAI-TSB, file_lists: {dev: data/lists/HAI.csv, chunks_1024: data/lists/HAI-chunks-1024.csv, chunks_4096: data/lists/HAI-chunks-4096.csv}}
+    # Development track (scripts/make_tep.py, `tep` below): Tennessee Eastman simulation runs, in none of the benchmarks
+    # above; a second source with a separately recorded prefix and a short test (960 points). Run with run.region=holdout.
+    TE: {data_dir: data/sources/TEP-TSB, file_lists: {dev: data/lists/TEP.csv}}
+    # Held-out tracks (scripts/make_path.py, `path` below): the 99 PATH powertrain test sequences whose anomaly starts
+    # after the first step, in none of the benchmarks above. PA: prefix of nominal sequences of the test's drive cycle;
+    # PB: one prefix of nominal sequences of any cycle. Run with run.region=holdout. Tracks, entries and baselines
+    # (`study.path`) were fixed before anything was run on them.
+    PA: {data_dir: data/sources/PATH-TSB, file_lists: {eval: data/lists/PATH-same.csv}}
+    PB: {data_dir: data/sources/PATH-TSB, file_lists: {eval: data/lists/PATH-mixed.csv}}
+    # Held-out track (scripts/make_care.py, `care` below): the 45 labelled anomaly events of the CARE to Compare wind-turbine
+    # SCADA data (real turbines, 54 to 238 channels), in none of the benchmarks above. Run with run.region=holdout.
+    # Track, entries and baselines (`study.care`) were fixed before anything was run on it.
+    CW: {data_dir: data/sources/CARE-TSB, file_lists: {eval: data/lists/CARE.csv}}
+    # Case-study track (scripts/make_metropt.py, `metropt` below): the six reported failures of the MetroPT metro-train
+    # compressor data (real trains, 15 or 16 channels). Run with run.region=holdout; fixed before anything was run on it.
+    MP: {data_dir: data/sources/MetroPT-TSB, file_lists: {eval: data/lists/MetroPT.csv}}
+    # mTSBench (hf.co/datasets/PLAN-Lab/mTSBench; scripts/make_mtsbench.py writes it in TSB-AD's layout): 344 multivariate
+    # series, train split as the anomaly-free prefix. Its protocol scores the test split only with a fixed VUS window,
+    # so runs on this track use run.region=holdout. `published` is the authors' per-series VUS-PR for 24 detectors
+    # (github.com/PLAN-Lab/mTSBench at 0ebf90d, Selectors/Orthus/perfor_matrix_test/performance_matrix_vus_pr.csv).
+    B:
+      data_dir: data/sources/mTSBench-TSB
+      file_lists:
+        eval: data/lists/mTSBench.csv
+      sliding_window: 100
+      published: data/sources/mTSBench-published/performance_matrix_vus_pr.csv
+  # How scripts/make_shifted.py builds SU and SM: offset in prefix standard deviations, gain on the spread around the
+  # prefix mean; a multivariate series has `channel_fraction` of its channels moved; min_prefix is two reference windows.
+  # How scripts/make_hai.py builds HM: seconds averaged per point, and prefix length in points
+  hai: {block: 5, prefix_blocks: 20000, chunks: [1024, 4096], chunk_max_anomalous: 0.5, chunks_per_recording: 5}
+  # How scripts/make_tep.py builds TE: fault-free runs that form the prefix, and faulty runs taken per fault
+  tep: {prefix_runs: 5, runs_per_fault: 3}
+  # How scripts/make_path.py builds PA and PB: steps averaged per point (10 Hz to 2 Hz), prefix length in points, and
+  # the seed that orders the nominal sequences
+  path: {block: 5, prefix_points: 20000, seed: 0}
+  # How scripts/make_care.py builds CW: normal training rows put before the prediction frame (two weeks of 10-minute
+  # records), prefix length in points, and the status ids that count as normal in the training year
+  care: {lead_points: 2016, prefix_points: 20000, normal_status: [0, 2]}
+  # How scripts/make_metropt.py builds MP: MetroPT2 records averaged per point (1 s to 10 s), hours of the test before
+  # the failure, prefix length in points, and the operator's failure reports as the dataset pages give them
+  metropt:
+    block_m2: 10
+    before_hours: 48
+    prefix_points: 20000
+    failures:
+      M3:
+        - {start: "2020-04-18 00:00:00", end: "2020-04-18 23:59:00", kind: air}
+        - {start: "2020-05-29 23:30:00", end: "2020-05-30 06:00:00", kind: air}
+        - {start: "2020-06-05 10:00:00", end: "2020-06-07 14:30:00", kind: air}
+        - {start: "2020-07-15 14:30:00", end: "2020-07-15 19:00:00", kind: air}
+      M2:
+        - {start: "2022-06-04 10:19:24.300", end: "2022-06-04 14:22:39.188", kind: air}
+        - {start: "2022-07-11 10:10:18.948", end: "2022-07-14 10:22:08.046", kind: oil}
+  shifted:
+    tracks: {U: SU, M: SM}
+    conditions: {o2: {offset: 2, gain: 1}, o4: {offset: 4, gain: 1}, o8: {offset: 8, gain: 1}, o16: {offset: 16, gain: 1},
+                 o64: {offset: 64, gain: 1}, o16w: {offset: 16, gain: 2}, o16n: {offset: 16, gain: 0.5}}
+    short: [o4, o16, o16w]   # the conditions of split dev_short
+    channel_fraction: 0.5
+    min_prefix: 1024
+    seed: 0
+  # Every published per-series table (tsad.analysis.published): TSB-AD's merged table and one file per leaderboard entry.
+  published:
+    U: {merged: third_party/TSB-AD/benchmark_exp/benchmark_eval_results/uni_mergedTable_VUS-PR.csv,
+        leaderboard_dir: third_party/TSB-AD/benchmark_exp/leaderboard_results, leaderboard_glob: "Uni_*.csv"}
+    M: {merged: third_party/TSB-AD/benchmark_exp/benchmark_eval_results/multi_mergedTable_VUS-PR.csv,
+        leaderboard_dir: third_party/TSB-AD/benchmark_exp/leaderboard_results, leaderboard_glob: "Multi_*.csv"}
+  # Per-series VUS-PR tables shipped with TSB-AD, used to check our reproduction series by series.
+  # table: csv path; file_col: series column; and either column (wide table) or value_col (one detector per file).
+  references:
+    U:
+      sub_pca: {table: third_party/TSB-AD/benchmark_exp/benchmark_eval_results/uni_mergedTable_VUS-PR.csv, file_col: file, column: Sub-PCA}
+      kshape: {table: third_party/TSB-AD/benchmark_exp/benchmark_eval_results/uni_mergedTable_VUS-PR.csv, file_col: file, column: KShapeAD}
+      poly: {table: third_party/TSB-AD/benchmark_exp/benchmark_eval_results/uni_mergedTable_VUS-PR.csv, file_col: file, column: POLY}
+      sr: {table: third_party/TSB-AD/benchmark_exp/benchmark_eval_results/uni_mergedTable_VUS-PR.csv, file_col: file, column: SR}
+      tspulse_zs: {table: third_party/TSB-AD/benchmark_exp/leaderboard_results/Uni_TSPulse.csv, file_col: file, column: TSPulse (ZS)}
+      time_rcd: {table: third_party/TSB-AD/benchmark_exp/leaderboard_results/Uni_Time_RCD.csv, file_col: filename, column: VUS-PR}
+      syntropic: {table: third_party/TSB-AD/benchmark_exp/leaderboard_results/Uni_Syntropic.csv, file_col: file, column: VUS-PR}
+    M:
+      pca: {table: third_party/TSB-AD/benchmark_exp/benchmark_eval_results/multi_mergedTable_VUS-PR.csv, file_col: file, column: PCA}
+      tspulse_zs_m: {table: third_party/TSB-AD/benchmark_exp/leaderboard_results/Multi_TSPulse.csv, file_col: file, column: TSPulse (ZS)}
+      time_rcd_m: {table: third_party/TSB-AD/benchmark_exp/leaderboard_results/Multi_Time_RCD.csv, file_col: filename, column: VUS-PR}
+
+# Named detector instances: the rows of every table. `name` is a module in tsad/baselines (comparisons) or,
+# later, tsad/detectors (our models). A new parameter setting is a new entry here, not a new file.
+# gpu: true runs series one at a time in the main process and records peak GPU memory.
+detectors:
+  random: {name: random_score, params: {seed: 0}}
+  var96: {name: moving_variance, params: {window: 96, align: center}}
+  sqdiff: {name: squared_diff, params: {}}
+  # TSB-AD implementations. hp: {} means TSB-AD's published optimal hyperparameters for the track.
+  sub_pca: {name: tsb_ad, params: {model: Sub_PCA, hp: {}}}
+  pca: {name: tsb_ad, params: {model: PCA, hp: {}}}
+  kshape: {name: tsb_ad, params: {model: KShapeAD, hp: {}}}
+  poly: {name: tsb_ad, params: {model: POLY, hp: {}}}
+  sr: {name: tsb_ad, params: {model: SR, hp: {}}}
+  time_rcd_cw: {name: channelwise, gpu: true, params: {member: time_rcd}}   # univariate checkpoint, one channel at a time
+  syntropic_cw: {name: channelwise, gpu: true, params: {member: syntropic}}   # top univariate leaderboard entry, one channel at a time
+  # Baselines inside the model-independent steps of our pipeline (tsad/baselines/multires.py; experiment pipeline_baselines).
+  # _tp: trusted prefix only; _mr: six resolutions and trusted prefix.
+  time_rcd_tp: {name: multires, gpu: true, params: {member: time_rcd, scales: [1], trust_prefix: true, min_len: 512}}
+  time_rcd_mr: {name: multires, gpu: true, params: {member: time_rcd, scales: [1, 2, 4, 8, 16, 32], trust_prefix: true, min_len: 512}}
+  syntropic_tp: {name: multires, gpu: true, params: {member: syntropic, scales: [1], trust_prefix: true, min_len: 512}}
+  syntropic_mr: {name: multires, gpu: true, params: {member: syntropic, scales: [1, 2, 4, 8, 16, 32], trust_prefix: true, min_len: 512}}
+  tspulse_zs_tp: {name: multires, gpu: true, params: {member: tspulse_zs, scales: [1], trust_prefix: true, min_len: 512}}
+  tspulse_zs_mr: {name: multires, gpu: true, params: {member: tspulse_zs, scales: [1, 2, 4, 8, 16, 32], trust_prefix: true, min_len: 512}}
+  pca_default: {name: tsb_ad, params: {model: PCA, hp: {n_components: null}}}   # the wrapper's defaults, as mTSBench runs it
+  const: {name: constant, params: {}}   # the same score everywhere: the floor of a metric, and a check of its implementation
+  # trained per series on the prefix, TSB-AD's published hyperparameters: the strongest leaderboard entry with code (AxonAD)
+  # and TSB-AD's best original multivariate baselines
+  axonad: {name: tsb_ad, gpu: true, params: {model: AxonAD, hp: {}}}
+  cnn: {name: tsb_ad, gpu: true, params: {model: CNN, hp: {}}}
+  omnianomaly: {name: tsb_ad, gpu: true, params: {model: OmniAnomaly, hp: {}}}
+  lstmad: {name: tsb_ad, gpu: true, params: {model: LSTMAD, hp: {}}}
+  tspulse_zs: {name: tsb_ad, gpu: true, params: {model: TSPulse_ZS, hp: {}}}
+  # Forecasting and reconstruction foundation models as TSB-AD wraps them (univariate; one channel at a time elsewhere)
+  timesfm: {name: tsb_ad, gpu: true, params: {model: TimesFM, hp: {}}}
+  chronos: {name: tsb_ad, gpu: true, params: {model: Chronos, hp: {}}}
+  moment_zs: {name: tsb_ad, gpu: true, params: {model: MOMENT_ZS, hp: {}}}
+  timesfm_cw: {name: channelwise, gpu: true, params: {member: timesfm}}
+  chronos_cw: {name: channelwise, gpu: true, params: {member: chronos}}
+  moment_zs_cw: {name: channelwise, gpu: true, params: {member: moment_zs}}
+  time_rcd: {name: tsb_ad, gpu: true, params: {model: Time_RCD, hp: {}}}
+  # Leaderboard entry: two statistics against the training prefix plus zero-shot Time-RCD, weights tuned on U tuning.
+  syntropic: {name: tsb_ad, gpu: true, params: {model: Syntropic, hp: {device: cuda}}}
+  # TSB-AD publishes no multivariate hyperparameters for zero-shot TSPulse; these are its univariate ones.
+  tspulse_zs_m: {name: tsb_ad, gpu: true, params: {model: TSPulse_ZS, hp: {win_size: 96, prediction_mode: time}}}
+  # Time-RCD's multivariate checkpoint with one parameter renamed so TSB-AD's port loads it
+  # (scripts/fetch_time_rcd_multi.py writes the file; the path is relative to the repository root).
+  time_rcd_m: {name: tsb_ad, gpu: true, params: {model: Time_RCD, hp: {checkpoint: data/sources/time_rcd/pretrain_checkpoint_best_multi.pth}}}
+
+  # Our models (tsad/detectors). checkpoint is a training run directory's ckpt.pt.
+  # Pilot 1 (default prior, 20 min): single resolution and multi-resolution scoring, with and without a reference.
+  p1_base: {name: icad, gpu: true, params: {checkpoint: cache/train/p1_base/ckpt.pt, reference: prefix, n_refs: 1, ref_combine: mean, stride: 256, batch_size: 512, scales: [1], combine: mean}}
+  p1_base_previous: {name: icad, gpu: true, params: {checkpoint: cache/train/p1_base/ckpt.pt, reference: previous, n_refs: 1, ref_combine: mean, stride: 256, batch_size: 512, scales: [1], combine: mean}}
+  p1_noref: {name: icad, gpu: true, params: {checkpoint: cache/train/p1_noref/ckpt.pt, reference: prefix, n_refs: 1, ref_combine: mean, stride: 256, batch_size: 512, scales: [1], combine: mean}}
+  p1_base_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p1_base/ckpt.pt, reference: prefix, n_refs: 1, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p1_prev_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p1_base/ckpt.pt, reference: previous, n_refs: 1, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p1_noref_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p1_noref/ckpt.pt, reference: prefix, n_refs: 1, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p1_rand1_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p1_base/ckpt.pt, reference: random, n_refs: 1, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p1_rand4_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p1_base/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  # Pilot 2 (prior.p_full_window=0.2, segment_range=[4, 1.0], p_swap=0.12): worse than pilot 1 on tuning.
+  p2_long_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p2_long/ckpt.pt, reference: prefix, n_refs: 1, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p2_long_prev_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p2_long/ckpt.pt, reference: previous, n_refs: 1, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p2_long_noref_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p2_long_noref/ckpt.pt, reference: prefix, n_refs: 1, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+
+  # Pilot 3 (references drawn around the query, possibly contaminated; trend_scale 0.0005):
+  #   p3a  3 reference windows, pilot-1 process and anomaly families
+  #   p3b  p3a + piecewise-constant processes (p_steps 0.15) and locally sized spikes (p_spike_local 0.5)
+  #   p3b_noref  p3b's prior, model without references
+  p3a_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p3a/ckpt.pt, reference: random, n_refs: 2, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p3b_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p3b/ckpt.pt, reference: random, n_refs: 2, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p3b_noref_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p3b_noref/ckpt.pt, reference: random, n_refs: 1, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+
+  # Pilot 4 (pilot-1 reference scheme; spikes sized locally half the time): where normal behaviour comes from.
+  #   p4_syn  synthetic prior only    p4_mix  half synthetic, half real corpus    p4_real  real corpus only
+  p4_syn_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p4_syn/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p4_mix_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p4_mix/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p6c_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p6c/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p6b_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p6b/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p7b_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p7b/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p6c_s1_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p6c_s1/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p7a_s1_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p7a_s1/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p8b_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p8b/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p9a_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p9a/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p9b_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p9b/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p9c_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p10a_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p10a/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p11a_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p11a/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p10b_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p10b/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p12a_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p12a/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p12b_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p12b/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p9c_s1_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s1/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p9c_s2_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s2/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p9c_r16: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: random, n_refs: 16, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p9c_s1_r16: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s1/ckpt.pt, reference: random, n_refs: 16, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p9c_s2_r16: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s2/ckpt.pt, reference: random, n_refs: 16, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p14a_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p14a/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p14b_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p14b/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p14c_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p14c/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p9c_x_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: extreme}}
+  p9c_b_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both}}
+  p9c_min4: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: random, n_refs: 4, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p9c_min16: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: random, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p9c_min32: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: random, n_refs: 32, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p9c_min16_b: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: random, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both}}
+  p9c_q10_b: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: random, n_refs: 16, ref_combine: q10, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both}}
+  p9c_q25_b: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: random, n_refs: 16, ref_combine: q25, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both}}
+  p9c_s1_min16_b: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s1/ckpt.pt, reference: random, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both}}
+  p9c_s2_min16_b: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s2/ckpt.pt, reference: random, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both}}
+  p9c_s1_q10_b: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s1/ckpt.pt, reference: random, n_refs: 16, ref_combine: q10, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both}}
+  p9c_s2_q10_b: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s2/ckpt.pt, reference: random, n_refs: 16, ref_combine: q10, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both}}
+  p9c_tr_min: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both}}
+  p9c_tr_min_q25: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25}}
+  p9c_tr_min_mean: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: mean}}
+  p12a_tr: {name: icad, gpu: true, params: {checkpoint: cache/train/p12a/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25}}
+  p9c_s1_tr: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s1/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25}}
+  p9c_s2_tr: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s2/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25}}
+  p14c_tr: {name: icad, gpu: true, params: {checkpoint: cache/train/p14c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25}}
+  avg_seeds: {name: average, gpu: true, params: {members: [p9c_tr_min_q25, p9c_s1_tr, p9c_s2_tr]}}
+  avg_priors: {name: average, gpu: true, params: {members: [p9c_tr_min_q25, p9c_s1_tr, p9c_s2_tr, p12a_tr]}}
+  p9c_tr_d3: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3}}
+  p9c_s1_tr_d3: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s1/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3}}
+  p9c_s2_tr_d3: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s2/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3}}
+  p12a_tr_d3: {name: icad, gpu: true, params: {checkpoint: cache/train/p12a/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3}}
+  avg_priors_d3: {name: average, gpu: true, params: {members: [p9c_tr_d3, p9c_s1_tr_d3, p9c_s2_tr_d3, p12a_tr_d3]}}
+  # Frozen configuration: margins + outliers prior (three seeds) and the intermittent-activity prior; references from
+  # the training prefix combined by minimum (25th percentile over random windows where the prefix is short), mean and
+  # extremum pooling at six resolutions, two-valued channels not scored, long prefixes treated as known-normal.
+  f_s0: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true}}
+  f_s0_near: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, ref_select: nearest}}
+  f_s1: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s1/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true}}
+  f_s2: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s2/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true}}
+  f_gate: {name: icad, gpu: true, params: {checkpoint: cache/train/p12a/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true}}
+  f_avg: {name: average, gpu: true, params: {members: [f_s0, f_s1, f_s2, f_gate]}}
+  # frozen configuration + each channel's prefix alarm level (95th percentile) subtracted + root-mean-square over channels
+  f2_s0: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  f2_s1: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s1/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  f2_s2: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s2/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  f2_gate: {name: icad, gpu: true, params: {checkpoint: cache/train/p12a/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  f2_avg: {name: average, gpu: true, params: {members: [f2_s0, f2_s1, f2_s2, f2_gate]}}
+  # Pilot 16 (after the evaluation run; development splits only): one model distilled from the four members of f2_avg,
+  # scored with the frozen inference settings. a: teachers' mean probability as the target; b: half teachers, half labels;
+  # c: no teachers, a fifth seed on the same prior and data stream as a (the control); f2_dist_half_s4: b with student seed 4.
+  f2_dist: {name: icad, gpu: true, params: {checkpoint: cache/train/p16a/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  f2_dist_half: {name: icad, gpu: true, params: {checkpoint: cache/train/p16b/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  f2_dist_half_s4: {name: icad, gpu: true, params: {checkpoint: cache/train/p16d/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  # the distilled students with the post-evaluation channel filter of f3 (both pieces fixed beforehand; identical to f2_dist_half* on univariate series)
+  f3_dist_half: {name: icad, gpu: true, params: {checkpoint: cache/train/p16b/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, discrete_below: 32}}
+  f3_dist_half_s4: {name: icad, gpu: true, params: {checkpoint: cache/train/p16d/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, discrete_below: 32}}
+  f2_seed3: {name: icad, gpu: true, params: {checkpoint: cache/train/p16c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  # Post-evaluation variant (after the 2026-11-28 evaluation run; never the headline): f2 with channels of fewer than 32
+  # distinct values also left out (discrete_below), unless none would remain. Chosen on the 20 multivariate tuning series after the evaluation
+  # run showed setpoint channels drowning GHL's anomalies. Identical to f2 on univariate series.
+  f3_s0: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, discrete_below: 32}}
+  f3_s1: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s1/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, discrete_below: 32}}
+  f3_s2: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s2/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, discrete_below: 32}}
+  f3_gate: {name: icad, gpu: true, params: {checkpoint: cache/train/p12a/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, discrete_below: 32}}
+  f3_avg: {name: average, gpu: true, params: {members: [f3_s0, f3_s1, f3_s2, f3_gate]}}
+  # Operating-point alignment (2026-11-30, after the held-out run showed the SKAB failure; developed on the shifted
+  # tracks SU, SM and the tuning and spare splits only): f2_s0 plus align_shift, the gate in prefix standard deviations.
+  al3_s0: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, align_shift: 3.0}}
+  al3g_s0: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, align_shift: 3.0, align_gain: true}}
+  al8_s0: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, align_shift: 8.0}}
+  # f4: the frozen entries plus the alignment chosen above (gate 3, offset and spread; = al3g_s0 for the single model).
+  # A post-hoc variant, fixed on 2026-11-30 before its one run on the held-out track TM.
+  f4_s0: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, align_shift: 3.0, align_gain: true}}
+  f4_s1: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s1/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, align_shift: 3.0, align_gain: true}}
+  f4_s2: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s2/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, align_shift: 3.0, align_gain: true}}
+  f4_gate: {name: icad, gpu: true, params: {checkpoint: cache/train/p12a/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, align_shift: 3.0, align_gain: true}}
+  f4_dist_half: {name: icad, gpu: true, params: {checkpoint: cache/train/p16b/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, align_shift: 3.0, align_gain: true}}
+  f4_dist_half_s4: {name: icad, gpu: true, params: {checkpoint: cache/train/p16d/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, align_shift: 3.0, align_gain: true}}
+  f4_avg: {name: average, gpu: true, params: {members: [f4_s0, f4_s1, f4_s2, f4_gate]}}
+  # Pilot 17 (2026-11-30, after the held-out run; shifted tracks, tuning and spare splits only): the prior of p9c plus
+  # queries at another operating point (prior.p_gap); a: same model, b: with model.self_view, c: self_view without p_gap.
+  # g2_*: frozen inference settings; g4_*: plus the alignment of f4.
+  g2_a: {name: icad, gpu: true, params: {checkpoint: cache/train/p17a/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  g4_a: {name: icad, gpu: true, params: {checkpoint: cache/train/p17a/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, align_shift: 3.0, align_gain: true}}
+  g2_b: {name: icad, gpu: true, params: {checkpoint: cache/train/p17b/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  g4_b: {name: icad, gpu: true, params: {checkpoint: cache/train/p17b/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, align_shift: 3.0, align_gain: true}}
+  g2_c: {name: icad, gpu: true, params: {checkpoint: cache/train/p17c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  g4_c: {name: icad, gpu: true, params: {checkpoint: cache/train/p17c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, align_shift: 3.0, align_gain: true}}
+  f5_s0: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, split_prefix: true}}
+  f7_s0: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, split_prefix: true, split_short: skip}}
+  f8_s0: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, align_shift: 3.0, align_gain: true, split_prefix: true, split_short: skip}}
+  f8_s1: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s1/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, align_shift: 3.0, align_gain: true, split_prefix: true, split_short: skip}}
+  f8_s2: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c_s2/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, align_shift: 3.0, align_gain: true, split_prefix: true, split_short: skip}}
+  f8_gate: {name: icad, gpu: true, params: {checkpoint: cache/train/p12a/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, align_shift: 3.0, align_gain: true, split_prefix: true, split_short: skip}}
+  f8_avg: {name: average, gpu: true, params: {members: [f8_s0, f8_s1, f8_s2, f8_gate]}}
+  f9_s0: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, align_shift: 3.0, align_gain: true, cross_views: 0.1, split_prefix: true, split_short: skip}}
+  f7x_s0: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, cross_views: 0.1, split_prefix: true, split_short: skip}}
+  g5_a: {name: icad, gpu: true, params: {checkpoint: cache/train/p17a/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, split_prefix: true}}
+  g5_b: {name: icad, gpu: true, params: {checkpoint: cache/train/p17b/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, split_prefix: true}}
+  g5_c: {name: icad, gpu: true, params: {checkpoint: cache/train/p17c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, split_prefix: true}}
+  g6_b: {name: icad, gpu: true, params: {checkpoint: cache/train/p17b/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, align_shift: 3.0, align_gain: true, split_prefix: true}}
+  # Cross-channel residual views (after the held-out run; development on M tuning and the shifted tracks only)
+  x1_s0: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, cross_views: 0.1}}
+  x0_s0: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, cross_views: 0.01}}
+  x2_s0: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2, cross_views: 1.0}}
+  # Ablations of the frozen single model f2_s0: one piece changed per entry (experiments development, ablation_eval). f2_s1, f2_s2 and f2_gate
+  # on their own give the spread over training seeds and priors; f_s0 is f2_s0 without calibration and RMS.
+  ab_nocal: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, channel_power: 2}}
+  ab_mean_ch: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95}}
+  ab_noprefix: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: random, n_refs: 16, ref_combine: q25, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, min_distinct: 3}}
+  ab_pool_mean: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: mean, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  ab_scale1: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  ab_scales8: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  ab_ref1: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 1, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  ab_ref4: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 4, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  ab_refmean: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  ab_notrust: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, calibrate: q95, channel_power: 2}}
+  ab_d0: {name: icad, gpu: true, params: {checkpoint: cache/train/p9c/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  ab_prior_base: {name: icad, gpu: true, params: {checkpoint: cache/train/p1_base/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  ab_prior_base64: {name: icad, gpu: true, params: {checkpoint: cache/train/p18_base/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  ab_prior_margins: {name: icad, gpu: true, params: {checkpoint: cache/train/p7a/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  ab_big: {name: icad, gpu: true, params: {checkpoint: cache/train/p15a/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true, calibrate: q95, channel_power: 2}}
+  ab_avg2: {name: average, gpu: true, params: {members: [f2_s0, f2_s1]}}
+  ab_avg3: {name: average, gpu: true, params: {members: [f2_s0, f2_s1, f2_s2]}}
+  f_big: {name: icad, gpu: true, params: {checkpoint: cache/train/p15a/ckpt.pt, reference: train, n_refs: 16, ref_combine: min, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean, pool: both, fallback_combine: q25, min_distinct: 3, trust_prefix: true}}
+  p7c_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p7c/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p7a_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p7a/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p6a_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p6a/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p5a_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p5a/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p5b_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p5b/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p5c_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p5c/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+  p4_real_ms: {name: icad, gpu: true, params: {checkpoint: cache/train/p4_real/ckpt.pt, reference: random, n_refs: 4, ref_combine: mean, stride: 256, batch_size: 512, scales: [1, 2, 4, 8, 16, 32], combine: mean}}
+
+# The one unit of work an invocation runs: one detector on one split of one track.
+run:
+  detector: var96       # an id from `detectors`
+  track: U              # U | M (TSB-AD) | B (mTSBench, with run.region=holdout)
+  split: tuning         # tuning | eval. Model selection is only legitimate on tuning.
+  region: full          # full: detector sees and is scored on the whole series (TSB-AD convention).
+                        # test: only the part after the series' train prefix (used by some leaderboard entries).
+                        # holdout: detector sees the whole series, metrics on the part after the prefix (mTSBench).
+  limit: null           # first N series only, for smoke tests
+  workers: 8            # parallel series for CPU detectors
+  threads_per_worker: 2
+  seed: 2024            # TSB-AD's seed
+
+# The synthetic prior that generates training triples (reference, query, labels); see tsad/synth/prior.py.
+prior:
+  ref_len: 512
+  query_len: 512
+  n_refs: 1                  # reference windows per sample (the model reads them all at once)
+  ref_placement: before      # before: one normal reference preceding the query (p_contiguous, max_gap log-uniform)
+                             # around: each reference at a uniform distance <= max_gap on either side of the query
+  n_seasonal_probs: [0.15, 0.5, 0.25, 0.1]   # P(0, 1, 2, 3 seasonal components)
+  period_range: [4, 256]
+  max_harmonics: 5
+  p_pulse: 0.2
+  p_trend: 0.4
+  trend_scale: 0.002
+  noise_range: [0.01, 0.4]
+  p_ar: 0.5
+  p_walk: 0.15
+  p_am: 0.2
+  p_steps: 0.0               # piecewise-constant component (a few discrete levels, random dwell times)
+  steps_dwell_range: [5, 300]
+  p_gate: 0.0                # intermittent activity: everything but the trend switches between full and reduced amplitude
+  gate_low_range: [0.02, 0.3]   # the reduced amplitude, as a fraction
+  gate_dwell_range: [20, 2000]  # mean dwell time of each state (log-uniform, drawn per state)
+  p_contiguous: 0.5          # query directly follows the reference; otherwise a random gap
+  max_gap: 5000
+  n_anomaly_probs: [0.35, 0.45, 0.2]          # P(0, 1, 2 anomalies in a query)
+  p_swap: 0.07               # whole query from another process, labelled anomalous everywhere
+  p_ref_contaminated: 0.0    # unlabelled anomaly inside the reference
+  segment_range: [4, 0.5]    # anomaly segment length: from 4 points to this fraction of the query (log-uniform)
+  p_full_window: 0.0         # probability that a segment anomaly covers the whole query instead
+  spike_range: [3, 10]       # in reference standard deviations
+  p_spike_local: 0.0         # probability that a spike is sized by point-to-point variation instead
+  spike_local_range: [3, 10] # in standard deviations of the query's first differences
+  shift_range: [1, 4]
+  noise_burst_range: [3, 8]  # multiples of the process noise
+  p_outliers: 0.0            # probability that the series has frequent point outliers (query: labelled; references: not)
+  outlier_rate_range: [0.005, 0.1]   # fraction of points that are outliers (log-uniform)
+  p_outliers_in_ref: 0.8     # probability that a reference of such a series carries them too
+  p_gap: 0.0                 # probability that the whole query is at another operating point than its references (normal)
+  gap_offset_range: [1, 64]  # the level change, in reference standard deviations (log-uniform, random sign)
+  p_gap_gain: 0.5            # probability that the query's spread around its median changes too
+  gap_gain_range: [0.25, 4]  # that factor (log-uniform)
+  p_gap_drift: 0.3           # probability of a linear drift across such a query
+  gap_drift_range: [0.5, 8]  # its total change over the window, in reference standard deviations (log-uniform, random sign)
+  # Annotation model: how an anomaly becomes labels.
+  p_label_margin: 0.0        # probability that an anomaly's labels extend a margin beyond it on both sides
+  label_margin_range: [1, 9] # the margin in points (log-uniform, upper end excluded)
+  p_regime: 0.0              # probability that the query also holds a persistent change (unlabelled new behaviour)
+  p_regime_onset: 0.5        # probability that the onset of a persistent level change is labelled
+  regime_onset_max: 8        # labelled onset length, 1 to this many points
+
+# Real unlabelled series as a second source of training samples (tsad/synth/corpus.py). Normal behaviour comes
+# from the corpus; anomalies are injected. Counts, sizes and segment lengths reuse the `prior` block.
+corpus:
+  source: data/sources/UTSD/UTSD-1G      # arrow shards of thuml/UTSD (Hugging Face Hub), 1G volume
+  built: data/corpus/utsd1g              # written by `python -m tsad.synth.corpus`
+  # Left out because the UCR anomaly archive (in TSB-AD) draws on the same recordings or the same study.
+  exclude: [Health_BIDMC32HR, Health_PigCVP, Health_PigArtPressure]
+  min_length: 1024           # a query and one non-overlapping reference must fit
+  p_real: 0.0                # fraction of training samples drawn from the corpus (the rest: synthetic prior)
+  max_scale: 64              # series are mean-pooled by a random power of two up to this
+  group_power: 0.5           # a dataset is drawn with probability proportional to (its points)^group_power
+  kinds: [spike, level, drift, noise, flat, amplitude, warp, foreign, donor, reverse, smooth]
+
+# Our model (tsad/model.py).
+model:
+  patch: 8
+  d_model: 192
+  n_layers: 6
+  n_heads: 6
+  d_ff: 768
+  dropout: 0.0
+  use_reference: true        # false: ablation that never sees the reference
+  self_view: false           # true: query tokens also embed the query scaled by its own median and spread
+
+# One training run (tsad/train.py). The run directory is cache/train/<name>/.
+train:
+  name: p1_base
+  budget_minutes: 20         # wall-clock cap; the learning-rate schedule decays over this budget
+  budget_steps: null         # if set, the budget is this many steps instead (comparable under a shared GPU)
+  batch_size: 256
+  lr: 0.001
+  weight_decay: 0.01
+  warmup_steps: 500
+  grad_clip: 1.0
+  data_workers: 10
+  val_samples: 4096
+  log_every: 500
+  seed: 0
+  # distillation: finished runs whose mean probability is the target, mixed with the labels (weight 1 = teachers only)
+  distill: {teachers: [], weight: 1.0}
+
+# Metric settings (TSB-AD get_metrics). The VUS buffer per series is TSB-AD's ACF-based sliding window.
+metrics:
+  vus: {version: opt, thre: 250}
+  # Pilots: the fast set. Paper-grade evaluation adds R-based-F1 and Affiliation-F (minutes per long series).
+  include: [VUS-PR, AUC-PR, VUS-ROC, AUC-ROC, Standard-F1, PA-F1, Event-based-F1]
+
+# How scripts/run.py runs a cell (one detector on one split of one track). None of this enters a cache key or changes
+# a result: it only decides how many series run in parallel, which Python runs a detector, and which series are left out.
+runner:
+  workers: 2                     # parallel series for CPU detectors (GPU detectors run one series at a time)
+  track_workers: {U: 4, TU: 3}
+  detector_workers: {pca: 1}     # memory-heavy on long or wide series
+  # first N series only: PCA on PUMP (the last TM series, 44 channels x 220k points) needs more memory than a 24 GB machine has
+  limits: {pca: {TM: 46}}
+  progress_every: 50             # print every n-th finished series
+  # Foundation-model baselines that need timesfm<2, momentfm and autogluon.timeseries, kept in a second environment.
+  environments:
+    fm:
+      python: .venv-fm/bin/python
+      detectors: [timesfm, chronos, moment_zs, timesfm_cw, chronos_cw, moment_zs_cw]
+      variables: {HF_HUB_OFFLINE: 1}
+      open_files: 1048576        # AutoGluon (Chronos) leaks file handles
+
+# Training runs (python scripts/run.py train): run name -> overrides of the prior, model and train blocks. Each recipe
+# reproduces the resolved configuration in cache/train/<name>/run_config.json; tsad.train refuses a name trained
+# with another configuration.
+recipes:
+  p9c: {prior.p_label_margin: 1.0, prior.label_margin_range: "[1,129]", prior.p_outliers: 0.15, train.budget_steps: 64000}
+  p9c_s1: {prior.p_label_margin: 1.0, prior.label_margin_range: "[1,129]", prior.p_outliers: 0.15, train.budget_steps: 64000, train.seed: 1}
+  p9c_s2: {prior.p_label_margin: 1.0, prior.label_margin_range: "[1,129]", prior.p_outliers: 0.15, train.budget_steps: 64000, train.seed: 2}
+  p12a: {prior.p_label_margin: 1.0, prior.label_margin_range: "[1,129]", prior.p_outliers: 0.15, prior.p_gate: 0.15,
+         prior.gate_dwell_range: "[10,150]", train.budget_steps: 64000}
+  # distillation from the four members of f2_avg (p16a: teachers only; p16b, p16d: half teachers, half labels; p16c: no teachers)
+  p16a: {prior.p_label_margin: 1.0, prior.label_margin_range: "[1,129]", prior.p_outliers: 0.15, prior.p_gate: 0.15,
+         prior.gate_dwell_range: "[10,150]", train.budget_steps: 64000, train.seed: 3, train.distill.teachers: "[p9c,p9c_s1,p9c_s2,p12a]"}
+  p16b: {prior.p_label_margin: 1.0, prior.label_margin_range: "[1,129]", prior.p_outliers: 0.15, prior.p_gate: 0.15,
+         prior.gate_dwell_range: "[10,150]", train.budget_steps: 64000, train.seed: 3, train.distill.teachers: "[p9c,p9c_s1,p9c_s2,p12a]",
+         train.distill.weight: 0.5}
+  p16c: {prior.p_label_margin: 1.0, prior.label_margin_range: "[1,129]", prior.p_outliers: 0.15, prior.p_gate: 0.15,
+         prior.gate_dwell_range: "[10,150]", train.budget_steps: 64000, train.seed: 3}
+  p16d: {prior.p_label_margin: 1.0, prior.label_margin_range: "[1,129]", prior.p_outliers: 0.15, prior.p_gate: 0.15,
+         prior.gate_dwell_range: "[10,150]", train.budget_steps: 64000, train.seed: 4, train.distill.teachers: "[p9c,p9c_s1,p9c_s2,p12a]",
+         train.distill.weight: 0.5}
+  # ablations: the base prior (20 minutes; and at the step budget of p9c), label margins only, the 14M-parameter model
+  p1_base: {train.data_workers: 8}   # samples are seeded per data worker, so the worker count is part of the recipe
+  p18_base: {train.budget_steps: 64000}
+  p7a: {prior.p_label_margin: 1.0, prior.label_margin_range: "[1,129]"}
+  p15a: {prior.p_label_margin: 1.0, prior.label_margin_range: "[1,129]", prior.p_outliers: 0.15, prior.p_gate: 0.15,
+         prior.gate_dwell_range: "[10,150]", train.budget_steps: 64000, model.d_model: 384, model.n_layers: 8, model.n_heads: 8,
+         model.d_ff: 1536, train.lr: 0.0003, train.warmup_steps: 2000}
+  # pilot 17 (development): queries at another operating point (a), with a self-scaled query view (b), the view alone (c)
+  p17a: {prior.p_label_margin: 1.0, prior.label_margin_range: "[1,129]", prior.p_outliers: 0.15, train.budget_steps: 64000, prior.p_gap: 0.2}
+  p17b: {prior.p_label_margin: 1.0, prior.label_margin_range: "[1,129]", prior.p_outliers: 0.15, train.budget_steps: 64000, prior.p_gap: 0.2,
+         model.self_view: true}
+  p17c: {prior.p_label_margin: 1.0, prior.label_margin_range: "[1,129]", prior.p_outliers: 0.15, train.budget_steps: 64000, model.self_view: true}
+
+# What was run (python scripts/run.py <name>), in the order of docs/protocol.md. A group of cells is every detector
+# on every split of every track at one region (default full). `analyses` are refreshed afterwards (tsad.analysis.<...>).
+# scripts/maintenance/check_coverage.py checks that these cells produce every cached entry the stored analyses read.
+experiments:
+  development:
+    note: "development splits: baselines, the frozen entries, their ablations, the distilled students (tuning and spare only)"
+    cells:
+      - {tracks: [U], splits: [tuning], detectors: [random, sqdiff, var96, sr, poly, kshape, sub_pca, tspulse_zs, time_rcd, syntropic]}
+      - {tracks: [U], splits: [spare], detectors: [time_rcd, syntropic]}
+      - {tracks: [M], splits: [tuning], detectors: [random, sqdiff, var96, pca, tspulse_zs_m, time_rcd_m]}
+      - {tracks: [U], splits: [tuning, spare], detectors: [f2_s0, f2_s1, f2_s2, f2_gate, f2_avg, f_s0, ab_avg2, ab_avg3, ab_noprefix, ab_notrust,
+         ab_ref1, ab_ref4, ab_refmean, ab_pool_mean, ab_scale1, ab_scales8, ab_d0, ab_prior_base, ab_prior_base64, ab_prior_margins,
+         ab_big, f2_seed3, f2_dist, f2_dist_half, f2_dist_half_s4]}
+      - {tracks: [M], splits: [tuning], detectors: [f2_s0, f2_s1, f2_s2, f2_gate, f2_avg, f_s0, f3_s0, ab_nocal, ab_mean_ch, ab_avg2,
+         ab_avg3, ab_noprefix, ab_notrust, ab_ref1, ab_ref4, ab_refmean, ab_pool_mean, ab_scale1, ab_scales8, ab_d0, ab_prior_base,
+         ab_prior_base64, ab_prior_margins, ab_big, f2_seed3, f2_dist, f2_dist_half, f2_dist_half_s4]}
+    analyses: [leaderboard --set run.track=U --set run.split=tuning, leaderboard --set run.track=U --set run.split=spare,
+               leaderboard --set run.track=M --set run.split=tuning, ablation --set run.track=U, ablation --set run.track=M]
+  frozen_eval:
+    note: "2026-11-28, the one evaluation run of the frozen entries (ICAD = f2_avg, ICAD-1 = f2_s0), and the TSB-AD baselines"
+    cells:
+      - {tracks: [U, M], splits: [eval], detectors: [f2_s0, f2_avg]}
+      - {tracks: [U], splits: [eval], detectors: [random, sqdiff, var96, sr, poly, kshape, sub_pca, tspulse_zs, time_rcd, syntropic]}
+      - {tracks: [U], splits: [eval], region: test, detectors: [time_rcd]}   # Time-RCD as its leaderboard entry ran it
+      # TSB-AD-M baselines without a published value (PCA, TSPulse and Time-RCD have one)
+      - {tracks: [M], splits: [eval], detectors: [random, sqdiff, var96, syntropic_cw, timesfm_cw, chronos_cw, moment_zs_cw]}
+    analyses: [leaderboard --set run.track=U --set run.split=eval, leaderboard --set run.track=U --set run.split=eval --set run.region=test,
+               leaderboard --set run.track=M --set run.split=eval, published --set run.track=U, published --set run.track=M]
+  mtsbench:
+    note: "2026-11-29, protocol checks (test split only), the frozen entries, and the baselines mTSBench lacks"
+    cells:
+      - {tracks: [B], splits: [eval], region: test, detectors: [const, pca_default, time_rcd_cw, time_rcd_m, tspulse_zs_m, timesfm_cw,
+         chronos_cw, moment_zs_cw]}
+      - {tracks: [B], splits: [eval], region: holdout, detectors: [f2_s0, f2_avg, syntropic_cw, axonad]}
+    analyses: [mtsbench]
+  ablation_eval:
+    note: "ablations of the frozen single model on the evaluation splits (never model selection)"
+    cells:
+      - {tracks: [U], splits: [eval], detectors: [f2_s1, f2_s2, f2_gate, f_s0, ab_avg2, ab_avg3, ab_noprefix, ab_notrust, ab_ref1, ab_ref4,
+         ab_refmean, ab_pool_mean, ab_scale1, ab_scales8, ab_d0, ab_prior_base, ab_prior_base64, ab_prior_margins, ab_big]}
+      - {tracks: [M], splits: [eval], detectors: [f2_s1, f2_s2, f2_gate, f_s0, ab_nocal, ab_mean_ch, ab_avg2, ab_avg3, ab_noprefix, ab_notrust,
+         ab_ref1, ab_ref4, ab_refmean, ab_pool_mean, ab_scale1, ab_scales8, ab_d0, ab_prior_base, ab_prior_base64, ab_prior_margins, ab_big]}
+    analyses: [ablation --set run.track=U, ablation --set run.track=M, training]
+  pipeline_baselines:
+    note: "baselines inside the model-independent steps of our pipeline (after the evaluation run; used for no decision)"
+    cells:
+      - {tracks: [U], splits: [eval], detectors: [time_rcd, time_rcd_tp, time_rcd_mr, syntropic, syntropic_tp, syntropic_mr]}
+    analyses: [pipeline]
+  few_level_filter:
+    note: "2026-11-29, post-evaluation variant f3 (f2 + discrete_below 32)"
+    cells:
+      - {tracks: [U, M], splits: [eval], detectors: [f3_s0, f3_avg]}
+      - {tracks: [B], splits: [eval], region: holdout, detectors: [f3_s0, f3_avg]}
+    analyses: [published --set run.track=U, published --set run.track=M, ablation --set run.track=M, mtsbench]
+  distilled_eval:
+    note: "2026-11-29, post-evaluation variant ICAD-D (f2_dist_half) and its second student seed"
+    cells:
+      - {tracks: [U, M], splits: [eval], detectors: [f2_dist_half, f2_dist_half_s4]}
+      - {tracks: [M], splits: [eval], detectors: [f3_dist_half, f3_dist_half_s4]}
+      - {tracks: [B], splits: [eval], region: holdout, detectors: [f2_dist_half, f2_dist_half_s4, f3_dist_half, f3_dist_half_s4]}
+    analyses: [published --set run.track=U, published --set run.track=M, ablation --set run.track=U, ablation --set run.track=M, mtsbench]
+  heldout_tab:
+    note: "2026-11-30, the one run on TAB-U (TU) and TAB-M (TM), baselines first, then the entries fixed before it"
+    cells:
+      - {tracks: [TU], splits: [eval], region: holdout, detectors: [const, random, sqdiff, var96, sr, poly, kshape, sub_pca, syntropic, time_rcd,
+         axonad, cnn, lstmad, omnianomaly, timesfm, moment_zs, chronos, tspulse_zs, f2_s0, f2_dist_half, f2_dist_half_s4, f2_avg]}
+      - {tracks: [TM], splits: [eval], region: holdout, detectors: [const, random, sqdiff, var96, pca, syntropic_cw, time_rcd_cw, time_rcd_m,
+         tspulse_zs_m, axonad, cnn, lstmad, omnianomaly, moment_zs_cw, timesfm_cw, chronos_cw, f2_s0, f2_dist_half, f2_dist_half_s4, f2_avg,
+         f3_s0, f3_dist_half, f3_dist_half_s4, f3_avg]}
+    analyses: [heldout]
+  alignment_dev:
+    note: "2026-11-30, operating-point alignment and pilot 17 on the shifted tracks and the development splits"
+    cells:
+      - {tracks: [SU, SM], splits: [dev], detectors: [f2_s0, al3_s0, al3g_s0, al8_s0, f4_s0]}
+      - {tracks: [U], splits: [tuning, spare], detectors: [al3_s0, al3g_s0, al8_s0, f4_s0]}
+      - {tracks: [M], splits: [tuning], detectors: [al3_s0, al3g_s0, al8_s0, f4_s0, x0_s0, x1_s0, x2_s0]}
+      - {tracks: [SU], splits: [dev], detectors: [g2_a, g4_a, g2_b, g4_b, g2_c, g4_c, g5_a, g5_b, g5_c, g6_b]}
+      - {tracks: [SM], splits: [dev_short], detectors: [g2_a, g4_a, g2_b, g4_b, g2_c, g4_c, g5_a, g5_b, g5_c, g6_b]}
+      - {tracks: [U, M], splits: [tuning], detectors: [g2_a, g4_a, g2_b, g4_b, g2_c, g4_c, g5_a, g5_b, g5_c, g6_b]}
+      - {tracks: [U], splits: [spare], detectors: [g2_a, g2_b, g2_c]}
+      - {tracks: [SM], splits: [dev_short], detectors: [x1_s0]}
+    analyses: [shifted]
+  alignment_tm:
+    note: "2026-11-30, the one run of the post-hoc variant f4 on TAB-M"
+    cells:
+      - {tracks: [TM], splits: [eval], region: holdout, detectors: [f4_s0, f4_dist_half, f4_dist_half_s4, f4_avg]}
+    analyses: [heldout]
+  boundary_dev:
+    note: "2026-12-01, the join-aware rules on HAI, the shifted tracks and the unmoved tuning splits (development data)"
+    cells:
+      - {tracks: [HM], splits: [dev], detectors: [f2_s0, f5_s0, f7_s0, f8_s0, f9_s0, f7x_s0, f4_s0, x1_s0, g2_c, g2_b, g6_b, f2_avg, f8_avg,
+         var96, sqdiff, const]}
+      - {tracks: [HM], splits: [chunks_4096, chunks_1024], region: holdout, detectors: [f2_s0, f5_s0, f7_s0, f8_s0, f9_s0, f7x_s0, x1_s0,
+         f2_avg, f8_avg, var96, const]}
+      - {tracks: [SU], splits: [dev], detectors: [f5_s0]}
+      - {tracks: [U, M], splits: [tuning], detectors: [f5_s0, f7_s0, f8_s0, f9_s0, f7x_s0, f8_avg]}
+      - {tracks: [SU, SM], splits: [dev_short], detectors: [f2_s0, f5_s0, f7_s0, f8_s0, f9_s0, f7x_s0]}
+      - {tracks: [TE], splits: [dev], region: holdout, detectors: [f2_s0, f7_s0, f8_s0, const, sqdiff, var96, f2_avg, f8_avg, cnn, pca, axonad]}
+    analyses: [hai, hai --study tep, shifted]
+  boundary_posthoc:
+    note: "2026-12-01, the one post-hoc run of ICAD-J (f8) on the held-out tracks, the evaluation splits and mTSBench"
+    cells:
+      - {tracks: [TM, TU], splits: [eval], region: holdout, detectors: [f8_s0, f8_avg]}
+      - {tracks: [U, M], splits: [eval], detectors: [f8_s0, f8_avg]}
+      - {tracks: [B], splits: [eval], region: holdout, detectors: [f8_s0, f8_avg]}
+      - {tracks: [HM], splits: [dev], detectors: [pca, axonad]}
+      - {tracks: [HM], splits: [chunks_4096, chunks_1024], region: holdout, detectors: [pca, axonad]}
+    analyses: [heldout, published --set run.track=U, published --set run.track=M, mtsbench, hai, remedy]
+  heldout_path:
+    note: "2026-12-02, the one run on PATH (PA, PB), baselines first, then the frozen pipeline and the fixed entries"
+    cells:
+      - {tracks: [PA, PB], splits: [eval], region: holdout, detectors: [const, random, sqdiff, var96, pca, syntropic_cw, time_rcd_cw, axonad,
+         cnn, lstmad, omnianomaly, f2_s0, f2_avg, f8_s0, f8_avg]}
+      - {tracks: [PA, PB], splits: [eval], region: test, detectors: [time_rcd_m]}   # out of GPU memory on prefix + test
+    analyses: [heldout --study path]
+  heldout_real:
+    note: "2026-12-04, the one run on MetroPT (MP) and CARE to Compare (CW); PCA last, alone"
+    cells:
+      - {tracks: [MP, CW], splits: [eval], region: holdout, detectors: [const, random, sqdiff, var96, f2_s0, f8_s0, f2_avg, f8_avg, axonad, cnn,
+         lstmad, omnianomaly, syntropic_cw, time_rcd_cw, pca]}
+      - {tracks: [MP, CW], splits: [eval], region: test, detectors: [time_rcd_m]}   # out of GPU memory on prefix + test
+    analyses: [heldout --study metropt, heldout --study care]
+
+# Every analysis setting.
+study:
+  cells:
+    # Our pilots have tuning-split results only: the evaluation split is not touched until a configuration is frozen.
+    U: [random, sqdiff, var96, sr, poly, kshape, sub_pca, tspulse_zs, time_rcd, syntropic,
+        p1_base, p1_base_previous, p1_noref, p1_base_ms, p1_prev_ms, p1_noref_ms, p1_rand1_ms, p1_rand4_ms, p3a_ms, p3b_ms, p3b_noref_ms, p4_syn_ms, p4_mix_ms, p4_real_ms, p5a_ms, p5b_ms, p5c_ms, p6a_ms, p6b_ms, p6c_ms, p7a_ms, p7b_ms, p7c_ms, p6c_s1_ms, p7a_s1_ms, p8b_ms, p9a_ms, p9b_ms, p9c_ms, p10a_ms, p10b_ms, p11a_ms, p12a_ms, p12b_ms, f_s0, f_avg, f_big, f2_s0, f2_avg, ab_nocal, ab_mean_ch, ab_noprefix, ab_pool_mean, ab_scale1, ab_scales8, ab_ref1, ab_ref4, ab_refmean, ab_notrust, ab_d0, ab_prior_base, ab_prior_base64, ab_prior_margins, ab_big, ab_avg2, ab_avg3, f2_s1, f2_s2, f2_gate, f_s0_near, avg_seeds, avg_priors, p14c_tr, p9c_s2_tr, p9c_s1_tr, p12a_tr, p9c_tr_min_mean, p9c_tr_min_q25, p9c_tr_min, p9c_s2_q10_b, p9c_s1_q10_b, p9c_s2_min16_b, p9c_s1_min16_b, p9c_q25_b, p9c_q10_b, p9c_min16_b, p9c_min32, p9c_min16, p9c_min4, p9c_b_ms, p9c_x_ms, p14c_ms, p14b_ms, p14a_ms, p9c_s1_ms, p9c_s2_ms, p9c_r16, p9c_s1_r16, p9c_s2_r16,
+        p2_long_ms, p2_long_prev_ms, p2_long_noref_ms]
+    M: [random, sqdiff, var96, pca, tspulse_zs_m, time_rcd_m, syntropic_cw, timesfm_cw, chronos_cw, moment_zs_cw, p1_base_ms, p1_prev_ms, p1_noref_ms, p1_rand4_ms, p6c_ms, p7a_ms, p9c_ms, p9c_s1_ms, p9c_s2_ms,
+        p9c_min16_b, p9c_tr_min_q25, avg_priors, p9c_tr_d3, avg_priors_d3, f_s0, f_avg, f_big, f2_s0, f2_avg, f3_s0, f3_avg,
+        ab_nocal, ab_mean_ch, ab_noprefix, ab_pool_mean, ab_scale1, ab_scales8, ab_ref1, ab_ref4, ab_refmean, ab_notrust, ab_d0, ab_prior_base, ab_prior_base64, ab_prior_margins, ab_big, ab_avg2, ab_avg3, f2_s1, f2_s2, f2_gate]
+  # tsad.analysis.breakdown: the first cell is the one under study; `against` are the cells it is compared with.
+  breakdown:
+    U: [p6c_ms, p6a_ms, p5a_ms, p1_rand4_ms, p7a_ms, p7b_ms, p7c_ms, p1_noref_ms, time_rcd, tspulse_zs, sub_pca, poly, var96]
+    against: [time_rcd, tspulse_zs, sub_pca, poly, var96]
+  # tsad.analysis.evalmix: cells to estimate, and the actual evaluation means of published entries as a check
+  # (from third_party/TSB-AD/benchmark_exp/leaderboard_results, all 350 series).
+  evalmix:
+    cells: [syntropic, time_rcd, p1_rand4_ms, p7a_ms, p9c_ms, p9c_b_ms, p9c_min16_b, p9c_q25_b, p9c_tr_min_q25, p9c_s1_tr, p9c_s2_tr,
+            p12a_tr, p14c_tr, avg_seeds, avg_priors, f_s0, f_avg, f_big, f2_s0, f2_avg, f2_s1, f2_s2, f2_gate, f2_seed3, f2_dist, f2_dist_half, f2_dist_half_s4]
+    published: {syntropic: 0.669, time_rcd: 0.522}
+  # tsad.analysis.published: our frozen entries against every published per-series table on the evaluation split.
+  # top: rows shown; against: how many of the strongest published entries get a paired comparison;
+  # win_margin: a per-series difference beyond this counts as a win or a loss.
+  published: {cells: [f2_avg, f2_s0, f3_avg, f3_s0, f2_dist_half, f2_dist_half_s4, f3_dist_half, f3_dist_half_s4, f8_avg, f8_s0], top: 16, against: 5, win_margin: 0.01}
+  # tsad.analysis.ablation: rows in table order against the base entry, on the listed splits (experiments development and ablation_eval run them).
+  ablation:
+    base: f2_s0
+    win_margin: 0.01
+    splits: {U: [eval, tuning, spare], M: [eval, tuning]}
+    rows:
+      U: [f2_avg, ab_avg3, ab_avg2, f2_s0, f2_s1, f2_s2, f2_gate, f2_seed3, f2_dist, f2_dist_half, f2_dist_half_s4, f_s0, ab_noprefix, ab_notrust, ab_ref1, ab_ref4, ab_refmean,
+          ab_pool_mean, ab_scale1, ab_scales8, ab_d0, ab_prior_base, ab_prior_base64, ab_prior_margins, ab_big]
+      M: [f2_avg, f3_avg, ab_avg3, ab_avg2, f2_s0, f3_s0, f2_s1, f2_s2, f2_gate, f2_seed3, f2_dist, f2_dist_half, f2_dist_half_s4, f3_dist_half, f3_dist_half_s4, f_s0, ab_nocal, ab_mean_ch, ab_noprefix, ab_notrust, ab_ref1, ab_ref4,
+          ab_refmean, ab_pool_mean, ab_scale1, ab_scales8, ab_d0, ab_prior_base, ab_prior_base64, ab_prior_margins, ab_big]
+  # tsad.analysis.pipeline: baselines with the model-independent steps of our pipeline (<base>_tp, <base>_mr), against
+  # the baseline as it is and against our frozen entries. Run after the evaluation; used for no decision.
+  pipeline: {track: U, split: eval, bases: [time_rcd, syntropic], ours: [f2_s0, f2_avg], win_margin: 0.01}
+  # tsad.analysis.mtsbench: our frozen entries against mTSBench's 24 published detectors. reruns: baselines the benchmark
+  # lacks, run by us (id -> region: test = test split only, holdout = train split as prefix), compared on the series they cover. reproduction: our reruns of
+  # published detectors under the benchmark's protocol (test split only), id -> column of the published matrix.
+  mtsbench: {cells: [f2_avg, f2_s0, f3_avg, f3_s0, f2_dist_half, f2_dist_half_s4, f3_dist_half, f3_dist_half_s4, f8_avg, f8_s0], against: 5, win_margin: 0.01, reruns: {time_rcd_cw: test, time_rcd_m: test, syntropic_cw: holdout, tspulse_zs_m: test, axonad: holdout, timesfm_cw: test, chronos_cw: test, moment_zs_cw: test}, reproduction: {pca_default: PCA, const: KNN}}
+  # tsad.analysis.heldout: the held-out TAB tracks. ours: entries fixed before the one run (the f3 entries equal their f2
+  # counterparts on univariate series and are not run on TU); baselines: run by us, per track.
+  heldout:
+    ours: [f2_avg, f2_s0, f2_dist_half, f2_dist_half_s4, f3_avg, f3_s0, f3_dist_half, f3_dist_half_s4, f4_avg, f4_s0, f4_dist_half, f4_dist_half_s4, f8_avg, f8_s0]
+    # developed after the held-out run, without its series; f4 run once on TM, f8 once on TM and TU (experiment boundary_posthoc)
+    posthoc: [f4_avg, f4_s0, f4_dist_half, f4_dist_half_s4, f8_avg, f8_s0]
+    baselines:
+      TU: [syntropic, time_rcd, tspulse_zs, timesfm, chronos, moment_zs, axonad, cnn, lstmad, omnianomaly, sub_pca, kshape, poly, sr, var96, sqdiff, random, const]
+      TM: [syntropic_cw, time_rcd_cw, time_rcd_m, tspulse_zs_m, timesfm_cw, chronos_cw, moment_zs_cw, axonad, cnn, lstmad, omnianomaly, pca, var96, sqdiff, random, const]
+    win_margin: 0.01
+  # tsad.analysis.shifted: the base entry and the alignment candidates on the shifted tracks and on unmoved splits
+  shifted: {base: f2_s0, cells: [al3_s0, al3g_s0, al8_s0, g2_a, g4_a, g2_b, g4_b, g2_c, g4_c, f5_s0, g5_a, g5_b, g5_c, g6_b, x0_s0, x1_s0, x2_s0, f7_s0, f8_s0, f9_s0, f7x_s0], natural: [[U, tuning], [U, spare], [M, tuning]], win_margin: 0.01}
+  # tsad.analysis.hai: the development track HM (never a held-out result)
+  hai:
+    base: f2_s0
+    cells: [f5_s0, f7_s0, f8_s0, f9_s0, f7x_s0, f4_s0, x1_s0, g2_c, g2_b, g6_b, f2_avg, f8_avg, pca, axonad, cnn, var96, sqdiff, const]
+    tables: [{split: dev, region: full}, {split: chunks_4096, region: holdout}, {split: chunks_1024, region: holdout}]
+    win_margin: 0.01
+  # tsad.analysis.hai --study tep: the development track TE (never a held-out result)
+  tep:
+    track: TE
+    title: "Development track TE: Tennessee Eastman simulation runs"
+    groups: faults
+    base: f2_s0
+    cells: [f7_s0, f8_s0, f2_avg, f8_avg, pca, axonad, cnn, var96, sqdiff, const]
+    tables: [{split: dev, region: holdout}]
+    win_margin: 0.01
+  # tsad.analysis.heldout --study path: the PATH held-out tracks. ours: the entries fixed before the one run
+  # (experiment heldout_path, 2026-12-02); the frozen pipeline (f2_*) is listed among the baselines, so the paired
+  # differences of the fixed entries include those to it.
+  path:
+    title: "Held-out PATH powertrain sequences: the fixed entries against the frozen pipeline and baselines run by us"
+    intro: "Every detector reads the nominal sequences of the prefix and then one test sequence (PA: prefix of the test's drive cycle; PB: one prefix of any cycle). Tracks, entries and baselines were fixed before this one run; nothing was developed on PATH. A method covers fewer series where it failed."
+    group: kind
+    ours: [f8_avg, f8_s0]
+    # the multivariate Time-RCD checkpoint needs more than 24 GB of GPU memory on prefix + test (about 25,000 points of 16
+    # channels); it reads no prefix, so it is run on the test sequence alone, as on mTSBench
+    regions: {time_rcd_m: test}
+    posthoc: []
+    baselines:
+      PA: [f2_avg, f2_s0, syntropic_cw, time_rcd_cw, time_rcd_m, axonad, cnn, lstmad, omnianomaly, pca, var96, sqdiff, random, const]
+      PB: [f2_avg, f2_s0, syntropic_cw, time_rcd_cw, time_rcd_m, axonad, cnn, lstmad, omnianomaly, pca, var96, sqdiff, random, const]
+    win_margin: 0.01
+  # tsad.analysis.heldout --study care: the CARE to Compare held-out track, fixed on 2026-12-04 before the one run
+  # (experiment heldout_real); entries and baselines as on PATH.
+  care:
+    title: "Held-out CARE to Compare wind-turbine events: the fixed entries against the frozen pipeline and baselines run by us"
+    intro: "Every detector reads 20,000 normal-status records of the turbine's training year and then the test: two more weeks of normal-status records followed by the prediction frame up to the end of the labelled event. Track, entries and baselines were fixed before this one run; nothing was developed on CARE. Series are grouped by wind farm. A method covers fewer series where it failed."
+    group: kind
+    ours: [f8_avg, f8_s0]
+    # the multivariate Time-RCD checkpoint ran out of GPU memory on prefix + test; run on the test alone (the fixed rule),
+    # where it still fails on most series. PCA ran out of system memory on farm C and covers farms A and B.
+    regions: {time_rcd_m: test}
+    posthoc: []
+    baselines:
+      CW: [f2_avg, f2_s0, syntropic_cw, time_rcd_cw, time_rcd_m, axonad, cnn, lstmad, omnianomaly, pca, var96, sqdiff, random, const]
+    win_margin: 0.01
+  # tsad.analysis.heldout --study metropt: the MetroPT case study (six failures), fixed on 2026-12-04 before the one run.
+  metropt:
+    title: "Case study on the MetroPT metro-train compressor failures: the fixed entries against the frozen pipeline and baselines run by us"
+    intro: "Every detector reads the 20,000 records before the test and then the test, which runs from 48 hours before a reported failure to its end. Six series (grouped by dataset: M3 is MetroPT-3, M2 is MetroPT2) are too few for a test of significance; read the per-series values. Fixed before this one run; nothing was developed on MetroPT."
+    group: kind
+    ours: [f8_avg, f8_s0]
+    # the multivariate Time-RCD checkpoint ran out of GPU memory on prefix + test; run on the test alone (the fixed rule)
+    regions: {time_rcd_m: test}
+    posthoc: []
+    baselines:
+      MP: [f2_avg, f2_s0, syntropic_cw, time_rcd_cw, time_rcd_m, axonad, cnn, lstmad, omnianomaly, pca, var96, sqdiff, random, const]
+    win_margin: 0.01
+  # tsad.analysis.remedy: the join-aware pipeline (candidate) against the frozen pipeline, paired by series, on every
+  # track both were run on. pairs: [candidate, frozen]. Reads the metric cache only.
+  remedy:
+    pairs: [[f8_avg, f2_avg], [f8_s0, f2_s0]]
+    tracks:
+      - {track: U, split: eval, region: full}
+      - {track: M, split: eval, region: full}
+      - {track: B, split: eval, region: holdout}
+      - {track: TU, split: eval, region: holdout}
+      - {track: TM, split: eval, region: holdout, by_dataset: true}
+    win_margin: 0.01
+  # tsad.analysis.join: per-resolution score of normal points against the time since the prefix ended (runs the model)
+  join: {track: HM, split: dev, before: f2_s0, after: f7_s0, max_u: 4, bins_per_window: 4}
+  # tsad.paper: what every paper table and figure prints. names: config id or published column -> reader-facing short
+  # name (internal ids never reach the paper); the generators translate at the point of printing only.
+  paper:
+    names:
+      f2_avg: ICAD
+      f2_s0: ICAD-1
+      f8_avg: ICAD-J
+      f8_s0: ICAD-J (one model)
+      f3_avg: ICAD + few-level filter
+      f3_s0: ICAD-1 + few-level filter
+      f2_dist_half: ICAD-D
+      f2_dist_half_s4: ICAD-D (second seed)
+      f3_dist_half: ICAD-D + few-level filter
+      f4_avg: ICAD + Align only
+      f4_s0: ICAD-1 + Align only
+      f5_s0: Split, all resolutions
+      f7_s0: Split
+      f9_s0: ICAD-J (one model) + cross-channel views
+      x1_s0: ICAD-1 + cross-channel views
+      "CHARM*": CHARM
+      "Syntropic*": Syntropic
+      "VERITY*": VERITY
+      "TimeRCD_MAFT*": Time-RCD-MAFT
+      "Time_RCD*": Time-RCD
+      "TSPulse (FT)*": TSPulse-FT
+      "TSPulse (ZS)*": TSPulse
+      "AxonAD*": AxonAD
+      "StreamVAE*": StreamVAE
+      "MMPAD*": MMPAD
+      "xLSTMAD*": xLSTMAD
+      "MOMENT (ZS)": MOMENT
+      "MOMENT (FT)": MOMENT-FT
+      syntropic: Syntropic
+      syntropic_cw: Syntropic-C
+      time_rcd: Time-RCD
+      time_rcd_cw: Time-RCD-C
+      time_rcd_m: Time-RCD-M
+      tspulse_zs: TSPulse
+      tspulse_zs_m: TSPulse
+      timesfm: TimesFM
+      chronos: Chronos
+      moment_zs: MOMENT
+      timesfm_cw: TimesFM-C
+      chronos_cw: Chronos-C
+      moment_zs_cw: MOMENT-C
+      axonad: AxonAD
+      cnn: CNN
+      lstmad: LSTMAD
+      omnianomaly: OmniAnomaly
+      pca: PCA
+      sub_pca: Sub-PCA
+      kshape: KShapeAD
+      poly: POLY
+      sr: SR
+      var96: MovVar
+      sqdiff: SqDiff
+      random: Random
+      const: Constant
+  # tsad.analysis.examples: prior samples scored with their own and with an unrelated reference (runs the model on the
+  # CPU). n: samples drawn per kind; show: the samples the method figure draws (an illustration, chosen for legibility).
+  examples: {checkpoint: cache/train/p9c/ckpt.pt, seed: 7, n: 48, show: {anomalous: 16, normal: 17}}
+  # tsad.analysis.training: label -> training run whose cost and prior validation are reported
+  training:
+    runs: {seed0: p9c, seed1: p9c_s1, seed2: p9c_s2, intermittent: p12a, distilled: p16b, distilled_s4: p16d, base_prior: p1_base, base_prior_steps: p18_base, margins_only: p7a, large: p15a}
+  # scripts/maintenance/check_analyses.py: analyses that run the model and are therefore not part of the offline check
+  check:
+    skip: [join, examples]
+    # also list development entries (training pilots, partial runs) that no experiment reproduces; check_coverage.py
+    # reports their uncovered entries without failing
+    development: [breakdown_U_tuning, evalmix_U, leaderboard_M_eval, leaderboard_M_tuning, leaderboard_U_eval, leaderboard_U_spare,
+                  leaderboard_U_tuning]
+  headline: VUS-PR
+  columns: [VUS-PR, AUC-PR, VUS-ROC, AUC-ROC, Standard-F1, PA-F1]   # must be within metrics.include
+  bootstrap: {n: 2000, seed: 0}
+  rank_min_coverage: 0.9     # detectors with fewer series than this fraction of the split get no average rank
+  names:
+    detectors:
+      random: Random score
+      const: Constant score
+      syntropic_cw: Syntropic (prefix statistics + Time-RCD, per channel, mean over channels; reads the train split)
+      time_rcd_cw: Time-RCD (zero-shot, univariate checkpoint per channel, mean over channels)
+      pca_default: PCA (wrapper defaults)
+      sqdiff: Squared difference
+      var96: Moving variance (96)
+      sr: SR
+      poly: POLY
+      kshape: KShapeAD
+      sub_pca: Sub-PCA
+      pca: PCA
+      tspulse_zs: TSPulse (zero-shot)
+      tspulse_zs_m: TSPulse (zero-shot)
+      timesfm: TimesFM (zero-shot, one-step forecast error)
+      chronos: Chronos (zero-shot, one-step forecast error)
+      moment_zs: MOMENT (zero-shot, reconstruction error)
+      timesfm_cw: TimesFM (zero-shot, per channel, mean over channels)
+      chronos_cw: Chronos (zero-shot, per channel, mean over channels)
+      moment_zs_cw: MOMENT (zero-shot, per channel, mean over channels)
+      time_rcd: Time-RCD (zero-shot)
+      syntropic: Syntropic (prefix statistics + Time-RCD)
+      time_rcd_m: Time-RCD (zero-shot, multivariate checkpoint)
+      p1_base: "Ours P1, prefix reference, 1 scale"
+      p1_base_previous: "Ours P1, previous-window reference, 1 scale"
+      p1_noref: "Ours P1, no reference, 1 scale"
+      p1_base_ms: "Ours P1, prefix reference, 6 scales"
+      p1_prev_ms: "Ours P1, previous-window reference, 6 scales"
+      p1_noref_ms: "Ours P1, no reference, 6 scales"
+      p1_rand1_ms: "Ours P1, 1 random reference, 6 scales"
+      p1_rand4_ms: "Ours P1, 4 random references, 6 scales"
+      p3a_ms: "Ours P3a, 3 context windows, 6 scales"
+      p3b_ms: "Ours P3b, 3 context windows, wider prior, 6 scales"
+      p3b_noref_ms: "Ours P3b, no reference, wider prior, 6 scales"
+      p6c_s1_ms: "Ours P6c, training seed 1, 4 random references, 6 scales"
+      p7a_s1_ms: "Ours P7a, training seed 1, 4 random references, 6 scales"
+      p8b_ms: "Ours P8b, P7a prior, 60-minute training, 4 random references, 6 scales"
+      p9a_ms: "Ours P9a, P7a prior and piecewise-constant levels, 4 random references, 6 scales"
+      p9b_ms: "Ours P9b, P7a prior and intermittent activity, 4 random references, 6 scales"
+      p9c_ms: "Ours P9c, P7a prior and frequent outliers, 4 random references, 6 scales"
+      p10b_ms: "Ours P10b, P7a prior, 14M-parameter model, learning rate 3e-4, 4 random references, 6 scales"
+      p10a_ms: "Ours P10a, P7a prior, 14M-parameter model, learning rate 1e-3 (did not train), 4 random references, 6 scales"
+      p11a_ms: "Ours P11a, P7a prior and fast intermittent activity, 4 random references, 6 scales"
+      p12a_ms: "Ours P12a, candidate prior (margins, outliers, fast intermittent activity), one reference window, 4 random draws, 6 scales"
+      p12b_ms: "Ours P12b, candidate prior, three reference windows read jointly, 4 random draws, 6 scales"
+      p9c_s1_ms: "Ours P9c, training seed 1, 4 random references, 6 scales"
+      p9c_s2_ms: "Ours P9c, training seed 2, 4 random references, 6 scales"
+      p9c_r16: "Ours P9c, 16 random references, 6 scales"
+      p9c_s1_r16: "Ours P9c, training seed 1, 16 random references, 6 scales"
+      p9c_s2_r16: "Ours P9c, training seed 2, 16 random references, 6 scales"
+      p14a_ms: "Ours P14a, margins 1-32 and frequent outliers, 4 random references, 6 scales"
+      p14b_ms: "Ours P14b, margins 1-128 and outliers in 30% of series, 4 random references, 6 scales"
+      p14c_ms: "Ours P14c, P14a prior with the 14M model, 4 random references, 6 scales"
+      p9c_x_ms: "Ours P9c, extremum-preserving pooling, 4 random references, 6 scales"
+      p9c_b_ms: "Ours P9c, mean and extremum-preserving pooling, 4 random references, 6 scales"
+      p9c_min4: "Ours P9c, 4 random references combined by minimum, 6 scales"
+      p9c_min16: "Ours P9c, 16 random references combined by minimum, 6 scales"
+      p9c_min32: "Ours P9c, 32 random references combined by minimum, 6 scales"
+      p9c_min16_b: "Ours P9c, 16 references by minimum, mean and extremum pooling, 6 scales"
+      p9c_q10_b: "Ours P9c, 10th percentile over 16 references, mean and extremum pooling, 6 scales"
+      p9c_q25_b: "Ours P9c, 25th percentile over 16 references, mean and extremum pooling, 6 scales"
+      p9c_s1_min16_b: "Ours P9c seed 1, 16 references by minimum, mean and extremum pooling, 6 scales"
+      p9c_s2_min16_b: "Ours P9c seed 2, 16 references by minimum, mean and extremum pooling, 6 scales"
+      p9c_s1_q10_b: "Ours P9c seed 1, 10th percentile over 16 references, mean and extremum pooling, 6 scales"
+      p9c_s2_q10_b: "Ours P9c seed 2, 10th percentile over 16 references, mean and extremum pooling, 6 scales"
+      p9c_tr_min: "Ours P9c, 16 prefix references by minimum (random fallback: minimum), both poolings"
+      p9c_tr_min_q25: "Ours P9c, 16 prefix references by minimum (random fallback: 25th percentile), both poolings"
+      p9c_tr_min_mean: "Ours P9c, 16 prefix references by minimum (random fallback: mean), both poolings"
+      p12a_tr: "Ours P12a (with intermittent activity), prefix references by minimum, fallback 25th percentile, both poolings"
+      p9c_s1_tr: "Ours P9c seed 1, prefix references by minimum, fallback 25th percentile, both poolings"
+      p9c_s2_tr: "Ours P9c seed 2, prefix references by minimum, fallback 25th percentile, both poolings"
+      p14c_tr: "Ours P14c (14M), prefix references by minimum, fallback 25th percentile, both poolings"
+      avg_seeds: "Ours, mean of three training seeds (P9c prior), best inference"
+      avg_priors: "Ours, mean of three P9c seeds and the P12a model, best inference"
+      p9c_tr_d3: "Ours P9c, best inference, two-valued channels not scored"
+      p9c_s1_tr_d3: "Ours P9c seed 1, best inference, two-valued channels not scored"
+      p9c_s2_tr_d3: "Ours P9c seed 2, best inference, two-valued channels not scored"
+      p12a_tr_d3: "Ours P12a, best inference, two-valued channels not scored"
+      avg_priors_d3: "Ours, mean of three P9c seeds and the P12a model, two-valued channels not scored"
+      f_s0: "Ours, single model (seed 0), frozen inference"
+      f_s0_near: "Ours, single model (seed 0), frozen inference with nearest prefix windows as references"
+      f_s1: "Ours, single model (seed 1), frozen inference"
+      f_s2: "Ours, single model (seed 2), frozen inference"
+      f_gate: "Ours, intermittent-activity prior, frozen inference"
+      f_avg: "Ours, mean of four models, frozen inference"
+      f_big: "Ours, one 14M model on the mixture prior, frozen inference"
+      f2_s0: "Ours, single model (seed 0), frozen inference + prefix calibration + RMS over channels"
+      f2_avg: "Ours, mean of four models, frozen inference + prefix calibration + RMS over channels"
+      ab_nocal: "Ablation of the frozen single model: no prefix calibration"
+      ab_mean_ch: "Ablation of the frozen single model: mean over channels instead of RMS"
+      ab_noprefix: "Ablation of the frozen single model: no training prefix: 16 random windows of the series as references (25th percentile), no calibration"
+      ab_pool_mean: "Ablation of the frozen single model: mean pooling only"
+      ab_scale1: "Ablation of the frozen single model: native resolution only"
+      ab_scales8: "Ablation of the frozen single model: resolutions 1 to 8"
+      ab_ref1: "Ablation of the frozen single model: 1 prefix reference"
+      ab_ref4: "Ablation of the frozen single model: 4 prefix references"
+      ab_refmean: "Ablation of the frozen single model: references combined by mean instead of minimum"
+      ab_notrust: "Ablation of the frozen single model: prefix not trusted"
+      ab_d0: "Ablation of the frozen single model: two-valued channels scored"
+      ab_prior_base: "Ablation of the frozen single model: base prior (no label margins, no frequent outliers)"
+      ab_prior_base64: "The same ablation retrained on the current generator with the step budget of the frozen model (64,000 steps)"
+      ab_prior_margins: "Ablation of the frozen single model: prior with label margins, without frequent outliers"
+      ab_big: "Ablation of the frozen single model: 14M-parameter model on the mixture prior"
+      ab_avg2: "Ablation of the frozen single model: mean of two models (seeds 0, 1)"
+      ab_avg3: "Ablation of the frozen single model: mean of three models (seeds 0, 1, 2)"
+      f3_s0: "Post-evaluation variant: single model (seed 0), channels with fewer than 32 distinct values left out"
+      f3_avg: "Post-evaluation variant: mean of four models, channels with fewer than 32 distinct values left out"
+      f2_s1: "Ours, single model (seed 1), frozen inference + prefix calibration + RMS over channels"
+      f2_dist: "Ours, one model distilled from the four (teachers only), frozen inference settings"
+      f2_dist_half: "Ours, one model distilled from the four (half teachers, half labels), frozen inference settings"
+      f2_seed3: "Ours, single model (seed 3, intermittent-activity prior; control for the distilled model)"
+      f2_dist_half_s4: "Ours, one model distilled from the four (half teachers, half labels), student seed 4"
+      axonad: "AxonAD (trained per series on the prefix, TSB-AD hyperparameters)"
+      cnn: "CNN (trained per series on the prefix, TSB-AD hyperparameters)"
+      lstmad: "LSTMAD (trained per series on the prefix, TSB-AD hyperparameters)"
+      omnianomaly: "OmniAnomaly (trained per series on the prefix, TSB-AD hyperparameters)"
+      f3_dist_half: "Post-evaluation variant: one model distilled from the four, channels with fewer than 32 distinct values left out"
+      f4_avg: "Post-hoc variant: mean of four models + operating-point alignment"
+      f4_s0: "Post-hoc variant: single model (seed 0) + operating-point alignment"
+      f4_dist_half: "Post-hoc variant: one model distilled from the four + operating-point alignment"
+      f4_dist_half_s4: "Post-hoc variant: one model distilled from the four (student seed 4) + operating-point alignment"
+      g2_a: "P17a: prior with operating-point gaps, frozen inference"
+      g4_a: "P17a + alignment"
+      g2_b: "P17b: gaps in the prior + self-scaled query view, frozen inference"
+      g4_b: "P17b + alignment"
+      g2_c: "P17c: self-scaled query view only, frozen inference"
+      g4_c: "P17c + alignment"
+      f5_s0: "Single model, no query window across the prefix boundary"
+      f7_s0: "Single model, prefix and later data scored apart"
+      f8_s0: "Post-hoc variant: single model, prefix and later data scored apart + alignment"
+      f8_avg: "Post-hoc variant: mean of four models, prefix and later data scored apart + alignment"
+      f9_s0: "Single model, prefix and later data scored apart + alignment + cross-channel views"
+      f7x_s0: "Single model, prefix and later data scored apart + cross-channel views"
+      g5_a: "P17a, no query window across the prefix boundary"
+      g5_b: "P17b, no query window across the prefix boundary"
+      g5_c: "P17c, no query window across the prefix boundary"
+      g6_b: "P17b + alignment, no query window across the prefix boundary"
+      x0_s0: "Single model + cross-channel residual views (ridge 0.01)"
+      x1_s0: "Single model + cross-channel residual views (ridge 0.1)"
+      x2_s0: "Single model + cross-channel residual views (ridge 1.0)"
+      al3_s0: "Single model + alignment (gate 3 sd, offset)"
+      al3g_s0: "Single model + alignment (gate 3 sd, offset and spread)"
+      al8_s0: "Single model + alignment (gate 8 sd, offset)"
+      f3_dist_half_s4: "Post-evaluation variant: one model distilled from the four (student seed 4), channels with fewer than 32 distinct values left out"
+      f2_s2: "Ours, single model (seed 2), frozen inference + prefix calibration + RMS over channels"
+      f2_gate: "Ours, single model (intermittent-activity prior), frozen inference + prefix calibration + RMS over channels"
+      p7a_ms: "Ours P7a, label margins always and up to 128, 4 random references, 6 scales"
+      p7b_ms: "Ours P7b, label margins always, 4 to 64, 4 random references, 6 scales"
+      p7c_ms: "Ours P7c, label margins always and up to 32, frequent outliers, 4 random references, 6 scales"
+      p6a_ms: "Ours P6a, label margins always, 4 random references, 6 scales"
+      p6b_ms: "Ours P6b, label margins up to 32, 4 random references, 6 scales"
+      p6c_ms: "Ours P6c, label margins always and up to 32, 4 random references, 6 scales"
+      p5a_ms: "Ours P5a, label margins, 4 random references, 6 scales"
+      p5b_ms: "Ours P5b, persistent changes, 4 random references, 6 scales"
+      p5c_ms: "Ours P5c, label margins and persistent changes, 4 random references, 6 scales"
+      p4_syn_ms: "Ours P4, synthetic only, 4 random references, 6 scales"
+      p4_mix_ms: "Ours P4, half real corpus, 4 random references, 6 scales"
+      p4_real_ms: "Ours P4, real corpus only, 4 random references, 6 scales"
+      p2_long_ms: "Ours P2, prefix reference, 6 scales"
+      p2_long_prev_ms: "Ours P2, previous-window reference, 6 scales"
+      p2_long_noref_ms: "Ours P2, no reference, 6 scales"

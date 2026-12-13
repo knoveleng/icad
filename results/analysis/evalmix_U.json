@@ -1,0 +1,3929 @@
+{
+ "meta": {
+  "analysis": "evalmix_U",
+  "command": "python -m tsad.analysis.evalmix",
+  "commit": "7229b08",
+  "dirty": true,
+  "date": "2026-12-05",
+  "study": {
+   "cells": {
+    "U": [
+     "random",
+     "sqdiff",
+     "var96",
+     "sr",
+     "poly",
+     "kshape",
+     "sub_pca",
+     "tspulse_zs",
+     "time_rcd",
+     "syntropic",
+     "p1_base",
+     "p1_base_previous",
+     "p1_noref",
+     "p1_base_ms",
+     "p1_prev_ms",
+     "p1_noref_ms",
+     "p1_rand1_ms",
+     "p1_rand4_ms",
+     "p3a_ms",
+     "p3b_ms",
+     "p3b_noref_ms",
+     "p4_syn_ms",
+     "p4_mix_ms",
+     "p4_real_ms",
+     "p5a_ms",
+     "p5b_ms",
+     "p5c_ms",
+     "p6a_ms",
+     "p6b_ms",
+     "p6c_ms",
+     "p7a_ms",
+     "p7b_ms",
+     "p7c_ms",
+     "p6c_s1_ms",
+     "p7a_s1_ms",
+     "p8b_ms",
+     "p9a_ms",
+     "p9b_ms",
+     "p9c_ms",
+     "p10a_ms",
+     "p10b_ms",
+     "p11a_ms",
+     "p12a_ms",
+     "p12b_ms",
+     "f_s0",
+     "f_avg",
+     "f_big",
+     "f2_s0",
+     "f2_avg",
+     "ab_nocal",
+     "ab_mean_ch",
+     "ab_noprefix",
+     "ab_pool_mean",
+     "ab_scale1",
+     "ab_scales8",
+     "ab_ref1",
+     "ab_ref4",
+     "ab_refmean",
+     "ab_notrust",
+     "ab_d0",
+     "ab_prior_base",
+     "ab_prior_margins",
+     "ab_big",
+     "ab_avg2",
+     "ab_avg3",
+     "f2_s1",
+     "f2_s2",
+     "f2_gate",
+     "f_s0_near",
+     "avg_seeds",
+     "avg_priors",
+     "p14c_tr",
+     "p9c_s2_tr",
+     "p9c_s1_tr",
+     "p12a_tr",
+     "p9c_tr_min_mean",
+     "p9c_tr_min_q25",
+     "p9c_tr_min",
+     "p9c_s2_q10_b",
+     "p9c_s1_q10_b",
+     "p9c_s2_min16_b",
+     "p9c_s1_min16_b",
+     "p9c_q25_b",
+     "p9c_q10_b",
+     "p9c_min16_b",
+     "p9c_min32",
+     "p9c_min16",
+     "p9c_min4",
+     "p9c_b_ms",
+     "p9c_x_ms",
+     "p14c_ms",
+     "p14b_ms",
+     "p14a_ms",
+     "p9c_s1_ms",
+     "p9c_s2_ms",
+     "p9c_r16",
+     "p9c_s1_r16",
+     "p9c_s2_r16",
+     "p2_long_ms",
+     "p2_long_prev_ms",
+     "p2_long_noref_ms"
+    ],
+    "M": [
+     "random",
+     "sqdiff",
+     "var96",
+     "pca",
+     "tspulse_zs_m",
+     "time_rcd_m",
+     "p1_base_ms",
+     "p1_prev_ms",
+     "p1_noref_ms",
+     "p1_rand4_ms",
+     "p6c_ms",
+     "p7a_ms",
+     "p9c_ms",
+     "p9c_s1_ms",
+     "p9c_s2_ms",
+     "p9c_min16_b",
+     "p9c_tr_min_q25",
+     "avg_priors",
+     "p9c_tr_d3",
+     "avg_priors_d3",
+     "f_s0",
+     "f_avg",
+     "f_big",
+     "f2_s0",
+     "f2_avg",
+     "f3_s0",
+     "f3_avg",
+     "ab_nocal",
+     "ab_mean_ch",
+     "ab_noprefix",
+     "ab_pool_mean",
+     "ab_scale1",
+     "ab_scales8",
+     "ab_ref1",
+     "ab_ref4",
+     "ab_refmean",
+     "ab_notrust",
+     "ab_d0",
+     "ab_prior_base",
+     "ab_prior_margins",
+     "ab_big",
+     "ab_avg2",
+     "ab_avg3",
+     "f2_s1",
+     "f2_s2",
+     "f2_gate"
+    ]
+   },
+   "breakdown": {
+    "U": [
+     "p6c_ms",
+     "p6a_ms",
+     "p5a_ms",
+     "p1_rand4_ms",
+     "p7a_ms",
+     "p7b_ms",
+     "p7c_ms",
+     "p1_noref_ms",
+     "time_rcd",
+     "tspulse_zs",
+     "sub_pca",
+     "poly",
+     "var96"
+    ],
+    "against": [
+     "time_rcd",
+     "tspulse_zs",
+     "sub_pca",
+     "poly",
+     "var96"
+    ]
+   },
+   "evalmix": {
+    "cells": [
+     "syntropic",
+     "time_rcd",
+     "p1_rand4_ms",
+     "p7a_ms",
+     "p9c_ms",
+     "p9c_b_ms",
+     "p9c_min16_b",
+     "p9c_q25_b",
+     "p9c_tr_min_q25",
+     "p9c_s1_tr",
+     "p9c_s2_tr",
+     "p12a_tr",
+     "p14c_tr",
+     "avg_seeds",
+     "avg_priors",
+     "f_s0",
+     "f_avg",
+     "f_big",
+     "f2_s0",
+     "f2_avg",
+     "f2_s1",
+     "f2_s2",
+     "f2_gate",
+     "f2_seed3",
+     "f2_dist",
+     "f2_dist_half",
+     "f2_dist_half_s4"
+    ],
+    "published": {
+     "syntropic": 0.669,
+     "time_rcd": 0.522
+    }
+   },
+   "published": {
+    "cells": [
+     "f2_avg",
+     "f2_s0",
+     "f3_avg",
+     "f3_s0",
+     "f2_dist_half",
+     "f2_dist_half_s4",
+     "f3_dist_half",
+     "f3_dist_half_s4",
+     "f8_avg",
+     "f8_s0"
+    ],
+    "top": 16,
+    "against": 5,
+    "win_margin": 0.01
+   },
+   "ablation": {
+    "base": "f2_s0",
+    "win_margin": 0.01,
+    "splits": {
+     "U": [
+      "eval",
+      "tuning",
+      "spare"
+     ],
+     "M": [
+      "eval",
+      "tuning"
+     ]
+    },
+    "rows": {
+     "U": [
+      "f2_avg",
+      "ab_avg3",
+      "ab_avg2",
+      "f2_s0",
+      "f2_s1",
+      "f2_s2",
+      "f2_gate",
+      "f2_seed3",
+      "f2_dist",
+      "f2_dist_half",
+      "f2_dist_half_s4",
+      "f_s0",
+      "ab_noprefix",
+      "ab_notrust",
+      "ab_ref1",
+      "ab_ref4",
+      "ab_refmean",
+      "ab_pool_mean",
+      "ab_scale1",
+      "ab_scales8",
+      "ab_d0",
+      "ab_prior_base",
+      "ab_prior_margins",
+      "ab_big"
+     ],
+     "M": [
+      "f2_avg",
+      "f3_avg",
+      "ab_avg3",
+      "ab_avg2",
+      "f2_s0",
+      "f3_s0",
+      "f2_s1",
+      "f2_s2",
+      "f2_gate",
+      "f2_seed3",
+      "f2_dist",
+      "f2_dist_half",
+      "f2_dist_half_s4",
+      "f3_dist_half",
+      "f3_dist_half_s4",
+      "f_s0",
+      "ab_nocal",
+      "ab_mean_ch",
+      "ab_noprefix",
+      "ab_notrust",
+      "ab_ref1",
+      "ab_ref4",
+      "ab_refmean",
+      "ab_pool_mean",
+      "ab_scale1",
+      "ab_scales8",
+      "ab_d0",
+      "ab_prior_base",
+      "ab_prior_margins",
+      "ab_big"
+     ]
+    }
+   },
+   "mtsbench": {
+    "cells": [
+     "f2_avg",
+     "f2_s0",
+     "f3_avg",
+     "f3_s0",
+     "f2_dist_half",
+     "f2_dist_half_s4",
+     "f3_dist_half",
+     "f3_dist_half_s4",
+     "f8_avg",
+     "f8_s0"
+    ],
+    "against": 5,
+    "win_margin": 0.01,
+    "reruns": {
+     "time_rcd_cw": "test",
+     "time_rcd_m": "test",
+     "syntropic_cw": "holdout"
+    },
+    "reproduction": {
+     "pca_default": "PCA",
+     "const": "KNN"
+    }
+   },
+   "heldout": {
+    "ours": [
+     "f2_avg",
+     "f2_s0",
+     "f2_dist_half",
+     "f2_dist_half_s4",
+     "f3_avg",
+     "f3_s0",
+     "f3_dist_half",
+     "f3_dist_half_s4",
+     "f4_avg",
+     "f4_s0",
+     "f4_dist_half",
+     "f4_dist_half_s4",
+     "f8_avg",
+     "f8_s0"
+    ],
+    "posthoc": [
+     "f4_avg",
+     "f4_s0",
+     "f4_dist_half",
+     "f4_dist_half_s4",
+     "f8_avg",
+     "f8_s0"
+    ],
+    "baselines": {
+     "TU": [
+      "syntropic",
+      "time_rcd",
+      "tspulse_zs",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "sub_pca",
+      "kshape",
+      "poly",
+      "sr",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ],
+     "TM": [
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ]
+    },
+    "win_margin": 0.01
+   },
+   "shifted": {
+    "base": "f2_s0",
+    "cells": [
+     "al3_s0",
+     "al3g_s0",
+     "al8_s0",
+     "g2_a",
+     "g4_a",
+     "g2_b",
+     "g4_b",
+     "g2_c",
+     "g4_c",
+     "f5_s0",
+     "g5_a",
+     "g5_b",
+     "g5_c",
+     "g6_b",
+     "x0_s0",
+     "x1_s0",
+     "x2_s0",
+     "f7_s0",
+     "f8_s0",
+     "f9_s0",
+     "f7x_s0"
+    ],
+    "natural": [
+     [
+      "U",
+      "tuning"
+     ],
+     [
+      "U",
+      "spare"
+     ],
+     [
+      "M",
+      "tuning"
+     ]
+    ],
+    "win_margin": 0.01
+   },
+   "hai": {
+    "base": "f2_s0",
+    "cells": [
+     "f5_s0",
+     "f7_s0",
+     "f8_s0",
+     "f9_s0",
+     "f7x_s0",
+     "f4_s0",
+     "x1_s0",
+     "g2_c",
+     "g2_b",
+     "g6_b",
+     "f2_avg",
+     "f8_avg",
+     "pca",
+     "axonad",
+     "cnn",
+     "var96",
+     "sqdiff",
+     "const"
+    ],
+    "tables": [
+     {
+      "split": "dev",
+      "region": "full"
+     },
+     {
+      "split": "chunks_4096",
+      "region": "holdout"
+     },
+     {
+      "split": "chunks_1024",
+      "region": "holdout"
+     }
+    ],
+    "win_margin": 0.01
+   },
+   "tep": {
+    "track": "TE",
+    "title": "Development track TE: Tennessee Eastman simulation runs",
+    "groups": "faults",
+    "base": "f2_s0",
+    "cells": [
+     "f7_s0",
+     "f8_s0",
+     "f2_avg",
+     "f8_avg",
+     "pca",
+     "axonad",
+     "cnn",
+     "var96",
+     "sqdiff",
+     "const"
+    ],
+    "tables": [
+     {
+      "split": "dev",
+      "region": "holdout"
+     }
+    ],
+    "win_margin": 0.01
+   },
+   "path": {
+    "title": "Held-out PATH powertrain sequences: the fixed entries against the frozen pipeline and baselines run by us",
+    "intro": "Every detector reads the nominal sequences of the prefix and then one test sequence (PA: prefix of the test's drive cycle; PB: one prefix of any cycle). Tracks, entries and baselines were fixed before this one run; nothing was developed on PATH. A method covers fewer series where it failed.",
+    "group": "kind",
+    "ours": [
+     "f8_avg",
+     "f8_s0"
+    ],
+    "regions": {
+     "time_rcd_m": "test"
+    },
+    "posthoc": [],
+    "baselines": {
+     "PA": [
+      "f2_avg",
+      "f2_s0",
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ],
+     "PB": [
+      "f2_avg",
+      "f2_s0",
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ]
+    },
+    "win_margin": 0.01
+   },
+   "care": {
+    "title": "Held-out CARE to Compare wind-turbine events: the fixed entries against the frozen pipeline and baselines run by us",
+    "intro": "Every detector reads 20,000 normal-status records of the turbine's training year and then the test: two more weeks of normal-status records followed by the prediction frame up to the end of the labelled event. Track, entries and baselines were fixed before this one run; nothing was developed on CARE. Series are grouped by wind farm. A method covers fewer series where it failed.",
+    "group": "kind",
+    "ours": [
+     "f8_avg",
+     "f8_s0"
+    ],
+    "regions": {
+     "time_rcd_m": "test"
+    },
+    "posthoc": [],
+    "baselines": {
+     "CW": [
+      "f2_avg",
+      "f2_s0",
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ]
+    },
+    "win_margin": 0.01
+   },
+   "metropt": {
+    "title": "Case study on the MetroPT metro-train compressor failures: the fixed entries against the frozen pipeline and baselines run by us",
+    "intro": "Every detector reads the 20,000 records before the test and then the test, which runs from 48 hours before a reported failure to its end. Six series (grouped by dataset: M3 is MetroPT-3, M2 is MetroPT2) are too few for a test of significance; read the per-series values. Fixed before this one run; nothing was developed on MetroPT.",
+    "group": "kind",
+    "ours": [
+     "f8_avg",
+     "f8_s0"
+    ],
+    "regions": {
+     "time_rcd_m": "test"
+    },
+    "posthoc": [],
+    "baselines": {
+     "MP": [
+      "f2_avg",
+      "f2_s0",
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ]
+    },
+    "win_margin": 0.01
+   },
+   "remedy": {
+    "pairs": [
+     [
+      "f8_avg",
+      "f2_avg"
+     ],
+     [
+      "f8_s0",
+      "f2_s0"
+     ]
+    ],
+    "tracks": [
+     {
+      "track": "U",
+      "split": "eval",
+      "region": "full"
+     },
+     {
+      "track": "M",
+      "split": "eval",
+      "region": "full"
+     },
+     {
+      "track": "B",
+      "split": "eval",
+      "region": "holdout"
+     },
+     {
+      "track": "TU",
+      "split": "eval",
+      "region": "holdout"
+     },
+     {
+      "track": "TM",
+      "split": "eval",
+      "region": "holdout",
+      "by_dataset": true
+     }
+    ],
+    "win_margin": 0.01
+   },
+   "join": {
+    "track": "HM",
+    "split": "dev",
+    "before": "f2_s0",
+    "after": "f7_s0",
+    "max_u": 4,
+    "bins_per_window": 4
+   },
+   "paper": {
+    "names": {
+     "f2_avg": "ICAD",
+     "f2_s0": "ICAD-1",
+     "f8_avg": "ICAD-J",
+     "f8_s0": "ICAD-J-1",
+     "f3_avg": "ICAD-F",
+     "f3_s0": "ICAD-F-1",
+     "f2_dist_half": "ICAD-D",
+     "f2_dist_half_s4": "ICAD-D (second seed)",
+     "f3_dist_half": "ICAD-D-F",
+     "f4_avg": "ICAD-A",
+     "f4_s0": "ICAD-A-1",
+     "f5_s0": "Split, all resolutions",
+     "f7_s0": "Split",
+     "f9_s0": "ICAD-J-1 + cross-channel views",
+     "x1_s0": "ICAD-1 + cross-channel views",
+     "CHARM*": "CHARM",
+     "Syntropic*": "Syntropic",
+     "VERITY*": "VERITY",
+     "TimeRCD_MAFT*": "Time-RCD-MAFT",
+     "Time_RCD*": "Time-RCD",
+     "TSPulse (FT)*": "TSPulse-FT",
+     "TSPulse (ZS)*": "TSPulse",
+     "AxonAD*": "AxonAD",
+     "StreamVAE*": "StreamVAE",
+     "MMPAD*": "MMPAD",
+     "xLSTMAD*": "xLSTMAD",
+     "MOMENT (ZS)": "MOMENT",
+     "MOMENT (FT)": "MOMENT-FT",
+     "syntropic": "Syntropic",
+     "syntropic_cw": "Syntropic-C",
+     "time_rcd": "Time-RCD",
+     "time_rcd_cw": "Time-RCD-C",
+     "time_rcd_m": "Time-RCD-M",
+     "tspulse_zs": "TSPulse",
+     "axonad": "AxonAD",
+     "cnn": "CNN",
+     "lstmad": "LSTMAD",
+     "omnianomaly": "OmniAnomaly",
+     "pca": "PCA",
+     "sub_pca": "Sub-PCA",
+     "kshape": "KShapeAD",
+     "poly": "POLY",
+     "sr": "SR",
+     "var96": "MovVar",
+     "sqdiff": "SqDiff",
+     "random": "Random",
+     "const": "Constant"
+    }
+   },
+   "examples": {
+    "checkpoint": "cache/train/p9c/ckpt.pt",
+    "seed": 7,
+    "n": 48,
+    "show": {
+     "anomalous": 16,
+     "normal": 17
+    }
+   },
+   "training": {
+    "runs": {
+     "seed0": "p9c",
+     "seed1": "p9c_s1",
+     "seed2": "p9c_s2",
+     "intermittent": "p12a",
+     "distilled": "p16b",
+     "distilled_s4": "p16d",
+     "base_prior": "p1_base",
+     "margins_only": "p7a",
+     "large": "p15a"
+    }
+   },
+   "check": {
+    "skip": [
+     "join",
+     "examples"
+    ]
+   },
+   "headline": "VUS-PR",
+   "columns": [
+    "VUS-PR",
+    "AUC-PR",
+    "VUS-ROC",
+    "AUC-ROC",
+    "Standard-F1",
+    "PA-F1"
+   ],
+   "bootstrap": {
+    "n": 2000,
+    "seed": 0
+   },
+   "rank_min_coverage": 0.9,
+   "names": {
+    "detectors": {
+     "random": "Random score",
+     "const": "Constant score",
+     "syntropic_cw": "Syntropic (prefix statistics + Time-RCD, per channel, mean over channels; reads the train split)",
+     "time_rcd_cw": "Time-RCD (zero-shot, univariate checkpoint per channel, mean over channels)",
+     "pca_default": "PCA (wrapper defaults)",
+     "sqdiff": "Squared difference",
+     "var96": "Moving variance (96)",
+     "sr": "SR",
+     "poly": "POLY",
+     "kshape": "KShapeAD",
+     "sub_pca": "Sub-PCA",
+     "pca": "PCA",
+     "tspulse_zs": "TSPulse (zero-shot)",
+     "tspulse_zs_m": "TSPulse (zero-shot)",
+     "time_rcd": "Time-RCD (zero-shot)",
+     "syntropic": "Syntropic (prefix statistics + Time-RCD)",
+     "time_rcd_m": "Time-RCD (zero-shot, multivariate checkpoint)",
+     "p1_base": "Ours P1, prefix reference, 1 scale",
+     "p1_base_previous": "Ours P1, previous-window reference, 1 scale",
+     "p1_noref": "Ours P1, no reference, 1 scale",
+     "p1_base_ms": "Ours P1, prefix reference, 6 scales",
+     "p1_prev_ms": "Ours P1, previous-window reference, 6 scales",
+     "p1_noref_ms": "Ours P1, no reference, 6 scales",
+     "p1_rand1_ms": "Ours P1, 1 random reference, 6 scales",
+     "p1_rand4_ms": "Ours P1, 4 random references, 6 scales",
+     "p3a_ms": "Ours P3a, 3 context windows, 6 scales",
+     "p3b_ms": "Ours P3b, 3 context windows, wider prior, 6 scales",
+     "p3b_noref_ms": "Ours P3b, no reference, wider prior, 6 scales",
+     "p6c_s1_ms": "Ours P6c, training seed 1, 4 random references, 6 scales",
+     "p7a_s1_ms": "Ours P7a, training seed 1, 4 random references, 6 scales",
+     "p8b_ms": "Ours P8b, P7a prior, 60-minute training, 4 random references, 6 scales",
+     "p9a_ms": "Ours P9a, P7a prior and piecewise-constant levels, 4 random references, 6 scales",
+     "p9b_ms": "Ours P9b, P7a prior and intermittent activity, 4 random references, 6 scales",
+     "p9c_ms": "Ours P9c, P7a prior and frequent outliers, 4 random references, 6 scales",
+     "p10b_ms": "Ours P10b, P7a prior, 14M-parameter model, learning rate 3e-4, 4 random references, 6 scales",
+     "p10a_ms": "Ours P10a, P7a prior, 14M-parameter model, learning rate 1e-3 (did not train), 4 random references, 6 scales",
+     "p11a_ms": "Ours P11a, P7a prior and fast intermittent activity, 4 random references, 6 scales",
+     "p12a_ms": "Ours P12a, candidate prior (margins, outliers, fast intermittent activity), one reference window, 4 random draws, 6 scales",
+     "p12b_ms": "Ours P12b, candidate prior, three reference windows read jointly, 4 random draws, 6 scales",
+     "p9c_s1_ms": "Ours P9c, training seed 1, 4 random references, 6 scales",
+     "p9c_s2_ms": "Ours P9c, training seed 2, 4 random references, 6 scales",
+     "p9c_r16": "Ours P9c, 16 random references, 6 scales",
+     "p9c_s1_r16": "Ours P9c, training seed 1, 16 random references, 6 scales",
+     "p9c_s2_r16": "Ours P9c, training seed 2, 16 random references, 6 scales",
+     "p14a_ms": "Ours P14a, margins 1-32 and frequent outliers, 4 random references, 6 scales",
+     "p14b_ms": "Ours P14b, margins 1-128 and outliers in 30% of series, 4 random references, 6 scales",
+     "p14c_ms": "Ours P14c, P14a prior with the 14M model, 4 random references, 6 scales",
+     "p9c_x_ms": "Ours P9c, extremum-preserving pooling, 4 random references, 6 scales",
+     "p9c_b_ms": "Ours P9c, mean and extremum-preserving pooling, 4 random references, 6 scales",
+     "p9c_min4": "Ours P9c, 4 random references combined by minimum, 6 scales",
+     "p9c_min16": "Ours P9c, 16 random references combined by minimum, 6 scales",
+     "p9c_min32": "Ours P9c, 32 random references combined by minimum, 6 scales",
+     "p9c_min16_b": "Ours P9c, 16 references by minimum, mean and extremum pooling, 6 scales",
+     "p9c_q10_b": "Ours P9c, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+     "p9c_q25_b": "Ours P9c, 25th percentile over 16 references, mean and extremum pooling, 6 scales",
+     "p9c_s1_min16_b": "Ours P9c seed 1, 16 references by minimum, mean and extremum pooling, 6 scales",
+     "p9c_s2_min16_b": "Ours P9c seed 2, 16 references by minimum, mean and extremum pooling, 6 scales",
+     "p9c_s1_q10_b": "Ours P9c seed 1, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+     "p9c_s2_q10_b": "Ours P9c seed 2, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+     "p9c_tr_min": "Ours P9c, 16 prefix references by minimum (random fallback: minimum), both poolings",
+     "p9c_tr_min_q25": "Ours P9c, 16 prefix references by minimum (random fallback: 25th percentile), both poolings",
+     "p9c_tr_min_mean": "Ours P9c, 16 prefix references by minimum (random fallback: mean), both poolings",
+     "p12a_tr": "Ours P12a (with intermittent activity), prefix references by minimum, fallback 25th percentile, both poolings",
+     "p9c_s1_tr": "Ours P9c seed 1, prefix references by minimum, fallback 25th percentile, both poolings",
+     "p9c_s2_tr": "Ours P9c seed 2, prefix references by minimum, fallback 25th percentile, both poolings",
+     "p14c_tr": "Ours P14c (14M), prefix references by minimum, fallback 25th percentile, both poolings",
+     "avg_seeds": "Ours, mean of three training seeds (P9c prior), best inference",
+     "avg_priors": "Ours, mean of three P9c seeds and the P12a model, best inference",
+     "p9c_tr_d3": "Ours P9c, best inference, two-valued channels not scored",
+     "p9c_s1_tr_d3": "Ours P9c seed 1, best inference, two-valued channels not scored",
+     "p9c_s2_tr_d3": "Ours P9c seed 2, best inference, two-valued channels not scored",
+     "p12a_tr_d3": "Ours P12a, best inference, two-valued channels not scored",
+     "avg_priors_d3": "Ours, mean of three P9c seeds and the P12a model, two-valued channels not scored",
+     "f_s0": "Ours, single model (seed 0), frozen inference",
+     "f_s0_near": "Ours, single model (seed 0), frozen inference with nearest prefix windows as references",
+     "f_s1": "Ours, single model (seed 1), frozen inference",
+     "f_s2": "Ours, single model (seed 2), frozen inference",
+     "f_gate": "Ours, intermittent-activity prior, frozen inference",
+     "f_avg": "Ours, mean of four models, frozen inference",
+     "f_big": "Ours, one 14M model on the mixture prior, frozen inference",
+     "f2_s0": "Ours, single model (seed 0), frozen inference + prefix calibration + RMS over channels",
+     "f2_avg": "Ours, mean of four models, frozen inference + prefix calibration + RMS over channels",
+     "ab_nocal": "Ablation of the frozen single model: no prefix calibration",
+     "ab_mean_ch": "Ablation of the frozen single model: mean over channels instead of RMS",
+     "ab_noprefix": "Ablation of the frozen single model: no training prefix: 16 random windows of the series as references (25th percentile), no calibration",
+     "ab_pool_mean": "Ablation of the frozen single model: mean pooling only",
+     "ab_scale1": "Ablation of the frozen single model: native resolution only",
+     "ab_scales8": "Ablation of the frozen single model: resolutions 1 to 8",
+     "ab_ref1": "Ablation of the frozen single model: 1 prefix reference",
+     "ab_ref4": "Ablation of the frozen single model: 4 prefix references",
+     "ab_refmean": "Ablation of the frozen single model: references combined by mean instead of minimum",
+     "ab_notrust": "Ablation of the frozen single model: prefix not trusted",
+     "ab_d0": "Ablation of the frozen single model: two-valued channels scored",
+     "ab_prior_base": "Ablation of the frozen single model: base prior (no label margins, no frequent outliers)",
+     "ab_prior_margins": "Ablation of the frozen single model: prior with label margins, without frequent outliers",
+     "ab_big": "Ablation of the frozen single model: 14M-parameter model on the mixture prior",
+     "ab_avg2": "Ablation of the frozen single model: mean of two models (seeds 0, 1)",
+     "ab_avg3": "Ablation of the frozen single model: mean of three models (seeds 0, 1, 2)",
+     "f3_s0": "Post-evaluation variant: single model (seed 0), channels with fewer than 32 distinct values left out",
+     "f3_avg": "Post-evaluation variant: mean of four models, channels with fewer than 32 distinct values left out",
+     "f2_s1": "Ours, single model (seed 1), frozen inference + prefix calibration + RMS over channels",
+     "f2_dist": "Ours, one model distilled from the four (teachers only), frozen inference settings",
+     "f2_dist_half": "Ours, one model distilled from the four (half teachers, half labels), frozen inference settings",
+     "f2_seed3": "Ours, single model (seed 3, intermittent-activity prior; control for the distilled model)",
+     "f2_dist_half_s4": "Ours, one model distilled from the four (half teachers, half labels), student seed 4",
+     "axonad": "AxonAD (trained per series on the prefix, TSB-AD hyperparameters)",
+     "cnn": "CNN (trained per series on the prefix, TSB-AD hyperparameters)",
+     "lstmad": "LSTMAD (trained per series on the prefix, TSB-AD hyperparameters)",
+     "omnianomaly": "OmniAnomaly (trained per series on the prefix, TSB-AD hyperparameters)",
+     "f3_dist_half": "Post-evaluation variant: one model distilled from the four, channels with fewer than 32 distinct values left out",
+     "f4_avg": "Post-hoc variant: mean of four models + operating-point alignment",
+     "f4_s0": "Post-hoc variant: single model (seed 0) + operating-point alignment",
+     "f4_dist_half": "Post-hoc variant: one model distilled from the four + operating-point alignment",
+     "f4_dist_half_s4": "Post-hoc variant: one model distilled from the four (student seed 4) + operating-point alignment",
+     "g2_a": "P17a: prior with operating-point gaps, frozen inference",
+     "g4_a": "P17a + alignment",
+     "g2_b": "P17b: gaps in the prior + self-scaled query view, frozen inference",
+     "g4_b": "P17b + alignment",
+     "g2_c": "P17c: self-scaled query view only, frozen inference",
+     "g4_c": "P17c + alignment",
+     "f5_s0": "Single model, no query window across the prefix boundary",
+     "f7_s0": "Single model, prefix and later data scored apart",
+     "f8_s0": "Post-hoc variant: single model, prefix and later data scored apart + alignment",
+     "f8_avg": "Post-hoc variant: mean of four models, prefix and later data scored apart + alignment",
+     "f9_s0": "Single model, prefix and later data scored apart + alignment + cross-channel views",
+     "f7x_s0": "Single model, prefix and later data scored apart + cross-channel views",
+     "g5_a": "P17a, no query window across the prefix boundary",
+     "g5_b": "P17b, no query window across the prefix boundary",
+     "g5_c": "P17c, no query window across the prefix boundary",
+     "g6_b": "P17b + alignment, no query window across the prefix boundary",
+     "x0_s0": "Single model + cross-channel residual views (ridge 0.01)",
+     "x1_s0": "Single model + cross-channel residual views (ridge 0.1)",
+     "x2_s0": "Single model + cross-channel residual views (ridge 1.0)",
+     "al3_s0": "Single model + alignment (gate 3 sd, offset)",
+     "al3g_s0": "Single model + alignment (gate 3 sd, offset and spread)",
+     "al8_s0": "Single model + alignment (gate 8 sd, offset)",
+     "f3_dist_half_s4": "Post-evaluation variant: one model distilled from the four (student seed 4), channels with fewer than 32 distinct values left out",
+     "f2_s2": "Ours, single model (seed 2), frozen inference + prefix calibration + RMS over channels",
+     "f2_gate": "Ours, single model (intermittent-activity prior), frozen inference + prefix calibration + RMS over channels",
+     "p7a_ms": "Ours P7a, label margins always and up to 128, 4 random references, 6 scales",
+     "p7b_ms": "Ours P7b, label margins always, 4 to 64, 4 random references, 6 scales",
+     "p7c_ms": "Ours P7c, label margins always and up to 32, frequent outliers, 4 random references, 6 scales",
+     "p6a_ms": "Ours P6a, label margins always, 4 random references, 6 scales",
+     "p6b_ms": "Ours P6b, label margins up to 32, 4 random references, 6 scales",
+     "p6c_ms": "Ours P6c, label margins always and up to 32, 4 random references, 6 scales",
+     "p5a_ms": "Ours P5a, label margins, 4 random references, 6 scales",
+     "p5b_ms": "Ours P5b, persistent changes, 4 random references, 6 scales",
+     "p5c_ms": "Ours P5c, label margins and persistent changes, 4 random references, 6 scales",
+     "p4_syn_ms": "Ours P4, synthetic only, 4 random references, 6 scales",
+     "p4_mix_ms": "Ours P4, half real corpus, 4 random references, 6 scales",
+     "p4_real_ms": "Ours P4, real corpus only, 4 random references, 6 scales",
+     "p2_long_ms": "Ours P2, prefix reference, 6 scales",
+     "p2_long_prev_ms": "Ours P2, previous-window reference, 6 scales",
+     "p2_long_noref_ms": "Ours P2, no reference, 6 scales"
+    }
+   }
+  },
+  "metrics": {
+   "vus": {
+    "version": "opt",
+    "thre": 250
+   },
+   "include": [
+    "VUS-PR",
+    "AUC-PR",
+    "VUS-ROC",
+    "AUC-ROC",
+    "Standard-F1",
+    "PA-F1",
+    "Event-based-F1"
+   ]
+  }
+ },
+ "results": {
+  "track": "U",
+  "headline": "VUS-PR",
+  "unit": "fraction",
+  "eval_counts": {
+   "NAB": 23,
+   "WSD": 20,
+   "MSL": 7,
+   "Stock": 8,
+   "Daphnet": 1,
+   "MITDB": 7,
+   "SMD": 33,
+   "LTDB": 8,
+   "MGAB": 8,
+   "SED": 2,
+   "SVDB": 18,
+   "TAO": 2,
+   "IOPS": 15,
+   "NEK": 8,
+   "CATSv2": 1,
+   "TODS": 13,
+   "Power": 1,
+   "UCR": 70,
+   "SMAP": 17,
+   "SWaT": 1,
+   "YAHOO": 30,
+   "Exathlon": 30,
+   "OPPORTUNITY": 27
+  },
+  "n_eval": 350,
+  "rows": {
+   "syntropic": {
+    "estimate": 0.6729656333874846,
+    "n_eval_covered": 346,
+    "tuning": 0.6527581944578421,
+    "spare": 0.6827003065971601,
+    "datasets": {
+     "NAB": {
+      "mean": 0.6000968151218713,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.6095784339346391,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.718004831324117,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.5629766761508859,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.11108978039642449,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.8966972175552286,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.4488672402601725,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.13100560010676174,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.9421441184334604,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.4490393749502969,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.5738021804770824,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.3515918809863045,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.8935799406053778,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9630611322017463,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.4000233061569536,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.926028179523186,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.9079352236522983,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.9979667420018756,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.9383986620137815,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": 0.669
+   },
+   "time_rcd": {
+    "estimate": 0.5098890021759807,
+    "n_eval_covered": 346,
+    "tuning": 0.4812060996283916,
+    "spare": 0.569873621457307,
+    "datasets": {
+     "NAB": {
+      "mean": 0.39468529157558263,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.24608983107414292,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.08878376683824088,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.5405999401946714,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.012688637558783262,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.476146996509614,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.26817086680841684,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.024964504436064308,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.48428353497049964,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.19317007399452418,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.5557488303170363,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.25628452980358757,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.3716267390372764,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9699407878146649,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.2698819787309562,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.8919806135440536,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.8990560878858059,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.947253727179582,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.9222464689356196,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": 0.522
+   },
+   "p1_rand4_ms": {
+    "estimate": 0.5485236655957337,
+    "n_eval_covered": 346,
+    "tuning": 0.542903719067739,
+    "spare": 0.5806236344104343,
+    "datasets": {
+     "NAB": {
+      "mean": 0.35915583665498485,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.4239673279969265,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.474333445413952,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.4889086286838965,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.014256632874330731,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.7404215908697054,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.5470911181977394,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.04047316398941336,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.9693433799383697,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.43850150058877024,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.26738498585793397,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.14546842295887547,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.40050754294588714,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.8901979015966244,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.3514071768336254,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9239058448538696,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.8004026253055326,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.927544956279476,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.6338873637080538,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "p7a_ms": {
+    "estimate": 0.6136157693614547,
+    "n_eval_covered": 346,
+    "tuning": 0.6457706784799182,
+    "spare": 0.59991448009003,
+    "datasets": {
+     "NAB": {
+      "mean": 0.5946938543813892,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.48752948010269304,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.9435986754777795,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.5022524132221324,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.03617339606074221,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9272445931062492,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.5626997759873782,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.021670501750897096,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.9410538667843998,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.4376679616067415,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.2926380323511552,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.1742302409125094,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.7362275257417343,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9053818087596275,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.436196493373409,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9682534517055086,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.7585165544137639,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.8877689724966638,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.5826213660053395,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "p9c_ms": {
+    "estimate": 0.6279575146948122,
+    "n_eval_covered": 346,
+    "tuning": 0.6261696201917957,
+    "spare": 0.6699508169331528,
+    "datasets": {
+     "NAB": {
+      "mean": 0.4815962476252844,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.471881463243039,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.9122316641047827,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.6105209043026509,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.028065743682391786,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9237680028742817,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.5652658570243406,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.04195130100426849,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.9387687809039149,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.4322864885113379,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.8099023958839077,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.1637945221429883,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.88816324421155,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9443890739373351,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.4455227850702033,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.974259043886547,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.9009388722314703,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.8876433907605337,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.5713473774667818,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "p9c_b_ms": {
+    "estimate": 0.654624576388208,
+    "n_eval_covered": 346,
+    "tuning": 0.6419924205622561,
+    "spare": 0.6973273458765489,
+    "datasets": {
+     "NAB": {
+      "mean": 0.4372032958468178,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.5984214997109121,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.7395090111575213,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.640415881398864,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.03102847570863874,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9227307373375864,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.5996953683726842,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.02389855777836217,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.9554167268600293,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.4221942923213109,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.8925837883180222,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.18810133873517948,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.8833393220030401,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.963575123474709,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.43709562003765107,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9691092697589473,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.914426630441433,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.9063279874330539,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.8561349389587769,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "p9c_min16_b": {
+    "estimate": 0.6408537220895043,
+    "n_eval_covered": 346,
+    "tuning": 0.6569846508654402,
+    "spare": 0.7172307943933365,
+    "datasets": {
+     "NAB": {
+      "mean": 0.4970653752122864,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.598035486362303,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.9189117187432319,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.670447901076213,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.049229033352734174,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.929618586498588,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.47852091889348514,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.03529331830545373,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.8882625218665786,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.43739124068063523,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.9337309493472856,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.2408088159239106,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.8811856499483974,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9597014072898152,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.4867138648988793,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9674516693187458,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.921504002906719,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.8221466748385593,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.5160275740341593,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "p9c_q25_b": {
+    "estimate": 0.6574911944611376,
+    "n_eval_covered": 346,
+    "tuning": 0.6531919618500518,
+    "spare": 0.6998390463078966,
+    "datasets": {
+     "NAB": {
+      "mean": 0.4679279619472484,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.6014676010830825,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.8375802557697537,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.6547353936442113,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.03201705241902852,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9288029198678613,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.5683503998316625,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.031136708481854125,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.9385861939277113,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.43192732709601456,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.919085451482432,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.1991335427882136,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.9270572719116974,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.967322691352491,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.4454404218215178,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9691092697589473,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.9122478487092379,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.9009714786575678,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.7928830441045289,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "p9c_tr_min_q25": {
+    "estimate": 0.6656292323951605,
+    "n_eval_covered": 346,
+    "tuning": 0.6550551151460419,
+    "spare": 0.714083632982599,
+    "datasets": {
+     "NAB": {
+      "mean": 0.46926147301469545,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.619200765769851,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.8408485946356155,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.6547353936442113,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.03584616406734541,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9298501099971924,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.5683503998316625,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.030841802845324864,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.9422122030827241,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.4202739648849258,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.919085451482432,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.18435574033892438,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.9270572719116974,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9667819966920128,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.4796403741070275,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9535358984031039,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.9122478487092379,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.9226548825238715,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.7928830441045289,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "p9c_s1_tr": {
+    "estimate": 0.6544176293118781,
+    "n_eval_covered": 346,
+    "tuning": 0.6385539493947655,
+    "spare": 0.7058579831028695,
+    "datasets": {
+     "NAB": {
+      "mean": 0.5816420245189424,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.6210378073668512,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.7346810157948047,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.6366549042208365,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.034442354263563964,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9214151466904752,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.5607658350917186,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.020245245334955194,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.9391842834381899,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.4777516233378716,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.8816986880302228,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.18014201959708065,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.8021562232366428,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9402886085120357,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.4604665761898536,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9360117739146936,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.9080278927140139,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.8913804195615301,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.7180203226160216,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "p9c_s2_tr": {
+    "estimate": 0.6779261610811312,
+    "n_eval_covered": 346,
+    "tuning": 0.6693724351339997,
+    "spare": 0.7134032340341974,
+    "datasets": {
+     "NAB": {
+      "mean": 0.5711009955871419,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.621612046503105,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.9156596333785352,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.6428944848612053,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.03266368173513219,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9206488500668106,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.5713397173169592,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.024448669076614006,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.9315049480668277,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.39594260911911766,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.8896880694877588,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.18730062609142137,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.8699113393554301,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9677666832043015,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.47184023910340933,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9368060042781248,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.915709952109571,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.9334000788415187,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.9081040722904791,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "p12a_tr": {
+    "estimate": 0.6609856323005733,
+    "n_eval_covered": 346,
+    "tuning": 0.6522014945189482,
+    "spare": 0.7087663401073517,
+    "datasets": {
+     "NAB": {
+      "mean": 0.4211419780198923,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.6279769754935984,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.6567440763288845,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.6718652235401833,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.04476082869327245,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9208602201657674,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.44722210385089567,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.021648895184190692,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.42542504116654783,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.39907519905447836,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.9706562214224117,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.28558844779751746,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.6415950113806208,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9352506005911055,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.49662808865916924,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9234484437541871,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.8853820130652902,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.9070797515927405,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.9719855176624714,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "p14c_tr": {
+    "estimate": 0.6613235606240365,
+    "n_eval_covered": 346,
+    "tuning": 0.624295136011069,
+    "spare": 0.7247309046709112,
+    "datasets": {
+     "NAB": {
+      "mean": 0.41377482232591045,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.6275278474796657,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.2273618191608645,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.6686207980565844,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.04011738426206689,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9130995362822618,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.7252185872234375,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.04499826154323899,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.9914699058320345,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.5076969859668231,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.901111337054495,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.15803435625719953,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.8154429742828135,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9747820548109797,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.49666778292947383,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9590364331674632,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.9193119693552365,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.9508917334371296,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.7988453511276284,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "avg_seeds": {
+    "estimate": 0.6710975534411018,
+    "n_eval_covered": 346,
+    "tuning": 0.6594105156361919,
+    "spare": 0.7195352495332475,
+    "datasets": {
+     "NAB": {
+      "mean": 0.5320340856236393,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.6225144003596117,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.9157336532679097,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.644847776666633,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.03363905556270501,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9233065608168021,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.5803888180003306,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.027072300664891934,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.9418083650321252,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.46208424892788,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.8935589467664142,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.18122904464890927,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.8832112145977308,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9622723175837323,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.47456597488439034,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9397450951188897,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.9263477383913956,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.9194767954445997,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.7973165699722387,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "avg_priors": {
+    "estimate": 0.6837307617465245,
+    "n_eval_covered": 346,
+    "tuning": 0.6833757586139577,
+    "spare": 0.7287026886422536,
+    "datasets": {
+     "NAB": {
+      "mean": 0.5270054363082017,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.6363892826632415,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.8795549612548781,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.6526727728749476,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.03649246512797777,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9230600646805325,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.5571027635487676,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.02788329006024741,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.9435138651896775,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.471546293842129,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.9232188687831054,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.22409768268804642,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.8907391058082251,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.961154308772596,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.4885893651133348,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9397450951188897,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.930472676357717,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.9233008261866636,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.8871680753968373,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "f_s0": {
+    "estimate": 0.6748570524907428,
+    "n_eval_covered": 346,
+    "tuning": 0.6574486013963027,
+    "spare": 0.7237330328363751,
+    "datasets": {
+     "NAB": {
+      "mean": 0.46973018311615916,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.6278675560400058,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.8408485946356155,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.6547353936442113,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.03590060934385152,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9298501099971924,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.5683503998316625,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.03196898724069061,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.9422122030827241,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.43770938985366054,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.919085451482432,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.1844021782984854,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.9270572719116974,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9667819966920128,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.5047007212632707,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9535358984031039,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.9122478487092379,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.9536732993061579,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.7928830441045289,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "f_avg": {
+    "estimate": 0.6924345691263589,
+    "n_eval_covered": 346,
+    "tuning": 0.6854119552876711,
+    "spare": 0.7377979041459052,
+    "datasets": {
+     "NAB": {
+      "mean": 0.5275243486797239,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.6430271033156815,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.8795549612548781,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.6526727728749476,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.03650961964505664,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9230600646805325,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.5571027635487676,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.02911021423363872,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.9435138651896775,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.4864217857309312,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.9232188687831054,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.22416884876929183,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.8907391058082251,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.961154308772596,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.5130767936765829,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9397450951188897,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.930472676357717,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.9524322973925896,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.8871680753968373,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "f_big": {
+    "estimate": 0.6785412897837481,
+    "n_eval_covered": 346,
+    "tuning": 0.640667453853788,
+    "spare": 0.7297646379550214,
+    "datasets": {
+     "NAB": {
+      "mean": 0.3897764760030397,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.6304227502979466,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.6740732130328768,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.6935928703397753,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.04286390723236527,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9163374041890557,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.49332684884366784,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.020540305772144413,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.8133316468600256,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.45096501111734133,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.9709432651681456,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.21665114000755642,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.6580615426508228,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.97228020251177,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.5526853118770126,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9396877974267445,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.8896806092876922,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.9219986718871298,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.9789530744583741,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "f2_s0": {
+    "estimate": 0.6741382254069548,
+    "n_eval_covered": 346,
+    "tuning": 0.657458918504554,
+    "spare": 0.7212605058526782,
+    "datasets": {
+     "NAB": {
+      "mean": 0.46973018311615916,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.6266528264625922,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.8408485946356155,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.6547353936442113,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.030815227091756513,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9269403450884571,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.5683501892222208,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.03318121127061305,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.9353778089408469,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.4506232350893338,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.919085451482432,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.18456787565100838,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.9270572719116974,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9667819966920128,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.4977101555221694,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9535358984031039,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.9122478487092379,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.9591925641920772,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.7928830441045289,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "f2_avg": {
+    "estimate": 0.6907538196081678,
+    "n_eval_covered": 346,
+    "tuning": 0.6852814368075036,
+    "spare": 0.7350312577566133,
+    "datasets": {
+     "NAB": {
+      "mean": 0.5275243407253292,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.642742733025365,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.8795549612548781,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.6526727728749476,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.03359124374525216,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9221135570538518,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.5571029207860785,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.026646839211160053,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.9432036938826305,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.4825454639622623,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.9232188687831054,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.224287480945176,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.8907391058082251,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.961154308772596,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.5046465222898817,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9397450951188897,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.930472676357717,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.957573998379412,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.8871680753968373,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "f2_s1": {
+    "estimate": 0.662831536068559,
+    "n_eval_covered": 346,
+    "tuning": 0.6408914626508452,
+    "spare": 0.7131865811634369,
+    "datasets": {
+     "NAB": {
+      "mean": 0.5820548390273225,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.6268795108293115,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.7346810157948047,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.6366549042208365,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.03023962523602775,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9226837198181874,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.5607657899600574,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.02176295925602702,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.9196902335860063,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.4976344554909785,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.8816986880302228,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.17849331650385714,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.8021562232366428,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9402886085120357,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.4799186274189081,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9360117739146936,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.9080278927140139,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.9281964814230506,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.7180203226160216,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "f2_s2": {
+    "estimate": 0.6884189536104807,
+    "n_eval_covered": 346,
+    "tuning": 0.673656035252374,
+    "spare": 0.7242718363832141,
+    "datasets": {
+     "NAB": {
+      "mean": 0.5718337787159129,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.6307587519066239,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.9156596333785352,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.6428944848612053,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.033224645188509844,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9215447038160022,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.5713397173169592,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.029790490706256157,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.9252650247325978,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.4255230430371999,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.8896880694877588,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.18624085341574118,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.8699113393554301,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9677666832043015,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.5004149999194178,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9368060042781248,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.915709952109571,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.9617397112863946,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.9081040722904791,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "f2_gate": {
+    "estimate": 0.6664063916151158,
+    "n_eval_covered": 346,
+    "tuning": 0.6514058285493886,
+    "spare": 0.7134623157779743,
+    "datasets": {
+     "NAB": {
+      "mean": 0.4211797029126204,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.6236343382663583,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.6567495661285959,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.6718652235401833,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.037559201843253634,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.920869184577454,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.4472219716672834,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.02347547602793321,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.2552013860012556,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.407169484835537,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.9706562214224117,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.3001903203867227,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.6415950113806208,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9352506005911055,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.513667347330725,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9234484437541871,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.8853820130652902,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.9330799952511983,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.9719855176624714,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "f2_seed3": {
+    "estimate": 0.6637067521114157,
+    "n_eval_covered": 346,
+    "tuning": 0.6343278492953154,
+    "spare": 0.7140960912081237,
+    "datasets": {
+     "NAB": {
+      "mean": 0.4485653076620496,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.6208896123119818,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.5448052508997909,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.6852975871000867,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.04158026067438821,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.913607045830674,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.4966941218789692,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.01654260018769091,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.6260580251524781,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.44729239572511004,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.9846803836148467,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.24075252422757026,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.26686332368943655,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9308546445330215,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.5221738862557591,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9345143366848412,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.8813992937925345,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.9574512743400865,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.9756021764203167,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "f2_dist": {
+    "estimate": 0.6872494298470411,
+    "n_eval_covered": 346,
+    "tuning": 0.66947002594836,
+    "spare": 0.7281620559974991,
+    "datasets": {
+     "NAB": {
+      "mean": 0.5214243000198275,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.6408820680023151,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.7741213438307303,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.657863261691866,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.03334330283294349,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.923467209223648,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.5566152839800067,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.020972426105195455,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.944473735376687,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.46342813282997986,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.9169214585358649,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.21679696755594757,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.8994295297621717,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9650294606584369,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.4933619064015759,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9485102328368447,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.9241383490743852,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.958829647268856,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.9170854239235666,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "f2_dist_half": {
+    "estimate": 0.693698231669577,
+    "n_eval_covered": 346,
+    "tuning": 0.6660056972168483,
+    "spare": 0.7375597937789262,
+    "datasets": {
+     "NAB": {
+      "mean": 0.543511150271794,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.6380890161511406,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.5706476466158243,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.6729390597098819,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.03220689123058916,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9222950231786242,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.4918964237446082,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.0230875748776167,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.957146110586332,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.46131228474103425,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.963016755303166,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.22241225863294406,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.9139511216533529,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9634359058086996,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.5279511723676551,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9617529376519236,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.9208687432038959,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.9414427149623066,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.966882116509886,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   },
+   "f2_dist_half_s4": {
+    "estimate": 0.6851757377012501,
+    "n_eval_covered": 346,
+    "tuning": 0.6859213203068504,
+    "spare": 0.7313333665100008,
+    "datasets": {
+     "NAB": {
+      "mean": 0.5221453649360085,
+      "n": 5,
+      "from": "tuning"
+     },
+     "WSD": {
+      "mean": 0.6370548592267018,
+      "n": 86,
+      "from": "spare"
+     },
+     "MSL": {
+      "mean": 0.5764274515116137,
+      "n": 2,
+      "from": "tuning"
+     },
+     "Stock": {
+      "mean": 0.6668660407196189,
+      "n": 10,
+      "from": "spare"
+     },
+     "MITDB": {
+      "mean": 0.039357592422658884,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SMD": {
+      "mean": 0.9204162214737813,
+      "n": 5,
+      "from": "tuning"
+     },
+     "LTDB": {
+      "mean": 0.5457102552098643,
+      "n": 1,
+      "from": "tuning"
+     },
+     "MGAB": {
+      "mean": 0.019774792656491985,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SED": {
+      "mean": 0.9549680423176633,
+      "n": 1,
+      "from": "tuning"
+     },
+     "SVDB": {
+      "mean": 0.5011553518866491,
+      "n": 2,
+      "from": "tuning"
+     },
+     "TAO": {
+      "mean": 0.9695505992791339,
+      "n": 1,
+      "from": "tuning"
+     },
+     "IOPS": {
+      "mean": 0.23799110373734977,
+      "n": 2,
+      "from": "tuning"
+     },
+     "NEK": {
+      "mean": 0.7530933967986978,
+      "n": 1,
+      "from": "tuning"
+     },
+     "TODS": {
+      "mean": 0.9568136017441844,
+      "n": 2,
+      "from": "tuning"
+     },
+     "UCR": {
+      "mean": 0.5128022336220203,
+      "n": 152,
+      "from": "spare"
+     },
+     "SMAP": {
+      "mean": 0.9510388078545102,
+      "n": 2,
+      "from": "tuning"
+     },
+     "YAHOO": {
+      "mean": 0.9186965677744678,
+      "n": 224,
+      "from": "spare"
+     },
+     "Exathlon": {
+      "mean": 0.9094192849715617,
+      "n": 2,
+      "from": "tuning"
+     },
+     "OPPORTUNITY": {
+      "mean": 0.9617410926659755,
+      "n": 2,
+      "from": "tuning"
+     }
+    },
+    "published_eval": null
+   }
+  },
+  "skipped": [],
+  "names": {
+   "random": "Random score",
+   "const": "Constant score",
+   "syntropic_cw": "Syntropic (prefix statistics + Time-RCD, per channel, mean over channels; reads the train split)",
+   "time_rcd_cw": "Time-RCD (zero-shot, univariate checkpoint per channel, mean over channels)",
+   "pca_default": "PCA (wrapper defaults)",
+   "sqdiff": "Squared difference",
+   "var96": "Moving variance (96)",
+   "sr": "SR",
+   "poly": "POLY",
+   "kshape": "KShapeAD",
+   "sub_pca": "Sub-PCA",
+   "pca": "PCA",
+   "tspulse_zs": "TSPulse (zero-shot)",
+   "tspulse_zs_m": "TSPulse (zero-shot)",
+   "time_rcd": "Time-RCD (zero-shot)",
+   "syntropic": "Syntropic (prefix statistics + Time-RCD)",
+   "time_rcd_m": "Time-RCD (zero-shot, multivariate checkpoint)",
+   "p1_base": "Ours P1, prefix reference, 1 scale",
+   "p1_base_previous": "Ours P1, previous-window reference, 1 scale",
+   "p1_noref": "Ours P1, no reference, 1 scale",
+   "p1_base_ms": "Ours P1, prefix reference, 6 scales",
+   "p1_prev_ms": "Ours P1, previous-window reference, 6 scales",
+   "p1_noref_ms": "Ours P1, no reference, 6 scales",
+   "p1_rand1_ms": "Ours P1, 1 random reference, 6 scales",
+   "p1_rand4_ms": "Ours P1, 4 random references, 6 scales",
+   "p3a_ms": "Ours P3a, 3 context windows, 6 scales",
+   "p3b_ms": "Ours P3b, 3 context windows, wider prior, 6 scales",
+   "p3b_noref_ms": "Ours P3b, no reference, wider prior, 6 scales",
+   "p6c_s1_ms": "Ours P6c, training seed 1, 4 random references, 6 scales",
+   "p7a_s1_ms": "Ours P7a, training seed 1, 4 random references, 6 scales",
+   "p8b_ms": "Ours P8b, P7a prior, 60-minute training, 4 random references, 6 scales",
+   "p9a_ms": "Ours P9a, P7a prior and piecewise-constant levels, 4 random references, 6 scales",
+   "p9b_ms": "Ours P9b, P7a prior and intermittent activity, 4 random references, 6 scales",
+   "p9c_ms": "Ours P9c, P7a prior and frequent outliers, 4 random references, 6 scales",
+   "p10b_ms": "Ours P10b, P7a prior, 14M-parameter model, learning rate 3e-4, 4 random references, 6 scales",
+   "p10a_ms": "Ours P10a, P7a prior, 14M-parameter model, learning rate 1e-3 (did not train), 4 random references, 6 scales",
+   "p11a_ms": "Ours P11a, P7a prior and fast intermittent activity, 4 random references, 6 scales",
+   "p12a_ms": "Ours P12a, candidate prior (margins, outliers, fast intermittent activity), one reference window, 4 random draws, 6 scales",
+   "p12b_ms": "Ours P12b, candidate prior, three reference windows read jointly, 4 random draws, 6 scales",
+   "p9c_s1_ms": "Ours P9c, training seed 1, 4 random references, 6 scales",
+   "p9c_s2_ms": "Ours P9c, training seed 2, 4 random references, 6 scales",
+   "p9c_r16": "Ours P9c, 16 random references, 6 scales",
+   "p9c_s1_r16": "Ours P9c, training seed 1, 16 random references, 6 scales",
+   "p9c_s2_r16": "Ours P9c, training seed 2, 16 random references, 6 scales",
+   "p14a_ms": "Ours P14a, margins 1-32 and frequent outliers, 4 random references, 6 scales",
+   "p14b_ms": "Ours P14b, margins 1-128 and outliers in 30% of series, 4 random references, 6 scales",
+   "p14c_ms": "Ours P14c, P14a prior with the 14M model, 4 random references, 6 scales",
+   "p9c_x_ms": "Ours P9c, extremum-preserving pooling, 4 random references, 6 scales",
+   "p9c_b_ms": "Ours P9c, mean and extremum-preserving pooling, 4 random references, 6 scales",
+   "p9c_min4": "Ours P9c, 4 random references combined by minimum, 6 scales",
+   "p9c_min16": "Ours P9c, 16 random references combined by minimum, 6 scales",
+   "p9c_min32": "Ours P9c, 32 random references combined by minimum, 6 scales",
+   "p9c_min16_b": "Ours P9c, 16 references by minimum, mean and extremum pooling, 6 scales",
+   "p9c_q10_b": "Ours P9c, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+   "p9c_q25_b": "Ours P9c, 25th percentile over 16 references, mean and extremum pooling, 6 scales",
+   "p9c_s1_min16_b": "Ours P9c seed 1, 16 references by minimum, mean and extremum pooling, 6 scales",
+   "p9c_s2_min16_b": "Ours P9c seed 2, 16 references by minimum, mean and extremum pooling, 6 scales",
+   "p9c_s1_q10_b": "Ours P9c seed 1, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+   "p9c_s2_q10_b": "Ours P9c seed 2, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+   "p9c_tr_min": "Ours P9c, 16 prefix references by minimum (random fallback: minimum), both poolings",
+   "p9c_tr_min_q25": "Ours P9c, 16 prefix references by minimum (random fallback: 25th percentile), both poolings",
+   "p9c_tr_min_mean": "Ours P9c, 16 prefix references by minimum (random fallback: mean), both poolings",
+   "p12a_tr": "Ours P12a (with intermittent activity), prefix references by minimum, fallback 25th percentile, both poolings",
+   "p9c_s1_tr": "Ours P9c seed 1, prefix references by minimum, fallback 25th percentile, both poolings",
+   "p9c_s2_tr": "Ours P9c seed 2, prefix references by minimum, fallback 25th percentile, both poolings",
+   "p14c_tr": "Ours P14c (14M), prefix references by minimum, fallback 25th percentile, both poolings",
+   "avg_seeds": "Ours, mean of three training seeds (P9c prior), best inference",
+   "avg_priors": "Ours, mean of three P9c seeds and the P12a model, best inference",
+   "p9c_tr_d3": "Ours P9c, best inference, two-valued channels not scored",
+   "p9c_s1_tr_d3": "Ours P9c seed 1, best inference, two-valued channels not scored",
+   "p9c_s2_tr_d3": "Ours P9c seed 2, best inference, two-valued channels not scored",
+   "p12a_tr_d3": "Ours P12a, best inference, two-valued channels not scored",
+   "avg_priors_d3": "Ours, mean of three P9c seeds and the P12a model, two-valued channels not scored",
+   "f_s0": "Ours, single model (seed 0), frozen inference",
+   "f_s0_near": "Ours, single model (seed 0), frozen inference with nearest prefix windows as references",
+   "f_s1": "Ours, single model (seed 1), frozen inference",
+   "f_s2": "Ours, single model (seed 2), frozen inference",
+   "f_gate": "Ours, intermittent-activity prior, frozen inference",
+   "f_avg": "Ours, mean of four models, frozen inference",
+   "f_big": "Ours, one 14M model on the mixture prior, frozen inference",
+   "f2_s0": "Ours, single model (seed 0), frozen inference + prefix calibration + RMS over channels",
+   "f2_avg": "Ours, mean of four models, frozen inference + prefix calibration + RMS over channels",
+   "ab_nocal": "Ablation of the frozen single model: no prefix calibration",
+   "ab_mean_ch": "Ablation of the frozen single model: mean over channels instead of RMS",
+   "ab_noprefix": "Ablation of the frozen single model: no training prefix: 16 random windows of the series as references (25th percentile), no calibration",
+   "ab_pool_mean": "Ablation of the frozen single model: mean pooling only",
+   "ab_scale1": "Ablation of the frozen single model: native resolution only",
+   "ab_scales8": "Ablation of the frozen single model: resolutions 1 to 8",
+   "ab_ref1": "Ablation of the frozen single model: 1 prefix reference",
+   "ab_ref4": "Ablation of the frozen single model: 4 prefix references",
+   "ab_refmean": "Ablation of the frozen single model: references combined by mean instead of minimum",
+   "ab_notrust": "Ablation of the frozen single model: prefix not trusted",
+   "ab_d0": "Ablation of the frozen single model: two-valued channels scored",
+   "ab_prior_base": "Ablation of the frozen single model: base prior (no label margins, no frequent outliers)",
+   "ab_prior_margins": "Ablation of the frozen single model: prior with label margins, without frequent outliers",
+   "ab_big": "Ablation of the frozen single model: 14M-parameter model on the mixture prior",
+   "ab_avg2": "Ablation of the frozen single model: mean of two models (seeds 0, 1)",
+   "ab_avg3": "Ablation of the frozen single model: mean of three models (seeds 0, 1, 2)",
+   "f3_s0": "Post-evaluation variant: single model (seed 0), channels with fewer than 32 distinct values left out",
+   "f3_avg": "Post-evaluation variant: mean of four models, channels with fewer than 32 distinct values left out",
+   "f2_s1": "Ours, single model (seed 1), frozen inference + prefix calibration + RMS over channels",
+   "f2_dist": "Ours, one model distilled from the four (teachers only), frozen inference settings",
+   "f2_dist_half": "Ours, one model distilled from the four (half teachers, half labels), frozen inference settings",
+   "f2_seed3": "Ours, single model (seed 3, intermittent-activity prior; control for the distilled model)",
+   "f2_dist_half_s4": "Ours, one model distilled from the four (half teachers, half labels), student seed 4",
+   "axonad": "AxonAD (trained per series on the prefix, TSB-AD hyperparameters)",
+   "cnn": "CNN (trained per series on the prefix, TSB-AD hyperparameters)",
+   "lstmad": "LSTMAD (trained per series on the prefix, TSB-AD hyperparameters)",
+   "omnianomaly": "OmniAnomaly (trained per series on the prefix, TSB-AD hyperparameters)",
+   "f3_dist_half": "Post-evaluation variant: one model distilled from the four, channels with fewer than 32 distinct values left out",
+   "f4_avg": "Post-hoc variant: mean of four models + operating-point alignment",
+   "f4_s0": "Post-hoc variant: single model (seed 0) + operating-point alignment",
+   "f4_dist_half": "Post-hoc variant: one model distilled from the four + operating-point alignment",
+   "f4_dist_half_s4": "Post-hoc variant: one model distilled from the four (student seed 4) + operating-point alignment",
+   "g2_a": "P17a: prior with operating-point gaps, frozen inference",
+   "g4_a": "P17a + alignment",
+   "g2_b": "P17b: gaps in the prior + self-scaled query view, frozen inference",
+   "g4_b": "P17b + alignment",
+   "g2_c": "P17c: self-scaled query view only, frozen inference",
+   "g4_c": "P17c + alignment",
+   "f5_s0": "Single model, no query window across the prefix boundary",
+   "f7_s0": "Single model, prefix and later data scored apart",
+   "f8_s0": "Post-hoc variant: single model, prefix and later data scored apart + alignment",
+   "f8_avg": "Post-hoc variant: mean of four models, prefix and later data scored apart + alignment",
+   "f9_s0": "Single model, prefix and later data scored apart + alignment + cross-channel views",
+   "f7x_s0": "Single model, prefix and later data scored apart + cross-channel views",
+   "g5_a": "P17a, no query window across the prefix boundary",
+   "g5_b": "P17b, no query window across the prefix boundary",
+   "g5_c": "P17c, no query window across the prefix boundary",
+   "g6_b": "P17b + alignment, no query window across the prefix boundary",
+   "x0_s0": "Single model + cross-channel residual views (ridge 0.01)",
+   "x1_s0": "Single model + cross-channel residual views (ridge 0.1)",
+   "x2_s0": "Single model + cross-channel residual views (ridge 1.0)",
+   "al3_s0": "Single model + alignment (gate 3 sd, offset)",
+   "al3g_s0": "Single model + alignment (gate 3 sd, offset and spread)",
+   "al8_s0": "Single model + alignment (gate 8 sd, offset)",
+   "f3_dist_half_s4": "Post-evaluation variant: one model distilled from the four (student seed 4), channels with fewer than 32 distinct values left out",
+   "f2_s2": "Ours, single model (seed 2), frozen inference + prefix calibration + RMS over channels",
+   "f2_gate": "Ours, single model (intermittent-activity prior), frozen inference + prefix calibration + RMS over channels",
+   "p7a_ms": "Ours P7a, label margins always and up to 128, 4 random references, 6 scales",
+   "p7b_ms": "Ours P7b, label margins always, 4 to 64, 4 random references, 6 scales",
+   "p7c_ms": "Ours P7c, label margins always and up to 32, frequent outliers, 4 random references, 6 scales",
+   "p6a_ms": "Ours P6a, label margins always, 4 random references, 6 scales",
+   "p6b_ms": "Ours P6b, label margins up to 32, 4 random references, 6 scales",
+   "p6c_ms": "Ours P6c, label margins always and up to 32, 4 random references, 6 scales",
+   "p5a_ms": "Ours P5a, label margins, 4 random references, 6 scales",
+   "p5b_ms": "Ours P5b, persistent changes, 4 random references, 6 scales",
+   "p5c_ms": "Ours P5c, label margins and persistent changes, 4 random references, 6 scales",
+   "p4_syn_ms": "Ours P4, synthetic only, 4 random references, 6 scales",
+   "p4_mix_ms": "Ours P4, half real corpus, 4 random references, 6 scales",
+   "p4_real_ms": "Ours P4, real corpus only, 4 random references, 6 scales",
+   "p2_long_ms": "Ours P2, prefix reference, 6 scales",
+   "p2_long_prev_ms": "Ours P2, previous-window reference, 6 scales",
+   "p2_long_noref_ms": "Ours P2, no reference, 6 scales"
+  }
+ }
+}

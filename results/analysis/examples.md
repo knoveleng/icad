@@ -1,0 +1,106 @@
+<!-- Rendered from examples.json; regenerate, do not edit. -->
+
+# Example comparisons: own reference against an unrelated reference
+
+Checkpoint cache/train/p9c/ckpt.pt, prior seed 7. Mean anomaly probability of each query.
+
+| Kind | Sample | Labelled fraction | Mean p, own reference | Mean p, unrelated reference |
+|---|---|---|---|---|
+| anomalous | 0 | 0.078 | 0.102 | 1.000 |
+| anomalous | 1 | 0.674 | 0.289 | 1.000 |
+| anomalous | 2 | 0.041 | 0.119 | 0.996 |
+| anomalous | 3 | 0.172 | 0.269 | 0.996 |
+| anomalous | 4 | 0.088 | 0.091 | 1.000 |
+| anomalous | 5 | 0.139 | 0.102 | 0.949 |
+| anomalous | 6 | 0.338 | 0.118 | 1.000 |
+| anomalous | 7 | 0.104 | 0.135 | 1.000 |
+| anomalous | 8 | 0.240 | 0.141 | 0.274 |
+| anomalous | 9 | 0.096 | 0.145 | 1.000 |
+| anomalous | 10 | 0.178 | 0.128 | 1.000 |
+| anomalous | 11 | 0.625 | 0.081 | 0.847 |
+| anomalous | 12 | 0.143 | 0.126 | 1.000 |
+| anomalous | 13 | 0.018 | 0.100 | 1.000 |
+| anomalous | 14 | 0.174 | 0.102 | 1.000 |
+| anomalous | 15 | 0.385 | 0.402 | 0.999 |
+| anomalous | 16 | 0.469 | 0.489 | 1.000 |
+| anomalous | 17 | 0.062 | 0.147 | 0.999 |
+| anomalous | 18 | 0.238 | 0.136 | 1.000 |
+| anomalous | 19 | 0.740 | 0.548 | 1.000 |
+| anomalous | 20 | 0.164 | 0.139 | 1.000 |
+| anomalous | 21 | 0.350 | 0.394 | 0.418 |
+| anomalous | 22 | 0.117 | 0.221 | 0.206 |
+| anomalous | 23 | 0.398 | 0.455 | 1.000 |
+| anomalous | 24 | 0.408 | 0.508 | 1.000 |
+| anomalous | 25 | 0.061 | 0.150 | 1.000 |
+| anomalous | 26 | 0.062 | 0.076 | 0.932 |
+| anomalous | 27 | 0.545 | 0.545 | 0.550 |
+| anomalous | 28 | 0.029 | 0.136 | 1.000 |
+| anomalous | 29 | 0.553 | 0.533 | 1.000 |
+| anomalous | 30 | 0.082 | 0.168 | 1.000 |
+| anomalous | 31 | 0.410 | 0.300 | 1.000 |
+| anomalous | 32 | 0.430 | 0.496 | 1.000 |
+| anomalous | 33 | 0.037 | 0.122 | 1.000 |
+| anomalous | 34 | 0.039 | 0.163 | 0.995 |
+| anomalous | 35 | 0.248 | 0.143 | 0.982 |
+| anomalous | 36 | 0.369 | 0.147 | 1.000 |
+| anomalous | 37 | 0.234 | 0.044 | 1.000 |
+| anomalous | 38 | 0.369 | 0.149 | 0.213 |
+| anomalous | 39 | 0.105 | 0.190 | 1.000 |
+| anomalous | 40 | 0.123 | 0.237 | 1.000 |
+| anomalous | 41 | 0.018 | 0.134 | 1.000 |
+| anomalous | 42 | 0.193 | 0.174 | 0.188 |
+| anomalous | 43 | 0.158 | 0.062 | 0.999 |
+| anomalous | 44 | 0.029 | 0.019 | 1.000 |
+| anomalous | 45 | 0.023 | 0.065 | 1.000 |
+| anomalous | 46 | 0.312 | 0.032 | 1.000 |
+| anomalous | 47 | 0.057 | 0.133 | 1.000 |
+| normal | 0 | 0.000 | 0.017 | 1.000 |
+| normal | 1 | 0.000 | 0.004 | 1.000 |
+| normal | 2 | 0.000 | 0.014 | 1.000 |
+| normal | 3 | 0.000 | 0.053 | 1.000 |
+| normal | 4 | 0.000 | 0.012 | 1.000 |
+| normal | 5 | 0.000 | 0.008 | 0.978 |
+| normal | 6 | 0.000 | 0.017 | 1.000 |
+| normal | 7 | 0.000 | 0.039 | 1.000 |
+| normal | 8 | 0.000 | 0.130 | 0.109 |
+| normal | 9 | 0.000 | 0.065 | 1.000 |
+| normal | 10 | 0.000 | 0.069 | 1.000 |
+| normal | 11 | 0.000 | 0.062 | 1.000 |
+| normal | 12 | 0.000 | 0.022 | 1.000 |
+| normal | 13 | 0.000 | 0.051 | 1.000 |
+| normal | 14 | 0.000 | 0.061 | 0.815 |
+| normal | 15 | 0.000 | 0.022 | 1.000 |
+| normal | 16 | 0.000 | 0.004 | 1.000 |
+| normal | 17 | 0.000 | 0.005 | 1.000 |
+| normal | 18 | 0.000 | 0.014 | 1.000 |
+| normal | 19 | 0.000 | 0.006 | 1.000 |
+| normal | 20 | 0.000 | 0.037 | 1.000 |
+| normal | 21 | 0.000 | 0.008 | 1.000 |
+| normal | 22 | 0.000 | 0.051 | 1.000 |
+| normal | 23 | 0.000 | 0.047 | 1.000 |
+| normal | 24 | 0.000 | 0.026 | 0.097 |
+| normal | 25 | 0.000 | 0.036 | 1.000 |
+| normal | 26 | 0.000 | 0.016 | 1.000 |
+| normal | 27 | 0.000 | 0.005 | 1.000 |
+| normal | 28 | 0.000 | 0.060 | 1.000 |
+| normal | 29 | 0.000 | 0.016 | 1.000 |
+| normal | 30 | 0.000 | 0.064 | 1.000 |
+| normal | 31 | 0.000 | 0.003 | 1.000 |
+| normal | 32 | 0.000 | 0.004 | 0.275 |
+| normal | 33 | 0.000 | 0.011 | 0.160 |
+| normal | 34 | 0.000 | 0.008 | 1.000 |
+| normal | 35 | 0.000 | 0.009 | 1.000 |
+| normal | 36 | 0.000 | 0.008 | 1.000 |
+| normal | 37 | 0.000 | 0.034 | 1.000 |
+| normal | 38 | 0.000 | 0.002 | 1.000 |
+| normal | 39 | 0.000 | 0.020 | 1.000 |
+| normal | 40 | 0.000 | 0.025 | 1.000 |
+| normal | 41 | 0.000 | 0.003 | 0.997 |
+| normal | 42 | 0.000 | 0.030 | 1.000 |
+| normal | 43 | 0.000 | 0.002 | 1.000 |
+| normal | 44 | 0.000 | 0.026 | 1.000 |
+| normal | 45 | 0.000 | 0.023 | 1.000 |
+| normal | 46 | 0.000 | 0.048 | 1.000 |
+| normal | 47 | 0.000 | 0.028 | 1.000 |
+
+Point-level average precision on the 48 anomalous samples: own reference 0.844, unrelated reference 0.245.

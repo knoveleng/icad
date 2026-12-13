@@ -1,0 +1,3961 @@
+{
+ "meta": {
+  "analysis": "leaderboard_U_tuning",
+  "command": "python -m tsad.analysis.leaderboard --set run.track=U --set run.split=tuning",
+  "commit": "7229b08",
+  "dirty": true,
+  "date": "2026-12-06",
+  "study": {
+   "cells": {
+    "U": [
+     "random",
+     "sqdiff",
+     "var96",
+     "sr",
+     "poly",
+     "kshape",
+     "sub_pca",
+     "tspulse_zs",
+     "time_rcd",
+     "syntropic",
+     "p1_base",
+     "p1_base_previous",
+     "p1_noref",
+     "p1_base_ms",
+     "p1_prev_ms",
+     "p1_noref_ms",
+     "p1_rand1_ms",
+     "p1_rand4_ms",
+     "p3a_ms",
+     "p3b_ms",
+     "p3b_noref_ms",
+     "p4_syn_ms",
+     "p4_mix_ms",
+     "p4_real_ms",
+     "p5a_ms",
+     "p5b_ms",
+     "p5c_ms",
+     "p6a_ms",
+     "p6b_ms",
+     "p6c_ms",
+     "p7a_ms",
+     "p7b_ms",
+     "p7c_ms",
+     "p6c_s1_ms",
+     "p7a_s1_ms",
+     "p8b_ms",
+     "p9a_ms",
+     "p9b_ms",
+     "p9c_ms",
+     "p10a_ms",
+     "p10b_ms",
+     "p11a_ms",
+     "p12a_ms",
+     "p12b_ms",
+     "f_s0",
+     "f_avg",
+     "f_big",
+     "f2_s0",
+     "f2_avg",
+     "ab_nocal",
+     "ab_mean_ch",
+     "ab_noprefix",
+     "ab_pool_mean",
+     "ab_scale1",
+     "ab_scales8",
+     "ab_ref1",
+     "ab_ref4",
+     "ab_refmean",
+     "ab_notrust",
+     "ab_d0",
+     "ab_prior_base",
+     "ab_prior_base64",
+     "ab_prior_margins",
+     "ab_big",
+     "ab_avg2",
+     "ab_avg3",
+     "f2_s1",
+     "f2_s2",
+     "f2_gate",
+     "f_s0_near",
+     "avg_seeds",
+     "avg_priors",
+     "p14c_tr",
+     "p9c_s2_tr",
+     "p9c_s1_tr",
+     "p12a_tr",
+     "p9c_tr_min_mean",
+     "p9c_tr_min_q25",
+     "p9c_tr_min",
+     "p9c_s2_q10_b",
+     "p9c_s1_q10_b",
+     "p9c_s2_min16_b",
+     "p9c_s1_min16_b",
+     "p9c_q25_b",
+     "p9c_q10_b",
+     "p9c_min16_b",
+     "p9c_min32",
+     "p9c_min16",
+     "p9c_min4",
+     "p9c_b_ms",
+     "p9c_x_ms",
+     "p14c_ms",
+     "p14b_ms",
+     "p14a_ms",
+     "p9c_s1_ms",
+     "p9c_s2_ms",
+     "p9c_r16",
+     "p9c_s1_r16",
+     "p9c_s2_r16",
+     "p2_long_ms",
+     "p2_long_prev_ms",
+     "p2_long_noref_ms"
+    ],
+    "M": [
+     "random",
+     "sqdiff",
+     "var96",
+     "pca",
+     "tspulse_zs_m",
+     "time_rcd_m",
+     "p1_base_ms",
+     "p1_prev_ms",
+     "p1_noref_ms",
+     "p1_rand4_ms",
+     "p6c_ms",
+     "p7a_ms",
+     "p9c_ms",
+     "p9c_s1_ms",
+     "p9c_s2_ms",
+     "p9c_min16_b",
+     "p9c_tr_min_q25",
+     "avg_priors",
+     "p9c_tr_d3",
+     "avg_priors_d3",
+     "f_s0",
+     "f_avg",
+     "f_big",
+     "f2_s0",
+     "f2_avg",
+     "f3_s0",
+     "f3_avg",
+     "ab_nocal",
+     "ab_mean_ch",
+     "ab_noprefix",
+     "ab_pool_mean",
+     "ab_scale1",
+     "ab_scales8",
+     "ab_ref1",
+     "ab_ref4",
+     "ab_refmean",
+     "ab_notrust",
+     "ab_d0",
+     "ab_prior_base",
+     "ab_prior_base64",
+     "ab_prior_margins",
+     "ab_big",
+     "ab_avg2",
+     "ab_avg3",
+     "f2_s1",
+     "f2_s2",
+     "f2_gate"
+    ]
+   },
+   "breakdown": {
+    "U": [
+     "p6c_ms",
+     "p6a_ms",
+     "p5a_ms",
+     "p1_rand4_ms",
+     "p7a_ms",
+     "p7b_ms",
+     "p7c_ms",
+     "p1_noref_ms",
+     "time_rcd",
+     "tspulse_zs",
+     "sub_pca",
+     "poly",
+     "var96"
+    ],
+    "against": [
+     "time_rcd",
+     "tspulse_zs",
+     "sub_pca",
+     "poly",
+     "var96"
+    ]
+   },
+   "evalmix": {
+    "cells": [
+     "syntropic",
+     "time_rcd",
+     "p1_rand4_ms",
+     "p7a_ms",
+     "p9c_ms",
+     "p9c_b_ms",
+     "p9c_min16_b",
+     "p9c_q25_b",
+     "p9c_tr_min_q25",
+     "p9c_s1_tr",
+     "p9c_s2_tr",
+     "p12a_tr",
+     "p14c_tr",
+     "avg_seeds",
+     "avg_priors",
+     "f_s0",
+     "f_avg",
+     "f_big",
+     "f2_s0",
+     "f2_avg",
+     "f2_s1",
+     "f2_s2",
+     "f2_gate",
+     "f2_seed3",
+     "f2_dist",
+     "f2_dist_half",
+     "f2_dist_half_s4"
+    ],
+    "published": {
+     "syntropic": 0.669,
+     "time_rcd": 0.522
+    }
+   },
+   "published": {
+    "cells": [
+     "f2_avg",
+     "f2_s0",
+     "f3_avg",
+     "f3_s0",
+     "f2_dist_half",
+     "f2_dist_half_s4",
+     "f3_dist_half",
+     "f3_dist_half_s4",
+     "f8_avg",
+     "f8_s0"
+    ],
+    "top": 16,
+    "against": 5,
+    "win_margin": 0.01
+   },
+   "ablation": {
+    "base": "f2_s0",
+    "win_margin": 0.01,
+    "splits": {
+     "U": [
+      "eval",
+      "tuning",
+      "spare"
+     ],
+     "M": [
+      "eval",
+      "tuning"
+     ]
+    },
+    "rows": {
+     "U": [
+      "f2_avg",
+      "ab_avg3",
+      "ab_avg2",
+      "f2_s0",
+      "f2_s1",
+      "f2_s2",
+      "f2_gate",
+      "f2_seed3",
+      "f2_dist",
+      "f2_dist_half",
+      "f2_dist_half_s4",
+      "f_s0",
+      "ab_noprefix",
+      "ab_notrust",
+      "ab_ref1",
+      "ab_ref4",
+      "ab_refmean",
+      "ab_pool_mean",
+      "ab_scale1",
+      "ab_scales8",
+      "ab_d0",
+      "ab_prior_base",
+      "ab_prior_base64",
+      "ab_prior_margins",
+      "ab_big"
+     ],
+     "M": [
+      "f2_avg",
+      "f3_avg",
+      "ab_avg3",
+      "ab_avg2",
+      "f2_s0",
+      "f3_s0",
+      "f2_s1",
+      "f2_s2",
+      "f2_gate",
+      "f2_seed3",
+      "f2_dist",
+      "f2_dist_half",
+      "f2_dist_half_s4",
+      "f3_dist_half",
+      "f3_dist_half_s4",
+      "f_s0",
+      "ab_nocal",
+      "ab_mean_ch",
+      "ab_noprefix",
+      "ab_notrust",
+      "ab_ref1",
+      "ab_ref4",
+      "ab_refmean",
+      "ab_pool_mean",
+      "ab_scale1",
+      "ab_scales8",
+      "ab_d0",
+      "ab_prior_base",
+      "ab_prior_base64",
+      "ab_prior_margins",
+      "ab_big"
+     ]
+    }
+   },
+   "mtsbench": {
+    "cells": [
+     "f2_avg",
+     "f2_s0",
+     "f3_avg",
+     "f3_s0",
+     "f2_dist_half",
+     "f2_dist_half_s4",
+     "f3_dist_half",
+     "f3_dist_half_s4",
+     "f8_avg",
+     "f8_s0"
+    ],
+    "against": 5,
+    "win_margin": 0.01,
+    "reruns": {
+     "time_rcd_cw": "test",
+     "time_rcd_m": "test",
+     "syntropic_cw": "holdout"
+    },
+    "reproduction": {
+     "pca_default": "PCA",
+     "const": "KNN"
+    }
+   },
+   "heldout": {
+    "ours": [
+     "f2_avg",
+     "f2_s0",
+     "f2_dist_half",
+     "f2_dist_half_s4",
+     "f3_avg",
+     "f3_s0",
+     "f3_dist_half",
+     "f3_dist_half_s4",
+     "f4_avg",
+     "f4_s0",
+     "f4_dist_half",
+     "f4_dist_half_s4",
+     "f8_avg",
+     "f8_s0"
+    ],
+    "posthoc": [
+     "f4_avg",
+     "f4_s0",
+     "f4_dist_half",
+     "f4_dist_half_s4",
+     "f8_avg",
+     "f8_s0"
+    ],
+    "baselines": {
+     "TU": [
+      "syntropic",
+      "time_rcd",
+      "tspulse_zs",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "sub_pca",
+      "kshape",
+      "poly",
+      "sr",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ],
+     "TM": [
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ]
+    },
+    "win_margin": 0.01
+   },
+   "shifted": {
+    "base": "f2_s0",
+    "cells": [
+     "al3_s0",
+     "al3g_s0",
+     "al8_s0",
+     "g2_a",
+     "g4_a",
+     "g2_b",
+     "g4_b",
+     "g2_c",
+     "g4_c",
+     "f5_s0",
+     "g5_a",
+     "g5_b",
+     "g5_c",
+     "g6_b",
+     "x0_s0",
+     "x1_s0",
+     "x2_s0",
+     "f7_s0",
+     "f8_s0",
+     "f9_s0",
+     "f7x_s0"
+    ],
+    "natural": [
+     [
+      "U",
+      "tuning"
+     ],
+     [
+      "U",
+      "spare"
+     ],
+     [
+      "M",
+      "tuning"
+     ]
+    ],
+    "win_margin": 0.01
+   },
+   "hai": {
+    "base": "f2_s0",
+    "cells": [
+     "f5_s0",
+     "f7_s0",
+     "f8_s0",
+     "f9_s0",
+     "f7x_s0",
+     "f4_s0",
+     "x1_s0",
+     "g2_c",
+     "g2_b",
+     "g6_b",
+     "f2_avg",
+     "f8_avg",
+     "pca",
+     "axonad",
+     "cnn",
+     "var96",
+     "sqdiff",
+     "const"
+    ],
+    "tables": [
+     {
+      "split": "dev",
+      "region": "full"
+     },
+     {
+      "split": "chunks_4096",
+      "region": "holdout"
+     },
+     {
+      "split": "chunks_1024",
+      "region": "holdout"
+     }
+    ],
+    "win_margin": 0.01
+   },
+   "tep": {
+    "track": "TE",
+    "title": "Development track TE: Tennessee Eastman simulation runs",
+    "groups": "faults",
+    "base": "f2_s0",
+    "cells": [
+     "f7_s0",
+     "f8_s0",
+     "f2_avg",
+     "f8_avg",
+     "pca",
+     "axonad",
+     "cnn",
+     "var96",
+     "sqdiff",
+     "const"
+    ],
+    "tables": [
+     {
+      "split": "dev",
+      "region": "holdout"
+     }
+    ],
+    "win_margin": 0.01
+   },
+   "path": {
+    "title": "Held-out PATH powertrain sequences: the fixed entries against the frozen pipeline and baselines run by us",
+    "intro": "Every detector reads the nominal sequences of the prefix and then one test sequence (PA: prefix of the test's drive cycle; PB: one prefix of any cycle). Tracks, entries and baselines were fixed before this one run; nothing was developed on PATH. A method covers fewer series where it failed.",
+    "group": "kind",
+    "ours": [
+     "f8_avg",
+     "f8_s0"
+    ],
+    "regions": {
+     "time_rcd_m": "test"
+    },
+    "posthoc": [],
+    "baselines": {
+     "PA": [
+      "f2_avg",
+      "f2_s0",
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ],
+     "PB": [
+      "f2_avg",
+      "f2_s0",
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ]
+    },
+    "win_margin": 0.01
+   },
+   "care": {
+    "title": "Held-out CARE to Compare wind-turbine events: the fixed entries against the frozen pipeline and baselines run by us",
+    "intro": "Every detector reads 20,000 normal-status records of the turbine's training year and then the test: two more weeks of normal-status records followed by the prediction frame up to the end of the labelled event. Track, entries and baselines were fixed before this one run; nothing was developed on CARE. Series are grouped by wind farm. A method covers fewer series where it failed.",
+    "group": "kind",
+    "ours": [
+     "f8_avg",
+     "f8_s0"
+    ],
+    "regions": {
+     "time_rcd_m": "test"
+    },
+    "posthoc": [],
+    "baselines": {
+     "CW": [
+      "f2_avg",
+      "f2_s0",
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ]
+    },
+    "win_margin": 0.01
+   },
+   "metropt": {
+    "title": "Case study on the MetroPT metro-train compressor failures: the fixed entries against the frozen pipeline and baselines run by us",
+    "intro": "Every detector reads the 20,000 records before the test and then the test, which runs from 48 hours before a reported failure to its end. Six series (grouped by dataset: M3 is MetroPT-3, M2 is MetroPT2) are too few for a test of significance; read the per-series values. Fixed before this one run; nothing was developed on MetroPT.",
+    "group": "kind",
+    "ours": [
+     "f8_avg",
+     "f8_s0"
+    ],
+    "regions": {
+     "time_rcd_m": "test"
+    },
+    "posthoc": [],
+    "baselines": {
+     "MP": [
+      "f2_avg",
+      "f2_s0",
+      "syntropic_cw",
+      "time_rcd_cw",
+      "time_rcd_m",
+      "axonad",
+      "cnn",
+      "lstmad",
+      "omnianomaly",
+      "pca",
+      "var96",
+      "sqdiff",
+      "random",
+      "const"
+     ]
+    },
+    "win_margin": 0.01
+   },
+   "remedy": {
+    "pairs": [
+     [
+      "f8_avg",
+      "f2_avg"
+     ],
+     [
+      "f8_s0",
+      "f2_s0"
+     ]
+    ],
+    "tracks": [
+     {
+      "track": "U",
+      "split": "eval",
+      "region": "full"
+     },
+     {
+      "track": "M",
+      "split": "eval",
+      "region": "full"
+     },
+     {
+      "track": "B",
+      "split": "eval",
+      "region": "holdout"
+     },
+     {
+      "track": "TU",
+      "split": "eval",
+      "region": "holdout"
+     },
+     {
+      "track": "TM",
+      "split": "eval",
+      "region": "holdout",
+      "by_dataset": true
+     }
+    ],
+    "win_margin": 0.01
+   },
+   "join": {
+    "track": "HM",
+    "split": "dev",
+    "before": "f2_s0",
+    "after": "f7_s0",
+    "max_u": 4,
+    "bins_per_window": 4
+   },
+   "paper": {
+    "names": {
+     "f2_avg": "ICAD",
+     "f2_s0": "ICAD-1",
+     "f8_avg": "ICAD-J",
+     "f8_s0": "ICAD-J-1",
+     "f3_avg": "ICAD-F",
+     "f3_s0": "ICAD-F-1",
+     "f2_dist_half": "ICAD-D",
+     "f2_dist_half_s4": "ICAD-D (second seed)",
+     "f3_dist_half": "ICAD-D-F",
+     "f4_avg": "ICAD-A",
+     "f4_s0": "ICAD-A-1",
+     "f5_s0": "Split, all resolutions",
+     "f7_s0": "Split",
+     "f9_s0": "ICAD-J-1 + cross-channel views",
+     "x1_s0": "ICAD-1 + cross-channel views",
+     "CHARM*": "CHARM",
+     "Syntropic*": "Syntropic",
+     "VERITY*": "VERITY",
+     "TimeRCD_MAFT*": "Time-RCD-MAFT",
+     "Time_RCD*": "Time-RCD",
+     "TSPulse (FT)*": "TSPulse-FT",
+     "TSPulse (ZS)*": "TSPulse",
+     "AxonAD*": "AxonAD",
+     "StreamVAE*": "StreamVAE",
+     "MMPAD*": "MMPAD",
+     "xLSTMAD*": "xLSTMAD",
+     "MOMENT (ZS)": "MOMENT",
+     "MOMENT (FT)": "MOMENT-FT",
+     "syntropic": "Syntropic",
+     "syntropic_cw": "Syntropic-C",
+     "time_rcd": "Time-RCD",
+     "time_rcd_cw": "Time-RCD-C",
+     "time_rcd_m": "Time-RCD-M",
+     "tspulse_zs": "TSPulse",
+     "axonad": "AxonAD",
+     "cnn": "CNN",
+     "lstmad": "LSTMAD",
+     "omnianomaly": "OmniAnomaly",
+     "pca": "PCA",
+     "sub_pca": "Sub-PCA",
+     "kshape": "KShapeAD",
+     "poly": "POLY",
+     "sr": "SR",
+     "var96": "MovVar",
+     "sqdiff": "SqDiff",
+     "random": "Random",
+     "const": "Constant"
+    }
+   },
+   "examples": {
+    "checkpoint": "cache/train/p9c/ckpt.pt",
+    "seed": 7,
+    "n": 48,
+    "show": {
+     "anomalous": 16,
+     "normal": 17
+    }
+   },
+   "training": {
+    "runs": {
+     "seed0": "p9c",
+     "seed1": "p9c_s1",
+     "seed2": "p9c_s2",
+     "intermittent": "p12a",
+     "distilled": "p16b",
+     "distilled_s4": "p16d",
+     "base_prior": "p1_base",
+     "base_prior_steps": "p18_base",
+     "margins_only": "p7a",
+     "large": "p15a"
+    }
+   },
+   "check": {
+    "skip": [
+     "join",
+     "examples"
+    ]
+   },
+   "headline": "VUS-PR",
+   "columns": [
+    "VUS-PR",
+    "AUC-PR",
+    "VUS-ROC",
+    "AUC-ROC",
+    "Standard-F1",
+    "PA-F1"
+   ],
+   "bootstrap": {
+    "n": 2000,
+    "seed": 0
+   },
+   "rank_min_coverage": 0.9,
+   "names": {
+    "detectors": {
+     "random": "Random score",
+     "const": "Constant score",
+     "syntropic_cw": "Syntropic (prefix statistics + Time-RCD, per channel, mean over channels; reads the train split)",
+     "time_rcd_cw": "Time-RCD (zero-shot, univariate checkpoint per channel, mean over channels)",
+     "pca_default": "PCA (wrapper defaults)",
+     "sqdiff": "Squared difference",
+     "var96": "Moving variance (96)",
+     "sr": "SR",
+     "poly": "POLY",
+     "kshape": "KShapeAD",
+     "sub_pca": "Sub-PCA",
+     "pca": "PCA",
+     "tspulse_zs": "TSPulse (zero-shot)",
+     "tspulse_zs_m": "TSPulse (zero-shot)",
+     "time_rcd": "Time-RCD (zero-shot)",
+     "syntropic": "Syntropic (prefix statistics + Time-RCD)",
+     "time_rcd_m": "Time-RCD (zero-shot, multivariate checkpoint)",
+     "p1_base": "Ours P1, prefix reference, 1 scale",
+     "p1_base_previous": "Ours P1, previous-window reference, 1 scale",
+     "p1_noref": "Ours P1, no reference, 1 scale",
+     "p1_base_ms": "Ours P1, prefix reference, 6 scales",
+     "p1_prev_ms": "Ours P1, previous-window reference, 6 scales",
+     "p1_noref_ms": "Ours P1, no reference, 6 scales",
+     "p1_rand1_ms": "Ours P1, 1 random reference, 6 scales",
+     "p1_rand4_ms": "Ours P1, 4 random references, 6 scales",
+     "p3a_ms": "Ours P3a, 3 context windows, 6 scales",
+     "p3b_ms": "Ours P3b, 3 context windows, wider prior, 6 scales",
+     "p3b_noref_ms": "Ours P3b, no reference, wider prior, 6 scales",
+     "p6c_s1_ms": "Ours P6c, training seed 1, 4 random references, 6 scales",
+     "p7a_s1_ms": "Ours P7a, training seed 1, 4 random references, 6 scales",
+     "p8b_ms": "Ours P8b, P7a prior, 60-minute training, 4 random references, 6 scales",
+     "p9a_ms": "Ours P9a, P7a prior and piecewise-constant levels, 4 random references, 6 scales",
+     "p9b_ms": "Ours P9b, P7a prior and intermittent activity, 4 random references, 6 scales",
+     "p9c_ms": "Ours P9c, P7a prior and frequent outliers, 4 random references, 6 scales",
+     "p10b_ms": "Ours P10b, P7a prior, 14M-parameter model, learning rate 3e-4, 4 random references, 6 scales",
+     "p10a_ms": "Ours P10a, P7a prior, 14M-parameter model, learning rate 1e-3 (did not train), 4 random references, 6 scales",
+     "p11a_ms": "Ours P11a, P7a prior and fast intermittent activity, 4 random references, 6 scales",
+     "p12a_ms": "Ours P12a, candidate prior (margins, outliers, fast intermittent activity), one reference window, 4 random draws, 6 scales",
+     "p12b_ms": "Ours P12b, candidate prior, three reference windows read jointly, 4 random draws, 6 scales",
+     "p9c_s1_ms": "Ours P9c, training seed 1, 4 random references, 6 scales",
+     "p9c_s2_ms": "Ours P9c, training seed 2, 4 random references, 6 scales",
+     "p9c_r16": "Ours P9c, 16 random references, 6 scales",
+     "p9c_s1_r16": "Ours P9c, training seed 1, 16 random references, 6 scales",
+     "p9c_s2_r16": "Ours P9c, training seed 2, 16 random references, 6 scales",
+     "p14a_ms": "Ours P14a, margins 1-32 and frequent outliers, 4 random references, 6 scales",
+     "p14b_ms": "Ours P14b, margins 1-128 and outliers in 30% of series, 4 random references, 6 scales",
+     "p14c_ms": "Ours P14c, P14a prior with the 14M model, 4 random references, 6 scales",
+     "p9c_x_ms": "Ours P9c, extremum-preserving pooling, 4 random references, 6 scales",
+     "p9c_b_ms": "Ours P9c, mean and extremum-preserving pooling, 4 random references, 6 scales",
+     "p9c_min4": "Ours P9c, 4 random references combined by minimum, 6 scales",
+     "p9c_min16": "Ours P9c, 16 random references combined by minimum, 6 scales",
+     "p9c_min32": "Ours P9c, 32 random references combined by minimum, 6 scales",
+     "p9c_min16_b": "Ours P9c, 16 references by minimum, mean and extremum pooling, 6 scales",
+     "p9c_q10_b": "Ours P9c, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+     "p9c_q25_b": "Ours P9c, 25th percentile over 16 references, mean and extremum pooling, 6 scales",
+     "p9c_s1_min16_b": "Ours P9c seed 1, 16 references by minimum, mean and extremum pooling, 6 scales",
+     "p9c_s2_min16_b": "Ours P9c seed 2, 16 references by minimum, mean and extremum pooling, 6 scales",
+     "p9c_s1_q10_b": "Ours P9c seed 1, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+     "p9c_s2_q10_b": "Ours P9c seed 2, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+     "p9c_tr_min": "Ours P9c, 16 prefix references by minimum (random fallback: minimum), both poolings",
+     "p9c_tr_min_q25": "Ours P9c, 16 prefix references by minimum (random fallback: 25th percentile), both poolings",
+     "p9c_tr_min_mean": "Ours P9c, 16 prefix references by minimum (random fallback: mean), both poolings",
+     "p12a_tr": "Ours P12a (with intermittent activity), prefix references by minimum, fallback 25th percentile, both poolings",
+     "p9c_s1_tr": "Ours P9c seed 1, prefix references by minimum, fallback 25th percentile, both poolings",
+     "p9c_s2_tr": "Ours P9c seed 2, prefix references by minimum, fallback 25th percentile, both poolings",
+     "p14c_tr": "Ours P14c (14M), prefix references by minimum, fallback 25th percentile, both poolings",
+     "avg_seeds": "Ours, mean of three training seeds (P9c prior), best inference",
+     "avg_priors": "Ours, mean of three P9c seeds and the P12a model, best inference",
+     "p9c_tr_d3": "Ours P9c, best inference, two-valued channels not scored",
+     "p9c_s1_tr_d3": "Ours P9c seed 1, best inference, two-valued channels not scored",
+     "p9c_s2_tr_d3": "Ours P9c seed 2, best inference, two-valued channels not scored",
+     "p12a_tr_d3": "Ours P12a, best inference, two-valued channels not scored",
+     "avg_priors_d3": "Ours, mean of three P9c seeds and the P12a model, two-valued channels not scored",
+     "f_s0": "Ours, single model (seed 0), frozen inference",
+     "f_s0_near": "Ours, single model (seed 0), frozen inference with nearest prefix windows as references",
+     "f_s1": "Ours, single model (seed 1), frozen inference",
+     "f_s2": "Ours, single model (seed 2), frozen inference",
+     "f_gate": "Ours, intermittent-activity prior, frozen inference",
+     "f_avg": "Ours, mean of four models, frozen inference",
+     "f_big": "Ours, one 14M model on the mixture prior, frozen inference",
+     "f2_s0": "Ours, single model (seed 0), frozen inference + prefix calibration + RMS over channels",
+     "f2_avg": "Ours, mean of four models, frozen inference + prefix calibration + RMS over channels",
+     "ab_nocal": "Ablation of the frozen single model: no prefix calibration",
+     "ab_mean_ch": "Ablation of the frozen single model: mean over channels instead of RMS",
+     "ab_noprefix": "Ablation of the frozen single model: no training prefix: 16 random windows of the series as references (25th percentile), no calibration",
+     "ab_pool_mean": "Ablation of the frozen single model: mean pooling only",
+     "ab_scale1": "Ablation of the frozen single model: native resolution only",
+     "ab_scales8": "Ablation of the frozen single model: resolutions 1 to 8",
+     "ab_ref1": "Ablation of the frozen single model: 1 prefix reference",
+     "ab_ref4": "Ablation of the frozen single model: 4 prefix references",
+     "ab_refmean": "Ablation of the frozen single model: references combined by mean instead of minimum",
+     "ab_notrust": "Ablation of the frozen single model: prefix not trusted",
+     "ab_d0": "Ablation of the frozen single model: two-valued channels scored",
+     "ab_prior_base": "Ablation of the frozen single model: base prior (no label margins, no frequent outliers)",
+     "ab_prior_base64": "The same ablation retrained on the current generator with the step budget of the frozen model (64,000 steps)",
+     "ab_prior_margins": "Ablation of the frozen single model: prior with label margins, without frequent outliers",
+     "ab_big": "Ablation of the frozen single model: 14M-parameter model on the mixture prior",
+     "ab_avg2": "Ablation of the frozen single model: mean of two models (seeds 0, 1)",
+     "ab_avg3": "Ablation of the frozen single model: mean of three models (seeds 0, 1, 2)",
+     "f3_s0": "Post-evaluation variant: single model (seed 0), channels with fewer than 32 distinct values left out",
+     "f3_avg": "Post-evaluation variant: mean of four models, channels with fewer than 32 distinct values left out",
+     "f2_s1": "Ours, single model (seed 1), frozen inference + prefix calibration + RMS over channels",
+     "f2_dist": "Ours, one model distilled from the four (teachers only), frozen inference settings",
+     "f2_dist_half": "Ours, one model distilled from the four (half teachers, half labels), frozen inference settings",
+     "f2_seed3": "Ours, single model (seed 3, intermittent-activity prior; control for the distilled model)",
+     "f2_dist_half_s4": "Ours, one model distilled from the four (half teachers, half labels), student seed 4",
+     "axonad": "AxonAD (trained per series on the prefix, TSB-AD hyperparameters)",
+     "cnn": "CNN (trained per series on the prefix, TSB-AD hyperparameters)",
+     "lstmad": "LSTMAD (trained per series on the prefix, TSB-AD hyperparameters)",
+     "omnianomaly": "OmniAnomaly (trained per series on the prefix, TSB-AD hyperparameters)",
+     "f3_dist_half": "Post-evaluation variant: one model distilled from the four, channels with fewer than 32 distinct values left out",
+     "f4_avg": "Post-hoc variant: mean of four models + operating-point alignment",
+     "f4_s0": "Post-hoc variant: single model (seed 0) + operating-point alignment",
+     "f4_dist_half": "Post-hoc variant: one model distilled from the four + operating-point alignment",
+     "f4_dist_half_s4": "Post-hoc variant: one model distilled from the four (student seed 4) + operating-point alignment",
+     "g2_a": "P17a: prior with operating-point gaps, frozen inference",
+     "g4_a": "P17a + alignment",
+     "g2_b": "P17b: gaps in the prior + self-scaled query view, frozen inference",
+     "g4_b": "P17b + alignment",
+     "g2_c": "P17c: self-scaled query view only, frozen inference",
+     "g4_c": "P17c + alignment",
+     "f5_s0": "Single model, no query window across the prefix boundary",
+     "f7_s0": "Single model, prefix and later data scored apart",
+     "f8_s0": "Post-hoc variant: single model, prefix and later data scored apart + alignment",
+     "f8_avg": "Post-hoc variant: mean of four models, prefix and later data scored apart + alignment",
+     "f9_s0": "Single model, prefix and later data scored apart + alignment + cross-channel views",
+     "f7x_s0": "Single model, prefix and later data scored apart + cross-channel views",
+     "g5_a": "P17a, no query window across the prefix boundary",
+     "g5_b": "P17b, no query window across the prefix boundary",
+     "g5_c": "P17c, no query window across the prefix boundary",
+     "g6_b": "P17b + alignment, no query window across the prefix boundary",
+     "x0_s0": "Single model + cross-channel residual views (ridge 0.01)",
+     "x1_s0": "Single model + cross-channel residual views (ridge 0.1)",
+     "x2_s0": "Single model + cross-channel residual views (ridge 1.0)",
+     "al3_s0": "Single model + alignment (gate 3 sd, offset)",
+     "al3g_s0": "Single model + alignment (gate 3 sd, offset and spread)",
+     "al8_s0": "Single model + alignment (gate 8 sd, offset)",
+     "f3_dist_half_s4": "Post-evaluation variant: one model distilled from the four (student seed 4), channels with fewer than 32 distinct values left out",
+     "f2_s2": "Ours, single model (seed 2), frozen inference + prefix calibration + RMS over channels",
+     "f2_gate": "Ours, single model (intermittent-activity prior), frozen inference + prefix calibration + RMS over channels",
+     "p7a_ms": "Ours P7a, label margins always and up to 128, 4 random references, 6 scales",
+     "p7b_ms": "Ours P7b, label margins always, 4 to 64, 4 random references, 6 scales",
+     "p7c_ms": "Ours P7c, label margins always and up to 32, frequent outliers, 4 random references, 6 scales",
+     "p6a_ms": "Ours P6a, label margins always, 4 random references, 6 scales",
+     "p6b_ms": "Ours P6b, label margins up to 32, 4 random references, 6 scales",
+     "p6c_ms": "Ours P6c, label margins always and up to 32, 4 random references, 6 scales",
+     "p5a_ms": "Ours P5a, label margins, 4 random references, 6 scales",
+     "p5b_ms": "Ours P5b, persistent changes, 4 random references, 6 scales",
+     "p5c_ms": "Ours P5c, label margins and persistent changes, 4 random references, 6 scales",
+     "p4_syn_ms": "Ours P4, synthetic only, 4 random references, 6 scales",
+     "p4_mix_ms": "Ours P4, half real corpus, 4 random references, 6 scales",
+     "p4_real_ms": "Ours P4, real corpus only, 4 random references, 6 scales",
+     "p2_long_ms": "Ours P2, prefix reference, 6 scales",
+     "p2_long_prev_ms": "Ours P2, previous-window reference, 6 scales",
+     "p2_long_noref_ms": "Ours P2, no reference, 6 scales"
+    }
+   }
+  },
+  "run": {
+   "detector": "var96",
+   "track": "U",
+   "split": "tuning",
+   "region": "full",
+   "limit": null,
+   "workers": 8,
+   "threads_per_worker": 2,
+   "seed": 2024
+  },
+  "metrics": {
+   "vus": {
+    "version": "opt",
+    "thre": 250
+   },
+   "include": [
+    "VUS-PR",
+    "AUC-PR",
+    "VUS-ROC",
+    "AUC-ROC",
+    "Standard-F1",
+    "PA-F1",
+    "Event-based-F1"
+   ]
+  },
+  "tsb_ad": {
+   "repo": "third_party/TSB-AD",
+   "commit": "303dffbfc11612995b17b06633f8c9d0ea0e38e5"
+  }
+ },
+ "results": {
+  "track": "U",
+  "split": "tuning",
+  "region": "full",
+  "headline": "VUS-PR",
+  "unit": "fraction",
+  "n_series": 48,
+  "n_series_ranked": 47,
+  "rows": {
+   "random": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.08388376420019443,
+     "lo": 0.041823456515957876,
+     "hi": 0.13398566014748226,
+     "se": 0.024124941950471563
+    },
+    "means": {
+     "VUS-PR": 0.08388376420019443,
+     "AUC-PR": 0.03627335421807215,
+     "VUS-ROC": 0.6521751318772467,
+     "AUC-ROC": 0.4932594360268183,
+     "Standard-F1": 0.06949787423020543,
+     "PA-F1": 0.42187169499215865
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 0.01011550601106137,
+     "mean_per_series": 0.00021073970856377855,
+     "points_per_second": 223703984.50908214,
+     "peak_gpu_mb": null,
+     "workers": [
+      8
+     ]
+    },
+    "avg_rank": 93.46808510638297
+   },
+   "sqdiff": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.2718677018696451,
+     "lo": 0.18682395799528656,
+     "hi": 0.3642202288622632,
+     "se": 0.04562389599331617
+    },
+    "means": {
+     "VUS-PR": 0.2718677018696451,
+     "AUC-PR": 0.2653790643717918,
+     "VUS-ROC": 0.7181810766177165,
+     "AUC-ROC": 0.6366813002556899,
+     "Standard-F1": 0.33124220781313946,
+     "PA-F1": 0.7689507826261094
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 0.028126537799835205,
+     "mean_per_series": 0.0005859695374965668,
+     "points_per_second": 80453521.01648495,
+     "peak_gpu_mb": null,
+     "workers": [
+      8
+     ]
+    },
+    "avg_rank": 83.84042553191489
+   },
+   "var96": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.32090085421462156,
+     "lo": 0.23103812562272952,
+     "hi": 0.412005855340444,
+     "se": 0.046904924034186814
+    },
+    "means": {
+     "VUS-PR": 0.32090085421462156,
+     "AUC-PR": 0.26266444289939345,
+     "VUS-ROC": 0.737946067572504,
+     "AUC-ROC": 0.6700862289168316,
+     "Standard-F1": 0.32188308983287556,
+     "PA-F1": 0.47014683535242935
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 0.0660837129689753,
+     "mean_per_series": 0.0013767440201869856,
+     "points_per_second": 34242612.86684007,
+     "peak_gpu_mb": null,
+     "workers": [
+      8
+     ]
+    },
+    "avg_rank": 75.36170212765957
+   },
+   "sr": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.31012413193755195,
+     "lo": 0.21758620577625915,
+     "hi": 0.40827557702765693,
+     "se": 0.04907166013381159
+    },
+    "means": {
+     "VUS-PR": 0.31012413193755195,
+     "AUC-PR": 0.3210180229398697,
+     "VUS-ROC": 0.7869672532883939,
+     "AUC-ROC": 0.7017062052580517,
+     "Standard-F1": 0.361518381342896,
+     "PA-F1": 0.8004652913608172
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 6.296106631867588,
+     "mean_per_series": 0.13116888816390807,
+     "points_per_second": 359409.2559593089,
+     "peak_gpu_mb": null,
+     "workers": [
+      8
+     ]
+    },
+    "avg_rank": 82.01063829787235
+   },
+   "poly": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.3914412643116501,
+     "lo": 0.30440652155986453,
+     "hi": 0.48072278981675104,
+     "se": 0.04550567879051908
+    },
+    "means": {
+     "VUS-PR": 0.3914412643116501,
+     "AUC-PR": 0.3281407375526862,
+     "VUS-ROC": 0.7617210156576931,
+     "AUC-ROC": 0.7234009958807888,
+     "Standard-F1": 0.38313031699780736,
+     "PA-F1": 0.5116783726607149
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 18.487408122746274,
+     "mean_per_series": 0.3851543358905474,
+     "points_per_second": 122401.09511164148,
+     "peak_gpu_mb": null,
+     "workers": [
+      8
+     ]
+    },
+    "avg_rank": 62.57446808510638
+   },
+   "kshape": {
+    "n": 47,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.37140141211626093,
+     "lo": 0.25805569242343945,
+     "hi": 0.4890459816239569,
+     "se": 0.0588338737070011
+    },
+    "means": {
+     "VUS-PR": 0.37140141211626093,
+     "AUC-PR": 0.3088102105698432,
+     "VUS-ROC": 0.723032932836515,
+     "AUC-ROC": 0.686823309070017,
+     "Standard-F1": 0.3378640492090154,
+     "PA-F1": 0.48551642942633266
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 3459.911614027922,
+     "mean_per_series": 73.61514072399834,
+     "points_per_second": 653.6172747393626,
+     "peak_gpu_mb": null,
+     "workers": [
+      8
+     ]
+    },
+    "avg_rank": 73.65957446808511
+   },
+   "sub_pca": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.32584965746381495,
+     "lo": 0.23169693622812926,
+     "hi": 0.4175976608218334,
+     "se": 0.04914193751190558
+    },
+    "means": {
+     "VUS-PR": 0.32584965746381495,
+     "AUC-PR": 0.2949890743928188,
+     "VUS-ROC": 0.7404984143868892,
+     "AUC-ROC": 0.6946840977835365,
+     "Standard-F1": 0.3433827366859314,
+     "PA-F1": 0.5174092899218511
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 61.135986608685926,
+     "mean_per_series": 1.2736663876809569,
+     "points_per_second": 37013.862465065715,
+     "peak_gpu_mb": null,
+     "workers": [
+      8
+     ]
+    },
+    "avg_rank": 71.74468085106383
+   },
+   "tspulse_zs": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.3859238149487465,
+     "lo": 0.29635643518199095,
+     "hi": 0.4821185857678988,
+     "se": 0.0471962994931508
+    },
+    "means": {
+     "VUS-PR": 0.3859238149487465,
+     "AUC-PR": 0.2957273822655795,
+     "VUS-ROC": 0.8069040081914974,
+     "AUC-ROC": 0.7625444968805569,
+     "Standard-F1": 0.36682257718524375,
+     "PA-F1": 0.5312879728672181
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 845.7378032881534,
+     "mean_per_series": 17.619537568503194,
+     "points_per_second": 2675.6271165864027,
+     "peak_gpu_mb": 204.48291015625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 68.98936170212765
+   },
+   "time_rcd": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.4812060996283916,
+     "lo": 0.37692793550454573,
+     "hi": 0.5861817124710875,
+     "se": 0.05355766875895131
+    },
+    "means": {
+     "VUS-PR": 0.4812060996283916,
+     "AUC-PR": 0.4758383242366759,
+     "VUS-ROC": 0.8938983433720379,
+     "AUC-ROC": 0.8583614234693812,
+     "Standard-F1": 0.5145529196315243,
+     "PA-F1": 0.7052939666065982
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 100.71046609792393,
+     "mean_per_series": 2.098134710373415,
+     "points_per_second": 22469.154276376124,
+     "peak_gpu_mb": 3166.83154296875,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 62.3936170212766
+   },
+   "syntropic": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6527581944578421,
+     "lo": 0.5587758361179481,
+     "hi": 0.7411981565846031,
+     "se": 0.04699989949136164
+    },
+    "means": {
+     "VUS-PR": 0.6527581944578421,
+     "AUC-PR": 0.647579215297924,
+     "VUS-ROC": 0.9626374238762788,
+     "AUC-ROC": 0.9394539544901628,
+     "Standard-F1": 0.6801955589139507,
+     "PA-F1": 0.7822322550985971
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 70.92766426957678,
+     "mean_per_series": 1.4776596722828497,
+     "points_per_second": 31904.039464762463,
+     "peak_gpu_mb": 3166.83154296875,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 38.734042553191486
+   },
+   "p1_base": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.3258275194721439,
+     "lo": 0.23580335909611458,
+     "hi": 0.41964647413376377,
+     "se": 0.04784445141503628
+    },
+    "means": {
+     "VUS-PR": 0.3258275194721439,
+     "AUC-PR": 0.3012095667681864,
+     "VUS-ROC": 0.799870084840959,
+     "AUC-ROC": 0.7605639881006091,
+     "Standard-F1": 0.36166864271748916,
+     "PA-F1": 0.6055237015814535
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 0.9868883050512522,
+     "mean_per_series": 0.02056017302190109,
+     "points_per_second": 2292943.3740553665,
+     "peak_gpu_mb": 468.64892578125,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 82.91489361702128
+   },
+   "p1_base_previous": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.3422117521147432,
+     "lo": 0.2615725481597234,
+     "hi": 0.42503797331345355,
+     "se": 0.042629381687058154
+    },
+    "means": {
+     "VUS-PR": 0.3422117521147432,
+     "AUC-PR": 0.3070305493545458,
+     "VUS-ROC": 0.84250189340095,
+     "AUC-ROC": 0.8037448666239227,
+     "Standard-F1": 0.37695737997857154,
+     "PA-F1": 0.6889652305025274
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 0.9963694830657914,
+     "mean_per_series": 0.020757697563870654,
+     "points_per_second": 2271124.35543209,
+     "peak_gpu_mb": 468.64892578125,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 80.12765957446808
+   },
+   "p1_noref": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.3627048471846617,
+     "lo": 0.27033770700618354,
+     "hi": 0.4600977117699616,
+     "se": 0.0497629098862165
+    },
+    "means": {
+     "VUS-PR": 0.3627048471846617,
+     "AUC-PR": 0.3214104114337118,
+     "VUS-ROC": 0.7963976416974224,
+     "AUC-ROC": 0.7521555094800324,
+     "Standard-F1": 0.3777001598714083,
+     "PA-F1": 0.657622366604885
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 0.895270926062949,
+     "mean_per_series": 0.018651477626311436,
+     "points_per_second": 2527591.2956888434,
+     "peak_gpu_mb": 228.64892578125,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 78.31914893617021
+   },
+   "p1_base_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.4993409247654979,
+     "lo": 0.40056464389338303,
+     "hi": 0.5970291736695468,
+     "se": 0.049980316441681966
+    },
+    "means": {
+     "VUS-PR": 0.4993409247654979,
+     "AUC-PR": 0.49722569959157553,
+     "VUS-ROC": 0.8795438327712096,
+     "AUC-ROC": 0.8498773280252564,
+     "Standard-F1": 0.5348002996530813,
+     "PA-F1": 0.7343889780343081
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 1.5150909251533449,
+     "mean_per_series": 0.03156439427402802,
+     "points_per_second": 1493559.866561124,
+     "peak_gpu_mb": 468.64892578125,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 61.638297872340424
+   },
+   "p1_prev_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.500864541674625,
+     "lo": 0.4112067251065297,
+     "hi": 0.594999979288641,
+     "se": 0.04693345600058027
+    },
+    "means": {
+     "VUS-PR": 0.500864541674625,
+     "AUC-PR": 0.4940139320766821,
+     "VUS-ROC": 0.9012781578172562,
+     "AUC-ROC": 0.8737687628682451,
+     "Standard-F1": 0.5409473159191608,
+     "PA-F1": 0.7557903414830459
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 1.4934314899146557,
+     "mean_per_series": 0.03111315603988866,
+     "points_per_second": 1515221.1636633666,
+     "peak_gpu_mb": 468.64892578125,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 63.755319148936174
+   },
+   "p1_noref_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.4869143412961556,
+     "lo": 0.39480991634627943,
+     "hi": 0.5862282777934474,
+     "se": 0.04959950809411195
+    },
+    "means": {
+     "VUS-PR": 0.4869143412961556,
+     "AUC-PR": 0.47919541138366756,
+     "VUS-ROC": 0.8692186648567543,
+     "AUC-ROC": 0.8435977757269254,
+     "Standard-F1": 0.5382748682711286,
+     "PA-F1": 0.7587700289413615
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 1.3575866968603805,
+     "mean_per_series": 0.02828305618459126,
+     "points_per_second": 1666839.4035042047,
+     "peak_gpu_mb": 228.64892578125,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 64.94680851063829
+   },
+   "p1_rand1_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.526512647817488,
+     "lo": 0.4300424692843257,
+     "hi": 0.6204570010008964,
+     "se": 0.04935859822252644
+    },
+    "means": {
+     "VUS-PR": 0.526512647817488,
+     "AUC-PR": 0.5127625338833258,
+     "VUS-ROC": 0.8945878477741763,
+     "AUC-ROC": 0.8679283205136435,
+     "Standard-F1": 0.5514814830440523,
+     "PA-F1": 0.7779142606892524
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 1.5053888887632638,
+     "mean_per_series": 0.03136226851590133,
+     "points_per_second": 1503185.6664353649,
+     "peak_gpu_mb": 468.64892578125,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 65.2872340425532
+   },
+   "p1_rand4_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.542903719067739,
+     "lo": 0.44267697065476264,
+     "hi": 0.6418918080951093,
+     "se": 0.050866869682634354
+    },
+    "means": {
+     "VUS-PR": 0.542903719067739,
+     "AUC-PR": 0.5332047575842389,
+     "VUS-ROC": 0.9018752778717888,
+     "AUC-ROC": 0.8716609446915656,
+     "Standard-F1": 0.5709868700334756,
+     "PA-F1": 0.7727891095912165
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 9.172331858891994,
+     "mean_per_series": 0.19109024706024988,
+     "points_per_second": 246707.05713796022,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 58.90425531914894
+   },
+   "p3a_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.5088801914412682,
+     "lo": 0.41393478251410853,
+     "hi": 0.6061473065602617,
+     "se": 0.04972054292824653
+    },
+    "means": {
+     "VUS-PR": 0.5088801914412682,
+     "AUC-PR": 0.509979799619514,
+     "VUS-ROC": 0.8895007764119479,
+     "AUC-ROC": 0.864779538808353,
+     "Standard-F1": 0.5525275238010664,
+     "PA-F1": 0.774172142672171
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 2.8870002197800204,
+     "mean_per_series": 0.060145837912083756,
+     "points_per_second": 783816.7051377723,
+     "peak_gpu_mb": 905.6220703125,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 63.61702127659574
+   },
+   "p3b_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.48405256629367527,
+     "lo": 0.39149706669144424,
+     "hi": 0.5780061024243156,
+     "se": 0.04869222589646492
+    },
+    "means": {
+     "VUS-PR": 0.48405256629367527,
+     "AUC-PR": 0.4960830547328925,
+     "VUS-ROC": 0.8727684792955541,
+     "AUC-ROC": 0.8524140421376508,
+     "Standard-F1": 0.5557906109361733,
+     "PA-F1": 0.796861950067612
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 2.8678369730478153,
+     "mean_per_series": 0.05974660360516282,
+     "points_per_second": 789054.2667755303,
+     "peak_gpu_mb": 905.6220703125,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 66.79787234042553
+   },
+   "p3b_noref_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.4744036814574298,
+     "lo": 0.38507093948736093,
+     "hi": 0.5706701956442851,
+     "se": 0.04766938725273119
+    },
+    "means": {
+     "VUS-PR": 0.4744036814574298,
+     "AUC-PR": 0.4703235131889824,
+     "VUS-ROC": 0.8661662866976284,
+     "AUC-ROC": 0.8386956985769363,
+     "Standard-F1": 0.524392284436107,
+     "PA-F1": 0.7674943299516078
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 1.3594679720699787,
+     "mean_per_series": 0.028322249418124557,
+     "points_per_second": 1664532.7778884356,
+     "peak_gpu_mb": 230.662109375,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 67.07446808510639
+   },
+   "p4_syn_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.5398586779073266,
+     "lo": 0.441803990478153,
+     "hi": 0.6335528178602056,
+     "se": 0.0501357145530851
+    },
+    "means": {
+     "VUS-PR": 0.5398586779073266,
+     "AUC-PR": 0.536344279391063,
+     "VUS-ROC": 0.8968079533085844,
+     "AUC-ROC": 0.8711391569994914,
+     "Standard-F1": 0.5709001308974452,
+     "PA-F1": 0.7761609738959528
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 3.5014766649110243,
+     "mean_per_series": 0.07294743051897967,
+     "points_per_second": 646264.1955254903,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 58.648936170212764
+   },
+   "p4_mix_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.5383059322832457,
+     "lo": 0.4471316754631864,
+     "hi": 0.6359973162204056,
+     "se": 0.04854189308939294
+    },
+    "means": {
+     "VUS-PR": 0.5383059322832457,
+     "AUC-PR": 0.5304707584328516,
+     "VUS-ROC": 0.901564000313042,
+     "AUC-ROC": 0.882629143431975,
+     "Standard-F1": 0.5725659449524816,
+     "PA-F1": 0.764025870595725
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 3.509616930503398,
+     "mean_per_series": 0.07311701938548747,
+     "points_per_second": 644765.2392865071,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 58.287234042553195
+   },
+   "p4_real_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.5020030827339317,
+     "lo": 0.4046383890145176,
+     "hi": 0.60248116385854,
+     "se": 0.05119693693604182
+    },
+    "means": {
+     "VUS-PR": 0.5020030827339317,
+     "AUC-PR": 0.490978509451724,
+     "VUS-ROC": 0.8659498076391422,
+     "AUC-ROC": 0.8418527675120954,
+     "Standard-F1": 0.5389982019539766,
+     "PA-F1": 0.7168704258613662
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 3.5150822810828686,
+     "mean_per_series": 0.07323088085589309,
+     "points_per_second": 643762.7398306277,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 65.37234042553192
+   },
+   "p5a_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.5779560357222657,
+     "lo": 0.48185270636392913,
+     "hi": 0.6696065805918304,
+     "se": 0.04835574457852712
+    },
+    "means": {
+     "VUS-PR": 0.5779560357222657,
+     "AUC-PR": 0.5825344584664323,
+     "VUS-ROC": 0.9220377822491059,
+     "AUC-ROC": 0.8987196775114551,
+     "Standard-F1": 0.6067505198274694,
+     "PA-F1": 0.7733153234954214
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 9.032406429061666,
+     "mean_per_series": 0.1881751339387847,
+     "points_per_second": 250528.91693615692,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 50.234042553191486
+   },
+   "p5b_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.533847923511115,
+     "lo": 0.43977574827618743,
+     "hi": 0.6268410681987863,
+     "se": 0.04707096931283105
+    },
+    "means": {
+     "VUS-PR": 0.533847923511115,
+     "AUC-PR": 0.5380273697592606,
+     "VUS-ROC": 0.9024343314948245,
+     "AUC-ROC": 0.8789530248626892,
+     "Standard-F1": 0.5807752253191593,
+     "PA-F1": 0.7800197605042404
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 8.883306885021739,
+     "mean_per_series": 0.18506889343795288,
+     "points_per_second": 254733.85410285334,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 59.361702127659576
+   },
+   "p5c_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.5679305971219138,
+     "lo": 0.4758318943404599,
+     "hi": 0.6596569635024236,
+     "se": 0.04725875791300479
+    },
+    "means": {
+     "VUS-PR": 0.5679305971219138,
+     "AUC-PR": 0.5708637660598842,
+     "VUS-ROC": 0.915944010941739,
+     "AUC-ROC": 0.8965150623855299,
+     "Standard-F1": 0.6005710957259248,
+     "PA-F1": 0.7805564100275358
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 3.551299214246683,
+     "mean_per_series": 0.07398540029680589,
+     "points_per_second": 637197.5053304575,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 53.765957446808514
+   },
+   "p6a_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.5954497408102765,
+     "lo": 0.49621686377619423,
+     "hi": 0.6882292529747203,
+     "se": 0.04925287615723268
+    },
+    "means": {
+     "VUS-PR": 0.5954497408102765,
+     "AUC-PR": 0.5911665044696529,
+     "VUS-ROC": 0.9194090937800466,
+     "AUC-ROC": 0.897918477573588,
+     "Standard-F1": 0.621782280800682,
+     "PA-F1": 0.7537454786270746
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 9.37808199680876,
+     "mean_per_series": 0.19537670826684916,
+     "points_per_second": 241294.43534083286,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 48.4468085106383
+   },
+   "p6b_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.584922070601782,
+     "lo": 0.4880582736687725,
+     "hi": 0.6784830931480269,
+     "se": 0.04919202949519353
+    },
+    "means": {
+     "VUS-PR": 0.584922070601782,
+     "AUC-PR": 0.5856459936118111,
+     "VUS-ROC": 0.9375845436936484,
+     "AUC-ROC": 0.9131668019181367,
+     "Standard-F1": 0.6091626714892127,
+     "PA-F1": 0.7760537610697283
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 9.616113294148818,
+     "mean_per_series": 0.20033569362810036,
+     "points_per_second": 235321.58272063095,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 48.93617021276596
+   },
+   "p6c_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6160103803691026,
+     "lo": 0.5209265816132591,
+     "hi": 0.7046044210162379,
+     "se": 0.047125183001573374
+    },
+    "means": {
+     "VUS-PR": 0.6160103803691026,
+     "AUC-PR": 0.6039936945742447,
+     "VUS-ROC": 0.945601513339306,
+     "AUC-ROC": 0.9248952288533786,
+     "Standard-F1": 0.6287953867505912,
+     "PA-F1": 0.7445546495199825
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 3.494775772909634,
+     "mean_per_series": 0.07280782860228403,
+     "points_per_second": 647503.3441461689,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 44.340425531914896
+   },
+   "p7a_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6457706784799182,
+     "lo": 0.5496221984755217,
+     "hi": 0.7328954211203597,
+     "se": 0.046728579305208455
+    },
+    "means": {
+     "VUS-PR": 0.6457706784799182,
+     "AUC-PR": 0.6199063577451319,
+     "VUS-ROC": 0.9439422071845417,
+     "AUC-ROC": 0.9247050836356902,
+     "Standard-F1": 0.6497304382082724,
+     "PA-F1": 0.74181221999876
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 9.053351971902885,
+     "mean_per_series": 0.18861149941464342,
+     "points_per_second": 249949.30132207987,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 44.0
+   },
+   "p7b_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6121404355522242,
+     "lo": 0.5158032300447603,
+     "hi": 0.701404114028757,
+     "se": 0.046367876447038686
+    },
+    "means": {
+     "VUS-PR": 0.6121404355522242,
+     "AUC-PR": 0.5680250558935226,
+     "VUS-ROC": 0.9477895455724443,
+     "AUC-ROC": 0.9277603896094689,
+     "Standard-F1": 0.6107259582570367,
+     "PA-F1": 0.6696978403830741
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 9.692142436513677,
+     "mean_per_series": 0.20191963409403493,
+     "points_per_second": 233475.62366344788,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 45.361702127659576
+   },
+   "p7c_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6047035082644754,
+     "lo": 0.509375779131199,
+     "hi": 0.7015053239799167,
+     "se": 0.04905590874517827
+    },
+    "means": {
+     "VUS-PR": 0.6047035082644754,
+     "AUC-PR": 0.6131850458522247,
+     "VUS-ROC": 0.946886328874203,
+     "AUC-ROC": 0.9369519033525769,
+     "Standard-F1": 0.648079814035028,
+     "PA-F1": 0.8129935783647975
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 3.6491171220550314,
+     "mean_per_series": 0.07602327337614649,
+     "points_per_second": 620116.8458867224,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 43.54255319148936
+   },
+   "p6c_s1_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6063315603050102,
+     "lo": 0.5141684100106466,
+     "hi": 0.6948227324531984,
+     "se": 0.047033714028805275
+    },
+    "means": {
+     "VUS-PR": 0.6063315603050102,
+     "AUC-PR": 0.5894902910652539,
+     "VUS-ROC": 0.943596116695201,
+     "AUC-ROC": 0.9224516955031511,
+     "Standard-F1": 0.6129607760927781,
+     "PA-F1": 0.7334028080561724
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 3.5536750436294824,
+     "mean_per_series": 0.07403489674228088,
+     "points_per_second": 636771.5033642607,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 47.62765957446808
+   },
+   "p7a_s1_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6195370195752118,
+     "lo": 0.524362597047552,
+     "hi": 0.7117074689688646,
+     "se": 0.04739711400620759
+    },
+    "means": {
+     "VUS-PR": 0.6195370195752118,
+     "AUC-PR": 0.5995216905211195,
+     "VUS-ROC": 0.9475208245557458,
+     "AUC-ROC": 0.9281703338872939,
+     "Standard-F1": 0.627496553837056,
+     "PA-F1": 0.7292731012576145
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 3.531444528605789,
+     "mean_per_series": 0.0735717610126206,
+     "points_per_second": 640779.9929094122,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 45.340425531914896
+   },
+   "p8b_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6108596897699577,
+     "lo": 0.5174687443606185,
+     "hi": 0.7021832505781144,
+     "se": 0.047828087942820986
+    },
+    "means": {
+     "VUS-PR": 0.6108596897699577,
+     "AUC-PR": 0.604166486652448,
+     "VUS-ROC": 0.9470169368535851,
+     "AUC-ROC": 0.9276774020348505,
+     "Standard-F1": 0.6272396506725629,
+     "PA-F1": 0.728522260347879
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 3.558057908434421,
+     "mean_per_series": 0.0741262064257171,
+     "points_per_second": 635987.1194439576,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 44.08510638297872
+   },
+   "p9a_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6148492302593556,
+     "lo": 0.5228196854143738,
+     "hi": 0.7032384769942737,
+     "se": 0.0447921705473523
+    },
+    "means": {
+     "VUS-PR": 0.6148492302593556,
+     "AUC-PR": 0.6017404160049934,
+     "VUS-ROC": 0.9437501079268986,
+     "AUC-ROC": 0.9240774516616227,
+     "Standard-F1": 0.6300067400981905,
+     "PA-F1": 0.7575010952434992
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 15.808017114177346,
+     "mean_per_series": 0.3293336898786947,
+     "points_per_second": 143147.55504474672,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 47.41489361702128
+   },
+   "p9b_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.5901317881261506,
+     "lo": 0.49829352017315254,
+     "hi": 0.6807846430450092,
+     "se": 0.04661134706875882
+    },
+    "means": {
+     "VUS-PR": 0.5901317881261506,
+     "AUC-PR": 0.5554672772526196,
+     "VUS-ROC": 0.9381486464175572,
+     "AUC-ROC": 0.9204975731785798,
+     "Standard-F1": 0.591206021430645,
+     "PA-F1": 0.7241745788327787
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 9.149460001382977,
+     "mean_per_series": 0.190613750028812,
+     "points_per_second": 247323.77644778567,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 51.159574468085104
+   },
+   "p9c_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6261696201917957,
+     "lo": 0.5304892543165275,
+     "hi": 0.7199418843059352,
+     "se": 0.04812242267754857
+    },
+    "means": {
+     "VUS-PR": 0.6261696201917957,
+     "AUC-PR": 0.6172839834902005,
+     "VUS-ROC": 0.9615663521419654,
+     "AUC-ROC": 0.9525060303986672,
+     "Standard-F1": 0.654351649627083,
+     "PA-F1": 0.7933702399695778
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 3.9849706871900707,
+     "mean_per_series": 0.08302022264979314,
+     "points_per_second": 567853.3614498499,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 43.138297872340424
+   },
+   "p10a_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.38285483204537357,
+     "lo": 0.28698870408262234,
+     "hi": 0.4774723580152446,
+     "se": 0.04964071961568502
+    },
+    "means": {
+     "VUS-PR": 0.38285483204537357,
+     "AUC-PR": 0.34849803430220333,
+     "VUS-ROC": 0.8303428532574207,
+     "AUC-ROC": 0.7911408430087746,
+     "Standard-F1": 0.40726329839548625,
+     "PA-F1": 0.5762821502950727
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 6.6047415600623935,
+     "mean_per_series": 0.13759878250129987,
+     "points_per_second": 342614.3141895507,
+     "peak_gpu_mb": 977.18603515625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 76.61702127659575
+   },
+   "p10b_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6083567460338374,
+     "lo": 0.5129073072212095,
+     "hi": 0.6969967582588821,
+     "se": 0.047522936429311824
+    },
+    "means": {
+     "VUS-PR": 0.6083567460338374,
+     "AUC-PR": 0.5914802833866133,
+     "VUS-ROC": 0.9457375701986516,
+     "AUC-ROC": 0.9286592071980978,
+     "Standard-F1": 0.627176777236907,
+     "PA-F1": 0.7348065585388918
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 6.533396786893718,
+     "mean_per_series": 0.13611243306028578,
+     "points_per_second": 346355.66670915124,
+     "peak_gpu_mb": 977.18603515625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 45.180851063829785
+   },
+   "p11a_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.5875080041845889,
+     "lo": 0.4939729615351512,
+     "hi": 0.6795050953665419,
+     "se": 0.04724427049863009
+    },
+    "means": {
+     "VUS-PR": 0.5875080041845889,
+     "AUC-PR": 0.5673860747552802,
+     "VUS-ROC": 0.9462462121077145,
+     "AUC-ROC": 0.9299990280105807,
+     "Standard-F1": 0.6001128549723279,
+     "PA-F1": 0.7030914732748547
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 3.511138071073219,
+     "mean_per_series": 0.0731487098140254,
+     "points_per_second": 644485.9057645447,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 50.95744680851064
+   },
+   "p12a_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6234155971495899,
+     "lo": 0.5310943091936359,
+     "hi": 0.714781871991005,
+     "se": 0.04678744788420913
+    },
+    "means": {
+     "VUS-PR": 0.6234155971495899,
+     "AUC-PR": 0.6322679971875899,
+     "VUS-ROC": 0.9540402805122001,
+     "AUC-ROC": 0.9402990294481673,
+     "Standard-F1": 0.6626445247288945,
+     "PA-F1": 0.8047041634800532
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 3.506134937866591,
+     "mean_per_series": 0.07304447787222064,
+     "points_per_second": 645405.5648459765,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 46.340425531914896
+   },
+   "p12b_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6050800874193226,
+     "lo": 0.5100072541986653,
+     "hi": 0.7001993115920148,
+     "se": 0.04815779901817042
+    },
+    "means": {
+     "VUS-PR": 0.6050800874193226,
+     "AUC-PR": 0.6139921110783897,
+     "VUS-ROC": 0.9521654273640646,
+     "AUC-ROC": 0.9368629264476954,
+     "Standard-F1": 0.6430798189405645,
+     "PA-F1": 0.7989509806588263
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 4.90147579787299,
+     "mean_per_series": 0.10211407912235397,
+     "points_per_second": 461672.99264886364,
+     "peak_gpu_mb": 911.06103515625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 44.4468085106383
+   },
+   "f_s0": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6574486013963027,
+     "lo": 0.5657684406260343,
+     "hi": 0.7493765924335927,
+     "se": 0.04654790341161078
+    },
+    "means": {
+     "VUS-PR": 0.6574486013963027,
+     "AUC-PR": 0.6662715096645189,
+     "VUS-ROC": 0.9672436081515959,
+     "AUC-ROC": 0.9580407023356745,
+     "Standard-F1": 0.682322394158811,
+     "PA-F1": 0.8332530346241187
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 30.30361532489769,
+     "mean_per_series": 0.631325319268702,
+     "points_per_second": 74673.56537293424,
+     "peak_gpu_mb": 506.4541015625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 32.01063829787234
+   },
+   "f_avg": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6854119552876711,
+     "lo": 0.5979694136556647,
+     "hi": 0.7729910329224419,
+     "se": 0.045253255906659774
+    },
+    "means": {
+     "VUS-PR": 0.6854119552876711,
+     "AUC-PR": 0.6966274945132058,
+     "VUS-ROC": 0.9717423817435833,
+     "AUC-ROC": 0.9617070637691785,
+     "Standard-F1": 0.7133573511622258,
+     "PA-F1": 0.8566401996442412
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 238.75497860531323,
+     "mean_per_series": 4.974062054277359,
+     "points_per_second": 9477.829585873365,
+     "peak_gpu_mb": 537.2392578125,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 28.97872340425532
+   },
+   "f_big": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.640667453853788,
+     "lo": 0.542441947904982,
+     "hi": 0.7309223718603082,
+     "se": 0.04714732239241679
+    },
+    "means": {
+     "VUS-PR": 0.640667453853788,
+     "AUC-PR": 0.6527042960657814,
+     "VUS-ROC": 0.954162735162484,
+     "AUC-ROC": 0.9440904254992152,
+     "Standard-F1": 0.6801552165749124,
+     "PA-F1": 0.8185023772897679
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 50.64412361953873,
+     "mean_per_series": 1.0550859087403903,
+     "points_per_second": 44681.96580909875,
+     "peak_gpu_mb": 1008.22607421875,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 37.840425531914896
+   },
+   "f2_s0": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.657458918504554,
+     "lo": 0.5659595114006464,
+     "hi": 0.7493451084524121,
+     "se": 0.04646540350969471
+    },
+    "means": {
+     "VUS-PR": 0.657458918504554,
+     "AUC-PR": 0.665282786455895,
+     "VUS-ROC": 0.9656214388962318,
+     "AUC-ROC": 0.9562045897352253,
+     "Standard-F1": 0.6813364325613881,
+     "PA-F1": 0.8275105119860067
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 18.38656262017321,
+     "mean_per_series": 0.38305338792027516,
+     "points_per_second": 123072.43320821882,
+     "peak_gpu_mb": 506.6162109375,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 32.765957446808514
+   },
+   "f2_avg": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6852814368075036,
+     "lo": 0.5978997889399333,
+     "hi": 0.7732344853029377,
+     "se": 0.04527565545105874
+    },
+    "means": {
+     "VUS-PR": 0.6852814368075036,
+     "AUC-PR": 0.6969939580816341,
+     "VUS-ROC": 0.9698611075247069,
+     "AUC-ROC": 0.9594305909053968,
+     "Standard-F1": 0.7115265422142665,
+     "PA-F1": 0.8556590102551548
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 71.3298319344176,
+     "mean_per_series": 1.4860381653003667,
+     "points_per_second": 31724.15998513142,
+     "peak_gpu_mb": 537.4013671875,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 29.52127659574468
+   },
+   "ab_noprefix": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6531919574721302,
+     "lo": 0.5611538130763755,
+     "hi": 0.7434909502973407,
+     "se": 0.04632920634070994
+    },
+    "means": {
+     "VUS-PR": 0.6531919574721302,
+     "AUC-PR": 0.6586352823126098,
+     "VUS-ROC": 0.9661185488761639,
+     "AUC-ROC": 0.9567444431906517,
+     "Standard-F1": 0.6802117675217957,
+     "PA-F1": 0.8306028648129352
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 18.38061447883956,
+     "mean_per_series": 0.38292946830915753,
+     "points_per_second": 123112.26061593911,
+     "peak_gpu_mb": 506.6162109375,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 34.90425531914894
+   },
+   "ab_pool_mean": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6500850045830971,
+     "lo": 0.5551410218401348,
+     "hi": 0.7430975916662109,
+     "se": 0.04762463465449032
+    },
+    "means": {
+     "VUS-PR": 0.6500850045830971,
+     "AUC-PR": 0.6439682646491753,
+     "VUS-ROC": 0.9666641175641173,
+     "AUC-ROC": 0.9573626651368446,
+     "Standard-F1": 0.6742856281547792,
+     "PA-F1": 0.8056738705500471
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 11.382943298551254,
+     "mean_per_series": 0.23714465205315113,
+     "points_per_second": 198795.59623985866,
+     "peak_gpu_mb": 506.6162109375,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 36.776595744680854
+   },
+   "ab_scale1": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.5179691605590185,
+     "lo": 0.41238837081699287,
+     "hi": 0.625544933605501,
+     "se": 0.055360923709847375
+    },
+    "means": {
+     "VUS-PR": 0.5179691605590185,
+     "AUC-PR": 0.5234245057910806,
+     "VUS-ROC": 0.8857758667655018,
+     "AUC-ROC": 0.872275058587611,
+     "Standard-F1": 0.5625618476985098,
+     "PA-F1": 0.7376269900699836
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 4.470579896820709,
+     "mean_per_series": 0.09313708118376478,
+     "points_per_second": 506171.2467345155,
+     "peak_gpu_mb": 506.6162109375,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 58.297872340425535
+   },
+   "ab_scales8": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6425855170907371,
+     "lo": 0.5541571050103862,
+     "hi": 0.7314592848293167,
+     "se": 0.045741134788058774
+    },
+    "means": {
+     "VUS-PR": 0.6425855170907371,
+     "AUC-PR": 0.62950431857149,
+     "VUS-ROC": 0.9662779841349507,
+     "AUC-ROC": 0.9554651114439693,
+     "Standard-F1": 0.6661178063561201,
+     "PA-F1": 0.8294662053645533
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 15.041159488959238,
+     "mean_per_series": 0.3133574893533175,
+     "points_per_second": 150445.78190006135,
+     "peak_gpu_mb": 506.6162109375,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 40.170212765957444
+   },
+   "ab_ref1": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6374557283616754,
+     "lo": 0.5421534508236128,
+     "hi": 0.73030434226622,
+     "se": 0.048192374870299114
+    },
+    "means": {
+     "VUS-PR": 0.6374557283616754,
+     "AUC-PR": 0.6350121421211298,
+     "VUS-ROC": 0.9559776793247087,
+     "AUC-ROC": 0.9466899353495913,
+     "Standard-F1": 0.6608189604337715,
+     "PA-F1": 0.8217250039233152
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 2.2473040799377486,
+     "mean_per_series": 0.046818834998703096,
+     "points_per_second": 1006930.4907160952,
+     "peak_gpu_mb": 468.64892578125,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 39.202127659574465
+   },
+   "ab_ref4": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6477818736409722,
+     "lo": 0.5568417531475208,
+     "hi": 0.7372302024085772,
+     "se": 0.046569443698416396
+    },
+    "means": {
+     "VUS-PR": 0.6477818736409722,
+     "AUC-PR": 0.654943241997639,
+     "VUS-ROC": 0.9663145300929279,
+     "AUC-ROC": 0.9567525594558987,
+     "Standard-F1": 0.6723054597817365,
+     "PA-F1": 0.8283593391008335
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 5.496230604010634,
+     "mean_per_series": 0.11450480425022154,
+     "points_per_second": 411714.7119607323,
+     "peak_gpu_mb": 477.09423828125,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 36.41489361702128
+   },
+   "ab_refmean": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6543911333331651,
+     "lo": 0.5604325662450785,
+     "hi": 0.7458955226538091,
+     "se": 0.04702183093252939
+    },
+    "means": {
+     "VUS-PR": 0.6543911333331651,
+     "AUC-PR": 0.6600757052905734,
+     "VUS-ROC": 0.9655161792436706,
+     "AUC-ROC": 0.9565556962412693,
+     "Standard-F1": 0.6759872824257521,
+     "PA-F1": 0.8251041603518544
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 18.581097752205096,
+     "mean_per_series": 0.3871062031709395,
+     "points_per_second": 121783.92418884157,
+     "peak_gpu_mb": 506.6162109375,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 34.797872340425535
+   },
+   "ab_notrust": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6547653611955325,
+     "lo": 0.5631549116746539,
+     "hi": 0.7461857673594972,
+     "se": 0.0463978190645347
+    },
+    "means": {
+     "VUS-PR": 0.6547653611955325,
+     "AUC-PR": 0.6626452677183322,
+     "VUS-ROC": 0.9644707054321806,
+     "AUC-ROC": 0.9550793915458137,
+     "Standard-F1": 0.6797143788843396,
+     "PA-F1": 0.8270886149873053
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 18.360362006002106,
+     "mean_per_series": 0.38250754179171054,
+     "points_per_second": 123248.0601014431,
+     "peak_gpu_mb": 506.6162109375,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 34.680851063829785
+   },
+   "ab_d0": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.657458918504554,
+     "lo": 0.5659595114006464,
+     "hi": 0.7493451084524121,
+     "se": 0.04646540350969471
+    },
+    "means": {
+     "VUS-PR": 0.657458918504554,
+     "AUC-PR": 0.665282786455895,
+     "VUS-ROC": 0.9656214388962318,
+     "AUC-ROC": 0.9562045897352253,
+     "Standard-F1": 0.6813364325613881,
+     "PA-F1": 0.8275105119860067
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 18.093690161127597,
+     "mean_per_series": 0.3769518783568249,
+     "points_per_second": 125064.53796039677,
+     "peak_gpu_mb": 506.6162109375,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 32.765957446808514
+   },
+   "ab_prior_base": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.581146056971776,
+     "lo": 0.48693470681778017,
+     "hi": 0.6732570160930604,
+     "se": 0.04824178986690606
+    },
+    "means": {
+     "VUS-PR": 0.581146056971776,
+     "AUC-PR": 0.5712652837562866,
+     "VUS-ROC": 0.9222386557461716,
+     "AUC-ROC": 0.8969808233576474,
+     "Standard-F1": 0.6078101940547537,
+     "PA-F1": 0.8070848423121638
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 18.298136384575628,
+     "mean_per_series": 0.3812111746786589,
+     "points_per_second": 123667.18404763278,
+     "peak_gpu_mb": 506.6162109375,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 51.840425531914896
+   },
+   "ab_prior_base64": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.5991724030514299,
+     "lo": 0.5051222568434857,
+     "hi": 0.6894695996800898,
+     "se": 0.047373242384779926
+    },
+    "means": {
+     "VUS-PR": 0.5991724030514299,
+     "AUC-PR": 0.59588260448438,
+     "VUS-ROC": 0.92372153326621,
+     "AUC-ROC": 0.8984200848968054,
+     "Standard-F1": 0.6139021481917893,
+     "PA-F1": 0.8016824074451598
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 18.498516847612336,
+     "mean_per_series": 0.38538576765859034,
+     "points_per_second": 122327.59083559054,
+     "peak_gpu_mb": 506.6162109375,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 49.47872340425532
+   },
+   "ab_prior_margins": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6836083941139725,
+     "lo": 0.5953680337990039,
+     "hi": 0.7641393051950686,
+     "se": 0.04350512324594325
+    },
+    "means": {
+     "VUS-PR": 0.6836083941139725,
+     "AUC-PR": 0.6614472063670706,
+     "VUS-ROC": 0.9515814252114069,
+     "AUC-ROC": 0.9330947258067864,
+     "Standard-F1": 0.6790802500782894,
+     "PA-F1": 0.7806135046641854
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 18.308384140604176,
+     "mean_per_series": 0.3814246695959203,
+     "points_per_second": 123597.96378651497,
+     "peak_gpu_mb": 506.6162109375,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 35.93617021276596
+   },
+   "ab_big": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6426191598218072,
+     "lo": 0.5453905047852967,
+     "hi": 0.7331938071236329,
+     "se": 0.04707279227978901
+    },
+    "means": {
+     "VUS-PR": 0.6426191598218072,
+     "AUC-PR": 0.6532560218615592,
+     "VUS-ROC": 0.9530180693761107,
+     "AUC-ROC": 0.9425712860142225,
+     "Standard-F1": 0.6816608618661698,
+     "PA-F1": 0.8197557888591332
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 36.08379496179987,
+     "mean_per_series": 0.7517457283708305,
+     "points_per_second": 62711.77968934804,
+     "peak_gpu_mb": 1008.22607421875,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 38.202127659574465
+   },
+   "ab_avg2": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6562547340286153,
+     "lo": 0.5644643367921771,
+     "hi": 0.7487247384270751,
+     "se": 0.04709725265661933
+    },
+    "means": {
+     "VUS-PR": 0.6562547340286153,
+     "AUC-PR": 0.6589943095259757,
+     "VUS-ROC": 0.9711621605426236,
+     "AUC-ROC": 0.9601257523211421,
+     "Standard-F1": 0.6831786725296288,
+     "PA-F1": 0.8239156663427222
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 36.081796345766634,
+     "mean_per_series": 0.7517040905368049,
+     "points_per_second": 62715.253373616935,
+     "peak_gpu_mb": 516.8779296875,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 34.03191489361702
+   },
+   "ab_avg3": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6625981557521171,
+     "lo": 0.5699388704351699,
+     "hi": 0.7548714296833358,
+     "se": 0.04696738178340171
+    },
+    "means": {
+     "VUS-PR": 0.6625981557521171,
+     "AUC-PR": 0.6696298052227959,
+     "VUS-ROC": 0.9690514771666964,
+     "AUC-ROC": 0.9585995408859757,
+     "Standard-F1": 0.6907739915803148,
+     "PA-F1": 0.8332902177446267
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 53.638081603334285,
+     "mean_per_series": 1.1174600334027975,
+     "points_per_second": 42187.91821703283,
+     "peak_gpu_mb": 527.1396484375,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 35.08510638297872
+   },
+   "f2_s1": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6408914626508452,
+     "lo": 0.5483126634946114,
+     "hi": 0.7312710555487306,
+     "se": 0.04684894422282532
+    },
+    "means": {
+     "VUS-PR": 0.6408914626508452,
+     "AUC-PR": 0.6366329521977804,
+     "VUS-ROC": 0.9723565733320986,
+     "AUC-ROC": 0.9581675569850457,
+     "Standard-F1": 0.6617463781282634,
+     "PA-F1": 0.8093963571819268
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 18.353095433674753,
+     "mean_per_series": 0.382356154868224,
+     "points_per_second": 123296.85791575021,
+     "peak_gpu_mb": 506.6162109375,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 41.648936170212764
+   },
+   "f2_s2": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.673656035252374,
+     "lo": 0.581822343275819,
+     "hi": 0.7678998569799341,
+     "se": 0.0471579022181625
+    },
+    "means": {
+     "VUS-PR": 0.673656035252374,
+     "AUC-PR": 0.6798858634682484,
+     "VUS-ROC": 0.9677038449454433,
+     "AUC-ROC": 0.9562366058944592,
+     "Standard-F1": 0.6900618934380258,
+     "PA-F1": 0.8340429343725299
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 18.275810401071794,
+     "mean_per_series": 0.38074605002232903,
+     "points_per_second": 123818.2575951484,
+     "peak_gpu_mb": 506.6162109375,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 36.712765957446805
+   },
+   "f2_gate": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6514058285493886,
+     "lo": 0.5612485426138856,
+     "hi": 0.740140597349838,
+     "se": 0.04530178711041175
+    },
+    "means": {
+     "VUS-PR": 0.6514058285493886,
+     "AUC-PR": 0.6613396851221688,
+     "VUS-ROC": 0.9534833766892431,
+     "AUC-ROC": 0.9381985636253797,
+     "Standard-F1": 0.6812309361468722,
+     "PA-F1": 0.8217072552092429
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 18.52982734516263,
+     "mean_per_series": 0.3860380696908881,
+     "points_per_second": 122120.88962559837,
+     "peak_gpu_mb": 506.6162109375,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 37.87234042553192
+   },
+   "f_s0_near": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6561349683608798,
+     "lo": 0.5647214525013166,
+     "hi": 0.7493281865964773,
+     "se": 0.04680376961076363
+    },
+    "means": {
+     "VUS-PR": 0.6561349683608798,
+     "AUC-PR": 0.6672573165663445,
+     "VUS-ROC": 0.9670055561348803,
+     "AUC-ROC": 0.9578816516204646,
+     "Standard-F1": 0.6844134546142264,
+     "PA-F1": 0.8327195945403415
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 19.04171111807227,
+     "mean_per_series": 0.396702314959839,
+     "points_per_second": 118838.00704508784,
+     "peak_gpu_mb": 506.44580078125,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 32.42553191489362
+   },
+   "avg_seeds": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6594105156361919,
+     "lo": 0.5673552566658862,
+     "hi": 0.751087633570149,
+     "se": 0.04696431302585903
+    },
+    "means": {
+     "VUS-PR": 0.6594105156361919,
+     "AUC-PR": 0.6651085598371623,
+     "VUS-ROC": 0.9687898445161606,
+     "AUC-ROC": 0.9588587642116057,
+     "Standard-F1": 0.6879121639297147,
+     "PA-F1": 0.8326797663777029
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 55.23213049466722,
+     "mean_per_series": 1.150669385305567,
+     "points_per_second": 40970.33700734188,
+     "peak_gpu_mb": 526.9775390625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 36.648936170212764
+   },
+   "avg_priors": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6833757586139577,
+     "lo": 0.596620752767427,
+     "hi": 0.7711884341059535,
+     "se": 0.04523329285058187
+    },
+    "means": {
+     "VUS-PR": 0.6833757586139577,
+     "AUC-PR": 0.6945276869364339,
+     "VUS-ROC": 0.9707114047207904,
+     "AUC-ROC": 0.9606643012881909,
+     "Standard-F1": 0.7122360919596084,
+     "PA-F1": 0.8563453439318987
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 73.71717666299082,
+     "mean_per_series": 1.535774513812309,
+     "points_per_second": 30696.767055324057,
+     "peak_gpu_mb": 537.2392578125,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 30.03191489361702
+   },
+   "p14c_tr": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.624295136011069,
+     "lo": 0.532813169600953,
+     "hi": 0.7174018802989082,
+     "se": 0.04753125339622988
+    },
+    "means": {
+     "VUS-PR": 0.624295136011069,
+     "AUC-PR": 0.6439695246764975,
+     "VUS-ROC": 0.9612760594865805,
+     "AUC-ROC": 0.9513791822183696,
+     "Standard-F1": 0.6699477907199504,
+     "PA-F1": 0.8395596260184446
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 36.35147602157667,
+     "mean_per_series": 0.7573224171161806,
+     "points_per_second": 62249.989482046134,
+     "peak_gpu_mb": 1008.22607421875,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 39.212765957446805
+   },
+   "p9c_s2_tr": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6693724351339997,
+     "lo": 0.5759285272699904,
+     "hi": 0.7621084066120218,
+     "se": 0.04722990867532661
+    },
+    "means": {
+     "VUS-PR": 0.6693724351339997,
+     "AUC-PR": 0.6759916073499034,
+     "VUS-ROC": 0.967067924137314,
+     "AUC-ROC": 0.9571105196166046,
+     "Standard-F1": 0.6876509887996413,
+     "PA-F1": 0.8339565931845051
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 19.265351245412603,
+     "mean_per_series": 0.40136148427942925,
+     "points_per_second": 117458.48654271636,
+     "peak_gpu_mb": 506.4541015625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 39.319148936170215
+   },
+   "p9c_s1_tr": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6385539493947655,
+     "lo": 0.5468813444517442,
+     "hi": 0.7294990377200843,
+     "se": 0.04678533778517668
+    },
+    "means": {
+     "VUS-PR": 0.6385539493947655,
+     "AUC-PR": 0.6320190972441476,
+     "VUS-ROC": 0.971391683127508,
+     "AUC-ROC": 0.9576048046234477,
+     "Standard-F1": 0.6612676655276484,
+     "PA-F1": 0.80888336779865
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 18.805934652569704,
+     "mean_per_series": 0.3917903052618688,
+     "points_per_second": 120327.91997874952,
+     "peak_gpu_mb": 506.4541015625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 42.56382978723404
+   },
+   "p12a_tr": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6522014945189482,
+     "lo": 0.5615210008493244,
+     "hi": 0.7398979024006339,
+     "se": 0.0450307433891646
+    },
+    "means": {
+     "VUS-PR": 0.6522014945189482,
+     "AUC-PR": 0.6589267422682897,
+     "VUS-ROC": 0.957085088280468,
+     "AUC-ROC": 0.9414149658184665,
+     "Standard-F1": 0.6853202218709016,
+     "PA-F1": 0.8266810067973429
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 19.152443067519926,
+     "mean_per_series": 0.39900923057333176,
+     "points_per_second": 118150.93207808831,
+     "peak_gpu_mb": 506.4541015625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 38.87234042553192
+   },
+   "p9c_tr_min_mean": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6467058225023422,
+     "lo": 0.5552216618306625,
+     "hi": 0.7371314520655616,
+     "se": 0.04668074469595742
+    },
+    "means": {
+     "VUS-PR": 0.6467058225023422,
+     "AUC-PR": 0.6553539972599979,
+     "VUS-ROC": 0.9648340706040847,
+     "AUC-ROC": 0.9557297962286677,
+     "Standard-F1": 0.6748242184796576,
+     "PA-F1": 0.828736216083124
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 18.65485875494778,
+     "mean_per_series": 0.3886428907280788,
+     "points_per_second": 121302.3925683609,
+     "peak_gpu_mb": 506.4541015625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 35.59574468085106
+   },
+   "p9c_tr_min_q25": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6550551151460419,
+     "lo": 0.5638414903511992,
+     "hi": 0.7468080269453695,
+     "se": 0.04651324118726242
+    },
+    "means": {
+     "VUS-PR": 0.6550551151460419,
+     "AUC-PR": 0.6636383094674579,
+     "VUS-ROC": 0.9661193821865978,
+     "AUC-ROC": 0.9569474581122565,
+     "Standard-F1": 0.6809261743215517,
+     "PA-F1": 0.8328574389397057
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 29.4740205189446,
+     "mean_per_series": 0.6140420941446791,
+     "points_per_second": 76775.37574303856,
+     "peak_gpu_mb": 506.4541015625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 33.61702127659574
+   },
+   "p9c_tr_min": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6556748596150616,
+     "lo": 0.5645485355832066,
+     "hi": 0.7439495589963734,
+     "se": 0.04571522307571766
+    },
+    "means": {
+     "VUS-PR": 0.6556748596150616,
+     "AUC-PR": 0.6560138438458104,
+     "VUS-ROC": 0.9641015853264608,
+     "AUC-ROC": 0.953887428277997,
+     "Standard-F1": 0.6790994740979008,
+     "PA-F1": 0.8336728999177868
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 19.022678801673464,
+     "mean_per_series": 0.3963058083681972,
+     "points_per_second": 118956.90525989063,
+     "peak_gpu_mb": 506.4541015625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 35.0531914893617
+   },
+   "p9c_s2_q10_b": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6640614187859187,
+     "lo": 0.5714008347634966,
+     "hi": 0.7549063303140084,
+     "se": 0.04668125528798138
+    },
+    "means": {
+     "VUS-PR": 0.6640614187859187,
+     "AUC-PR": 0.6747164662713724,
+     "VUS-ROC": 0.9694213972452287,
+     "AUC-ROC": 0.9588367145723709,
+     "Standard-F1": 0.6913795667669729,
+     "PA-F1": 0.8395518947723716
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 20.843463208992034,
+     "mean_per_series": 0.43423881685400073,
+     "points_per_second": 108565.4038060132,
+     "peak_gpu_mb": 506.4541015625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 40.851063829787236
+   },
+   "p9c_s1_q10_b": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6403212046888267,
+     "lo": 0.547160279802255,
+     "hi": 0.7300567904302114,
+     "se": 0.04634243834768178
+    },
+    "means": {
+     "VUS-PR": 0.6403212046888267,
+     "AUC-PR": 0.6411120714918207,
+     "VUS-ROC": 0.9697980451801121,
+     "AUC-ROC": 0.9551225097782489,
+     "Standard-F1": 0.669720003667084,
+     "PA-F1": 0.8093524019920917
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 19.523957615951076,
+     "mean_per_series": 0.40674911699898075,
+     "points_per_second": 115902.67939074132,
+     "peak_gpu_mb": 506.4541015625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 44.308510638297875
+   },
+   "p9c_s2_min16_b": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6618652233039021,
+     "lo": 0.571799433800027,
+     "hi": 0.7518966639251535,
+     "se": 0.04615060350206177
+    },
+    "means": {
+     "VUS-PR": 0.6618652233039021,
+     "AUC-PR": 0.6749360558151798,
+     "VUS-ROC": 0.9695959229513992,
+     "AUC-ROC": 0.9586239361997532,
+     "Standard-F1": 0.6878550361187511,
+     "PA-F1": 0.8456762241430278
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 18.786094421870075,
+     "mean_per_series": 0.39137696712229325,
+     "points_per_second": 120454.99980909497,
+     "peak_gpu_mb": 506.4541015625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 39.42553191489362
+   },
+   "p9c_s1_min16_b": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6213127358385151,
+     "lo": 0.529462060440338,
+     "hi": 0.7078111935787482,
+     "se": 0.045471950000211155
+    },
+    "means": {
+     "VUS-PR": 0.6213127358385151,
+     "AUC-PR": 0.6173337404524105,
+     "VUS-ROC": 0.968027300317751,
+     "AUC-ROC": 0.9524951192518009,
+     "Standard-F1": 0.6432667804459572,
+     "PA-F1": 0.8056502057754753
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 59.69746259925887,
+     "mean_per_series": 1.2436971374845598,
+     "points_per_second": 37905.78194571528,
+     "peak_gpu_mb": 506.4541015625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 46.51063829787234
+   },
+   "p9c_q25_b": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6531919618500518,
+     "lo": 0.5611538174445193,
+     "hi": 0.7434909546755066,
+     "se": 0.0463292061572831
+    },
+    "means": {
+     "VUS-PR": 0.6531919618500518,
+     "AUC-PR": 0.658635306601045,
+     "VUS-ROC": 0.966118550677371,
+     "AUC-ROC": 0.9567444439805887,
+     "Standard-F1": 0.6802117675217957,
+     "PA-F1": 0.8306028648129352
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 60.27468967391178,
+     "mean_per_series": 1.2557227015398287,
+     "points_per_second": 37542.77313151268,
+     "peak_gpu_mb": 506.4541015625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 34.851063829787236
+   },
+   "p9c_q10_b": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6576852411149119,
+     "lo": 0.5696014265140089,
+     "hi": 0.7444032053841,
+     "se": 0.04509729871461472
+    },
+    "means": {
+     "VUS-PR": 0.6576852411149119,
+     "AUC-PR": 0.6698625023093326,
+     "VUS-ROC": 0.9667611891919995,
+     "AUC-ROC": 0.956944821304471,
+     "Standard-F1": 0.6913916673627564,
+     "PA-F1": 0.8407523628706038
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 60.15217433392536,
+     "mean_per_series": 1.253170298623445,
+     "points_per_second": 37619.238623661084,
+     "peak_gpu_mb": 506.4541015625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 33.95744680851064
+   },
+   "p9c_min16_b": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6569846508654402,
+     "lo": 0.5690894042767846,
+     "hi": 0.7427833772497534,
+     "se": 0.04443603294561076
+    },
+    "means": {
+     "VUS-PR": 0.6569846508654402,
+     "AUC-PR": 0.6550603568615708,
+     "VUS-ROC": 0.9645015284444117,
+     "AUC-ROC": 0.9535411874319569,
+     "Standard-F1": 0.6808962480915509,
+     "PA-F1": 0.8347728540496885
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 53.35717501619365,
+     "mean_per_series": 1.1116078128373676,
+     "points_per_second": 42410.02263169343,
+     "peak_gpu_mb": 506.4541015625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 33.712765957446805
+   },
+   "p9c_min16": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6413279276187178,
+     "lo": 0.5518923099829801,
+     "hi": 0.7280595026364896,
+     "se": 0.044415973314597824
+    },
+    "means": {
+     "VUS-PR": 0.6413279276187178,
+     "AUC-PR": 0.6349594452850663,
+     "VUS-ROC": 0.9658083060667213,
+     "AUC-ROC": 0.9552651607013298,
+     "Standard-F1": 0.6698588864471849,
+     "PA-F1": 0.8207839272841183
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 31.84551804489456,
+     "mean_per_series": 0.66344829260197,
+     "points_per_second": 71058.0056135335,
+     "peak_gpu_mb": 506.4541015625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 40.287234042553195
+   },
+   "p9c_b_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6419924205622561,
+     "lo": 0.5494743648479925,
+     "hi": 0.7327462614115446,
+     "se": 0.046974912784606734
+    },
+    "means": {
+     "VUS-PR": 0.6419924205622561,
+     "AUC-PR": 0.6442993830963261,
+     "VUS-ROC": 0.9621753263929751,
+     "AUC-ROC": 0.9519458792175065,
+     "Standard-F1": 0.6691154325259304,
+     "PA-F1": 0.8292760074930895
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 14.843040496692993,
+     "mean_per_series": 0.3092300103477707,
+     "points_per_second": 152453.87227126182,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 39.212765957446805
+   },
+   "p9c_x_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6289953157096291,
+     "lo": 0.5384474296670074,
+     "hi": 0.7221784471088603,
+     "se": 0.04684443027739654
+    },
+    "means": {
+     "VUS-PR": 0.6289953157096291,
+     "AUC-PR": 0.6377168058753826,
+     "VUS-ROC": 0.9566847155033504,
+     "AUC-ROC": 0.944399856292582,
+     "Standard-F1": 0.6704905324176648,
+     "PA-F1": 0.8331206140942667
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 8.80119367397856,
+     "mean_per_series": 0.18335820154121998,
+     "points_per_second": 257110.4652190969,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 40.9468085106383
+   },
+   "p14c_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6116723114577284,
+     "lo": 0.5218934078384858,
+     "hi": 0.703179898469559,
+     "se": 0.04697042444089569
+    },
+    "means": {
+     "VUS-PR": 0.6116723114577284,
+     "AUC-PR": 0.6109133572595454,
+     "VUS-ROC": 0.9458279535641875,
+     "AUC-ROC": 0.9354966983218066,
+     "Standard-F1": 0.6475099503611382,
+     "PA-F1": 0.798724632581314
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 9.490543700521812,
+     "mean_per_series": 0.19771966042753775,
+     "points_per_second": 238435.12778678653,
+     "peak_gpu_mb": 976.9560546875,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 46.851063829787236
+   },
+   "p14b_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.626291408699986,
+     "lo": 0.5283414477526177,
+     "hi": 0.720245623545228,
+     "se": 0.04831822371532515
+    },
+    "means": {
+     "VUS-PR": 0.626291408699986,
+     "AUC-PR": 0.6143525014318779,
+     "VUS-ROC": 0.9604391304594492,
+     "AUC-ROC": 0.9482315817348601,
+     "Standard-F1": 0.6406939624522633,
+     "PA-F1": 0.7900755108765886
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 3.683195088407956,
+     "mean_per_series": 0.07673323100849909,
+     "points_per_second": 614379.3488218727,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 46.09574468085106
+   },
+   "p14a_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6074197695757384,
+     "lo": 0.5156287047712104,
+     "hi": 0.6996592613668081,
+     "se": 0.046907241529349816
+    },
+    "means": {
+     "VUS-PR": 0.6074197695757384,
+     "AUC-PR": 0.6063484277867047,
+     "VUS-ROC": 0.9495229549951114,
+     "AUC-ROC": 0.9399527098811503,
+     "Standard-F1": 0.6420999560555999,
+     "PA-F1": 0.8144839528335895
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 4.022886113612913,
+     "mean_per_series": 0.08381012736693567,
+     "points_per_second": 562501.3823639496,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 47.9468085106383
+   },
+   "p9c_s1_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.5992973626979056,
+     "lo": 0.49923801115723376,
+     "hi": 0.6955067751403546,
+     "se": 0.05070054623629061
+    },
+    "means": {
+     "VUS-PR": 0.5992973626979056,
+     "AUC-PR": 0.5866384062092805,
+     "VUS-ROC": 0.9582811303553312,
+     "AUC-ROC": 0.9449253550018663,
+     "Standard-F1": 0.6209624709292838,
+     "PA-F1": 0.7675158757505045
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 3.509572237962857,
+     "mean_per_series": 0.07311608829089285,
+     "points_per_second": 644773.4500297665,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 50.319148936170215
+   },
+   "p9c_s2_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6320792184646662,
+     "lo": 0.5368570828767483,
+     "hi": 0.7280488777488635,
+     "se": 0.04826623016853442
+    },
+    "means": {
+     "VUS-PR": 0.6320792184646662,
+     "AUC-PR": 0.6303703907358482,
+     "VUS-ROC": 0.9621490102962315,
+     "AUC-ROC": 0.9521706318079239,
+     "Standard-F1": 0.6566589290321972,
+     "PA-F1": 0.8021510673544004
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 3.5661607505753636,
+     "mean_per_series": 0.07429501563698675,
+     "points_per_second": 634542.0630954192,
+     "peak_gpu_mb": 477.05322265625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 46.95744680851064
+   },
+   "p9c_r16": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6377311447300515,
+     "lo": 0.5438824557314754,
+     "hi": 0.7313555851303857,
+     "se": 0.04748547011513397
+    },
+    "means": {
+     "VUS-PR": 0.6377311447300515,
+     "AUC-PR": 0.6315460695384281,
+     "VUS-ROC": 0.962002619258275,
+     "AUC-ROC": 0.9530125913280525,
+     "Standard-F1": 0.6640435323853792,
+     "PA-F1": 0.8028905211709577
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 11.502007684321143,
+     "mean_per_series": 0.2396251600900238,
+     "points_per_second": 196737.74023683037,
+     "peak_gpu_mb": 506.4541015625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 40.840425531914896
+   },
+   "p9c_s1_r16": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6078233427233827,
+     "lo": 0.5104521285250838,
+     "hi": 0.701984931314733,
+     "se": 0.04942210470392991
+    },
+    "means": {
+     "VUS-PR": 0.6078233427233827,
+     "AUC-PR": 0.597955356424449,
+     "VUS-ROC": 0.9624677936860673,
+     "AUC-ROC": 0.9497986077577641,
+     "Standard-F1": 0.6336748208922387,
+     "PA-F1": 0.7760768325086579
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 11.5755544193089,
+     "mean_per_series": 0.2411573837356021,
+     "points_per_second": 195487.742360344,
+     "peak_gpu_mb": 506.4541015625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 48.3936170212766
+   },
+   "p9c_s2_r16": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.6431533304154211,
+     "lo": 0.5485425930618083,
+     "hi": 0.7375268620554959,
+     "se": 0.04737766687568902
+    },
+    "means": {
+     "VUS-PR": 0.6431533304154211,
+     "AUC-PR": 0.6404756671080166,
+     "VUS-ROC": 0.9625626675640762,
+     "AUC-ROC": 0.9520388493433226,
+     "Standard-F1": 0.666464619368364,
+     "PA-F1": 0.8134403382031131
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 12.064078875118867,
+     "mean_per_series": 0.2513349765649764,
+     "points_per_second": 187571.63505180614,
+     "peak_gpu_mb": 506.4541015625,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 43.09574468085106
+   },
+   "p2_long_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.4223852515050055,
+     "lo": 0.3184219762150148,
+     "hi": 0.5256884950550629,
+     "se": 0.05365861673904618
+    },
+    "means": {
+     "VUS-PR": 0.4223852515050055,
+     "AUC-PR": 0.41601994053164754,
+     "VUS-ROC": 0.8071360861481066,
+     "AUC-ROC": 0.7832517076523612,
+     "Standard-F1": 0.4597194956017619,
+     "PA-F1": 0.625300889279994
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 1.512041006819345,
+     "mean_per_series": 0.03150085430873636,
+     "points_per_second": 1496572.506826439,
+     "peak_gpu_mb": 468.64892578125,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 73.82978723404256
+   },
+   "p2_long_prev_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.442157927469837,
+     "lo": 0.3470674625276546,
+     "hi": 0.5359376292277049,
+     "se": 0.04777728091291447
+    },
+    "means": {
+     "VUS-PR": 0.442157927469837,
+     "AUC-PR": 0.4353039994282047,
+     "VUS-ROC": 0.8498776076314253,
+     "AUC-ROC": 0.8270916039894987,
+     "Standard-F1": 0.4901920921679755,
+     "PA-F1": 0.6875145561693224
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 1.5076930908253416,
+     "mean_per_series": 0.03141027272552795,
+     "points_per_second": 1500888.3530541712,
+     "peak_gpu_mb": 468.64892578125,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 74.85106382978724
+   },
+   "p2_long_noref_ms": {
+    "n": 48,
+    "n_expected": 48,
+    "headline": {
+     "est": 0.41877502285035667,
+     "lo": 0.3191764979637636,
+     "hi": 0.5225363932940653,
+     "se": 0.052369039902512814
+    },
+    "means": {
+     "VUS-PR": 0.41877502285035667,
+     "AUC-PR": 0.3596516590445426,
+     "VUS-ROC": 0.8073855580119176,
+     "AUC-ROC": 0.7644266901040416,
+     "Standard-F1": 0.41335913020035564,
+     "PA-F1": 0.6093449826030679
+    },
+    "runtime": {
+     "unit": "seconds, detector only",
+     "total": 1.356001246953383,
+     "mean_per_series": 0.02825002597819548,
+     "points_per_second": 1668788.2884209426,
+     "peak_gpu_mb": 228.64892578125,
+     "workers": [
+      1
+     ]
+    },
+    "avg_rank": 75.7127659574468
+   }
+  },
+  "names": {
+   "random": "Random score",
+   "const": "Constant score",
+   "syntropic_cw": "Syntropic (prefix statistics + Time-RCD, per channel, mean over channels; reads the train split)",
+   "time_rcd_cw": "Time-RCD (zero-shot, univariate checkpoint per channel, mean over channels)",
+   "pca_default": "PCA (wrapper defaults)",
+   "sqdiff": "Squared difference",
+   "var96": "Moving variance (96)",
+   "sr": "SR",
+   "poly": "POLY",
+   "kshape": "KShapeAD",
+   "sub_pca": "Sub-PCA",
+   "pca": "PCA",
+   "tspulse_zs": "TSPulse (zero-shot)",
+   "tspulse_zs_m": "TSPulse (zero-shot)",
+   "time_rcd": "Time-RCD (zero-shot)",
+   "syntropic": "Syntropic (prefix statistics + Time-RCD)",
+   "time_rcd_m": "Time-RCD (zero-shot, multivariate checkpoint)",
+   "p1_base": "Ours P1, prefix reference, 1 scale",
+   "p1_base_previous": "Ours P1, previous-window reference, 1 scale",
+   "p1_noref": "Ours P1, no reference, 1 scale",
+   "p1_base_ms": "Ours P1, prefix reference, 6 scales",
+   "p1_prev_ms": "Ours P1, previous-window reference, 6 scales",
+   "p1_noref_ms": "Ours P1, no reference, 6 scales",
+   "p1_rand1_ms": "Ours P1, 1 random reference, 6 scales",
+   "p1_rand4_ms": "Ours P1, 4 random references, 6 scales",
+   "p3a_ms": "Ours P3a, 3 context windows, 6 scales",
+   "p3b_ms": "Ours P3b, 3 context windows, wider prior, 6 scales",
+   "p3b_noref_ms": "Ours P3b, no reference, wider prior, 6 scales",
+   "p6c_s1_ms": "Ours P6c, training seed 1, 4 random references, 6 scales",
+   "p7a_s1_ms": "Ours P7a, training seed 1, 4 random references, 6 scales",
+   "p8b_ms": "Ours P8b, P7a prior, 60-minute training, 4 random references, 6 scales",
+   "p9a_ms": "Ours P9a, P7a prior and piecewise-constant levels, 4 random references, 6 scales",
+   "p9b_ms": "Ours P9b, P7a prior and intermittent activity, 4 random references, 6 scales",
+   "p9c_ms": "Ours P9c, P7a prior and frequent outliers, 4 random references, 6 scales",
+   "p10b_ms": "Ours P10b, P7a prior, 14M-parameter model, learning rate 3e-4, 4 random references, 6 scales",
+   "p10a_ms": "Ours P10a, P7a prior, 14M-parameter model, learning rate 1e-3 (did not train), 4 random references, 6 scales",
+   "p11a_ms": "Ours P11a, P7a prior and fast intermittent activity, 4 random references, 6 scales",
+   "p12a_ms": "Ours P12a, candidate prior (margins, outliers, fast intermittent activity), one reference window, 4 random draws, 6 scales",
+   "p12b_ms": "Ours P12b, candidate prior, three reference windows read jointly, 4 random draws, 6 scales",
+   "p9c_s1_ms": "Ours P9c, training seed 1, 4 random references, 6 scales",
+   "p9c_s2_ms": "Ours P9c, training seed 2, 4 random references, 6 scales",
+   "p9c_r16": "Ours P9c, 16 random references, 6 scales",
+   "p9c_s1_r16": "Ours P9c, training seed 1, 16 random references, 6 scales",
+   "p9c_s2_r16": "Ours P9c, training seed 2, 16 random references, 6 scales",
+   "p14a_ms": "Ours P14a, margins 1-32 and frequent outliers, 4 random references, 6 scales",
+   "p14b_ms": "Ours P14b, margins 1-128 and outliers in 30% of series, 4 random references, 6 scales",
+   "p14c_ms": "Ours P14c, P14a prior with the 14M model, 4 random references, 6 scales",
+   "p9c_x_ms": "Ours P9c, extremum-preserving pooling, 4 random references, 6 scales",
+   "p9c_b_ms": "Ours P9c, mean and extremum-preserving pooling, 4 random references, 6 scales",
+   "p9c_min4": "Ours P9c, 4 random references combined by minimum, 6 scales",
+   "p9c_min16": "Ours P9c, 16 random references combined by minimum, 6 scales",
+   "p9c_min32": "Ours P9c, 32 random references combined by minimum, 6 scales",
+   "p9c_min16_b": "Ours P9c, 16 references by minimum, mean and extremum pooling, 6 scales",
+   "p9c_q10_b": "Ours P9c, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+   "p9c_q25_b": "Ours P9c, 25th percentile over 16 references, mean and extremum pooling, 6 scales",
+   "p9c_s1_min16_b": "Ours P9c seed 1, 16 references by minimum, mean and extremum pooling, 6 scales",
+   "p9c_s2_min16_b": "Ours P9c seed 2, 16 references by minimum, mean and extremum pooling, 6 scales",
+   "p9c_s1_q10_b": "Ours P9c seed 1, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+   "p9c_s2_q10_b": "Ours P9c seed 2, 10th percentile over 16 references, mean and extremum pooling, 6 scales",
+   "p9c_tr_min": "Ours P9c, 16 prefix references by minimum (random fallback: minimum), both poolings",
+   "p9c_tr_min_q25": "Ours P9c, 16 prefix references by minimum (random fallback: 25th percentile), both poolings",
+   "p9c_tr_min_mean": "Ours P9c, 16 prefix references by minimum (random fallback: mean), both poolings",
+   "p12a_tr": "Ours P12a (with intermittent activity), prefix references by minimum, fallback 25th percentile, both poolings",
+   "p9c_s1_tr": "Ours P9c seed 1, prefix references by minimum, fallback 25th percentile, both poolings",
+   "p9c_s2_tr": "Ours P9c seed 2, prefix references by minimum, fallback 25th percentile, both poolings",
+   "p14c_tr": "Ours P14c (14M), prefix references by minimum, fallback 25th percentile, both poolings",
+   "avg_seeds": "Ours, mean of three training seeds (P9c prior), best inference",
+   "avg_priors": "Ours, mean of three P9c seeds and the P12a model, best inference",
+   "p9c_tr_d3": "Ours P9c, best inference, two-valued channels not scored",
+   "p9c_s1_tr_d3": "Ours P9c seed 1, best inference, two-valued channels not scored",
+   "p9c_s2_tr_d3": "Ours P9c seed 2, best inference, two-valued channels not scored",
+   "p12a_tr_d3": "Ours P12a, best inference, two-valued channels not scored",
+   "avg_priors_d3": "Ours, mean of three P9c seeds and the P12a model, two-valued channels not scored",
+   "f_s0": "Ours, single model (seed 0), frozen inference",
+   "f_s0_near": "Ours, single model (seed 0), frozen inference with nearest prefix windows as references",
+   "f_s1": "Ours, single model (seed 1), frozen inference",
+   "f_s2": "Ours, single model (seed 2), frozen inference",
+   "f_gate": "Ours, intermittent-activity prior, frozen inference",
+   "f_avg": "Ours, mean of four models, frozen inference",
+   "f_big": "Ours, one 14M model on the mixture prior, frozen inference",
+   "f2_s0": "Ours, single model (seed 0), frozen inference + prefix calibration + RMS over channels",
+   "f2_avg": "Ours, mean of four models, frozen inference + prefix calibration + RMS over channels",
+   "ab_nocal": "Ablation of the frozen single model: no prefix calibration",
+   "ab_mean_ch": "Ablation of the frozen single model: mean over channels instead of RMS",
+   "ab_noprefix": "Ablation of the frozen single model: no training prefix: 16 random windows of the series as references (25th percentile), no calibration",
+   "ab_pool_mean": "Ablation of the frozen single model: mean pooling only",
+   "ab_scale1": "Ablation of the frozen single model: native resolution only",
+   "ab_scales8": "Ablation of the frozen single model: resolutions 1 to 8",
+   "ab_ref1": "Ablation of the frozen single model: 1 prefix reference",
+   "ab_ref4": "Ablation of the frozen single model: 4 prefix references",
+   "ab_refmean": "Ablation of the frozen single model: references combined by mean instead of minimum",
+   "ab_notrust": "Ablation of the frozen single model: prefix not trusted",
+   "ab_d0": "Ablation of the frozen single model: two-valued channels scored",
+   "ab_prior_base": "Ablation of the frozen single model: base prior (no label margins, no frequent outliers)",
+   "ab_prior_base64": "The same ablation retrained on the current generator with the step budget of the frozen model (64,000 steps)",
+   "ab_prior_margins": "Ablation of the frozen single model: prior with label margins, without frequent outliers",
+   "ab_big": "Ablation of the frozen single model: 14M-parameter model on the mixture prior",
+   "ab_avg2": "Ablation of the frozen single model: mean of two models (seeds 0, 1)",
+   "ab_avg3": "Ablation of the frozen single model: mean of three models (seeds 0, 1, 2)",
+   "f3_s0": "Post-evaluation variant: single model (seed 0), channels with fewer than 32 distinct values left out",
+   "f3_avg": "Post-evaluation variant: mean of four models, channels with fewer than 32 distinct values left out",
+   "f2_s1": "Ours, single model (seed 1), frozen inference + prefix calibration + RMS over channels",
+   "f2_dist": "Ours, one model distilled from the four (teachers only), frozen inference settings",
+   "f2_dist_half": "Ours, one model distilled from the four (half teachers, half labels), frozen inference settings",
+   "f2_seed3": "Ours, single model (seed 3, intermittent-activity prior; control for the distilled model)",
+   "f2_dist_half_s4": "Ours, one model distilled from the four (half teachers, half labels), student seed 4",
+   "axonad": "AxonAD (trained per series on the prefix, TSB-AD hyperparameters)",
+   "cnn": "CNN (trained per series on the prefix, TSB-AD hyperparameters)",
+   "lstmad": "LSTMAD (trained per series on the prefix, TSB-AD hyperparameters)",
+   "omnianomaly": "OmniAnomaly (trained per series on the prefix, TSB-AD hyperparameters)",
+   "f3_dist_half": "Post-evaluation variant: one model distilled from the four, channels with fewer than 32 distinct values left out",
+   "f4_avg": "Post-hoc variant: mean of four models + operating-point alignment",
+   "f4_s0": "Post-hoc variant: single model (seed 0) + operating-point alignment",
+   "f4_dist_half": "Post-hoc variant: one model distilled from the four + operating-point alignment",
+   "f4_dist_half_s4": "Post-hoc variant: one model distilled from the four (student seed 4) + operating-point alignment",
+   "g2_a": "P17a: prior with operating-point gaps, frozen inference",
+   "g4_a": "P17a + alignment",
+   "g2_b": "P17b: gaps in the prior + self-scaled query view, frozen inference",
+   "g4_b": "P17b + alignment",
+   "g2_c": "P17c: self-scaled query view only, frozen inference",
+   "g4_c": "P17c + alignment",
+   "f5_s0": "Single model, no query window across the prefix boundary",
+   "f7_s0": "Single model, prefix and later data scored apart",
+   "f8_s0": "Post-hoc variant: single model, prefix and later data scored apart + alignment",
+   "f8_avg": "Post-hoc variant: mean of four models, prefix and later data scored apart + alignment",
+   "f9_s0": "Single model, prefix and later data scored apart + alignment + cross-channel views",
+   "f7x_s0": "Single model, prefix and later data scored apart + cross-channel views",
+   "g5_a": "P17a, no query window across the prefix boundary",
+   "g5_b": "P17b, no query window across the prefix boundary",
+   "g5_c": "P17c, no query window across the prefix boundary",
+   "g6_b": "P17b + alignment, no query window across the prefix boundary",
+   "x0_s0": "Single model + cross-channel residual views (ridge 0.01)",
+   "x1_s0": "Single model + cross-channel residual views (ridge 0.1)",
+   "x2_s0": "Single model + cross-channel residual views (ridge 1.0)",
+   "al3_s0": "Single model + alignment (gate 3 sd, offset)",
+   "al3g_s0": "Single model + alignment (gate 3 sd, offset and spread)",
+   "al8_s0": "Single model + alignment (gate 8 sd, offset)",
+   "f3_dist_half_s4": "Post-evaluation variant: one model distilled from the four (student seed 4), channels with fewer than 32 distinct values left out",
+   "f2_s2": "Ours, single model (seed 2), frozen inference + prefix calibration + RMS over channels",
+   "f2_gate": "Ours, single model (intermittent-activity prior), frozen inference + prefix calibration + RMS over channels",
+   "p7a_ms": "Ours P7a, label margins always and up to 128, 4 random references, 6 scales",
+   "p7b_ms": "Ours P7b, label margins always, 4 to 64, 4 random references, 6 scales",
+   "p7c_ms": "Ours P7c, label margins always and up to 32, frequent outliers, 4 random references, 6 scales",
+   "p6a_ms": "Ours P6a, label margins always, 4 random references, 6 scales",
+   "p6b_ms": "Ours P6b, label margins up to 32, 4 random references, 6 scales",
+   "p6c_ms": "Ours P6c, label margins always and up to 32, 4 random references, 6 scales",
+   "p5a_ms": "Ours P5a, label margins, 4 random references, 6 scales",
+   "p5b_ms": "Ours P5b, persistent changes, 4 random references, 6 scales",
+   "p5c_ms": "Ours P5c, label margins and persistent changes, 4 random references, 6 scales",
+   "p4_syn_ms": "Ours P4, synthetic only, 4 random references, 6 scales",
+   "p4_mix_ms": "Ours P4, half real corpus, 4 random references, 6 scales",
+   "p4_real_ms": "Ours P4, real corpus only, 4 random references, 6 scales",
+   "p2_long_ms": "Ours P2, prefix reference, 6 scales",
+   "p2_long_prev_ms": "Ours P2, previous-window reference, 6 scales",
+   "p2_long_noref_ms": "Ours P2, no reference, 6 scales"
+  }
+ }
+}
