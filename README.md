@@ -7,7 +7,7 @@
 **Quy-Anh Dang** · **Chris Ngo**<br>
 Knovel Engineering Lab, Singapore
 
-[![arXiv](https://img.shields.io/badge/arXiv-XXXX.XXXXX-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/XXXX.XXXXX)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.20787-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2612.20787)
 [![Project page](https://img.shields.io/badge/Project-page-1f6feb?logo=googlechrome&logoColor=white)](https://knoveleng.github.io/icad/)
 [![Models](https://img.shields.io/badge/Models-ICAD-ffd21e?logo=huggingface&logoColor=black)](https://huggingface.co/knoveleng/ICAD)
 [![Datasets](https://img.shields.io/badge/Datasets-5_tracks-ffd21e?logo=huggingface&logoColor=black)](https://huggingface.co/collections/knoveleng/icad-6b1e8a7e7650e01af263c882)
@@ -152,9 +152,9 @@ project page in `docs/` (its data and figures) from the same files.
   title         = {Normal Is Relative: Time-Series Anomaly Detection as In-Context Comparison},
   author        = {Quy-Anh Dang and Chris Ngo},
   year          = {2026},
-  eprint        = {XXXX.XXXXX},
+  eprint        = {2612.20787},
   archivePrefix = {arXiv},
   primaryClass  = {cs.LG},
-  url           = {https://arxiv.org/abs/XXXX.XXXXX},
+  url           = {https://arxiv.org/abs/2612.20787},
 }
 ```
